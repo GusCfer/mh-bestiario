@@ -9,11 +9,36 @@ export const GAME_DATA_SLUGS = {
 
 export const SUPPORTED_DATA_GAMES = Object.keys(GAME_DATA_SLUGS);
 
-const DATA_VERSION = 'v4';
+const DATA_VERSION = 'v5';
 const gameCache = new Map();
 const pendingPromises = new Map();
 let physiologyCache = null;
 let physiologyPromise = null;
+let itemSourcesCache = null;
+let itemSourcesPromise = null;
+
+export async function loadItemSourcesByGame() {
+  if (itemSourcesCache) return itemSourcesCache;
+  if (itemSourcesPromise) return itemSourcesPromise;
+
+  itemSourcesPromise = fetch(`/data/item-sources-by-game.json?${DATA_VERSION}`)
+    .then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    })
+    .then((data) => {
+      itemSourcesCache = data;
+      itemSourcesPromise = null;
+      return data;
+    })
+    .catch((err) => {
+      itemSourcesPromise = null;
+      console.warn('Falha ao carregar índice de locais por jogo:', err);
+      return {};
+    });
+
+  return itemSourcesPromise;
+}
 
 export async function loadPhysiologyData() {
   if (physiologyCache) return physiologyCache;

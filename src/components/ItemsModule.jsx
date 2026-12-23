@@ -12,10 +12,13 @@ import {
   Backpack,
   Sparkles,
   Loader2,
+  Store,
+  Gamepad2,
 } from 'lucide-react';
 import {
   SUPPORTED_DATA_GAMES,
   loadGameData,
+  loadItemSourcesByGame,
   formatItemLabel,
 } from '../services/gameDataService';
 import { GAMES_META } from '../utils/mhConstants';
@@ -50,12 +53,24 @@ export default function ItemsModule({
       : 'Monster Hunter Wilds'
   );
   const [gameData, setGameData] = useState(null);
+  const [itemSourcesIndex, setItemSourcesIndex] = useState(null);
+  const [sourceGameTab, setSourceGameTab] = useState(null);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [sourceFilter, setSourceFilter] = useState('all'); // 'all' | 'craft' | 'gather' | 'drop'
   const [selectedItemId, setSelectedItemId] = useState(initialItemId);
   const [visibleLimit, setVisibleLimit] = useState(PAGE_STEP);
   const [mobileView, setMobileView] = useState(initialItemId ? 'detail' : 'index');
+
+  useEffect(() => {
+    let active = true;
+    loadItemSourcesByGame().then((idx) => {
+      if (active) setItemSourcesIndex(idx);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -75,7 +90,7 @@ export default function ItemsModule({
     [allItems]
   );
 
-  // Accent-insensitive, multi-token, relevance-ranked search
+  // Strict NAME-ONLY search (accent-insensitive, multi-token, relevance-ranked)
   const filteredItems = useMemo(() => {
     const normQuery = normalizeText(search);
     const tokens = normQuery ? normQuery.split(' ') : [];
@@ -105,14 +120,14 @@ export default function ItemsModule({
 
       const nameEnNorm = normalizeText(it.name);
       const namePtNorm = normalizeText(it.namePt);
-      const descNorm = normalizeText(`${it.desc || ''} ${it.descPt || ''}`);
-      const fullHaystack = `${namePtNorm} ${nameEnNorm} ${descNorm}`;
+      const nameHaystack = `${namePtNorm} ${nameEnNorm}`;
 
-      if (!tokens.every((tok) => fullHaystack.includes(tok))) {
+      // Match ONLY against the item's PT-BR or EN name (never description)
+      if (!tokens.every((tok) => nameHaystack.includes(tok))) {
         continue;
       }
 
-      let score = 4;
+      let score = 3;
       if (namePtNorm === normQuery || nameEnNorm === normQuery) {
         score = 0; // Exact name match first
       } else if (
@@ -121,15 +136,10 @@ export default function ItemsModule({
       ) {
         score = 1; // Starts with query
       } else if (
-        tokens.every((tok) => namePtNorm.includes(tok)) ||
-        tokens.every((tok) => nameEnNorm.includes(tok))
+        namePtNorm.split(' ').some((w) => w.startsWith(normQuery)) ||
+        nameEnNorm.split(' ').some((w) => w.startsWith(normQuery))
       ) {
-        score = 2; // All tokens in item name
-      } else if (
-        namePtNorm.includes(normQuery) ||
-        nameEnNorm.includes(normQuery)
-      ) {
-        score = 3;
+        score = 2; // A word in the name starts with query
       }
       scored.push({ item: it, score });
     }
@@ -160,6 +170,7 @@ export default function ItemsModule({
 
   const handleSelectGame = (g) => {
     setSelectedGame(g);
+    setSourceGameTab(g);
     setLoading(true);
     setSelectedItemId(null);
     setVisibleLimit(PAGE_STEP);
@@ -167,9 +178,30 @@ export default function ItemsModule({
 
   const handleSelectItem = (id) => {
     setSelectedItemId(id);
+    setSourceGameTab(selectedGame);
     onTriggerFlip('next');
     if (isMobile) setMobileView('detail');
   };
+
+  // Cross-game sources for the currently selected item
+  const itemCrossGameSources = useMemo(() => {
+    if (!selectedItem || !itemSourcesIndex) return null;
+    return itemSourcesIndex[selectedItem.id] || null;
+  }, [selectedItem, itemSourcesIndex]);
+
+  const availableSourceGames = useMemo(() => {
+    const games = SUPPORTED_DATA_GAMES.filter(
+      (g) => g === selectedGame || Boolean(itemCrossGameSources?.[g])
+    );
+    return games.length ? games : [selectedGame];
+  }, [selectedGame, itemCrossGameSources]);
+
+  const activeSourceGame = availableSourceGames.includes(sourceGameTab)
+    ? sourceGameTab
+    : selectedGame;
+
+  const activeSourceEntry =
+    itemCrossGameSources?.[activeSourceGame] || null;
 
   const handleIngredientClick = (enName) => {
     const found = itemByEnLower.get(String(enName || '').toLowerCase());
@@ -233,8 +265,8 @@ export default function ItemsModule({
                   className="parchment-input"
                   placeholder={
                     isEn
-                      ? 'Search item (e.g. Potion, Rathalos Ruby)...'
-                      : 'Buscar item (ex: Poção, Mega, Rathalos)...'
+                      ? 'Search by item name (e.g. Potion, Honey, Rathalos)...'
+                      : 'Buscar pelo nome do item (ex: Poção, Mel, Rathalos)...'
                   }
                   value={search}
                   onChange={(e) => {
@@ -467,6 +499,196 @@ export default function ItemsModule({
 
                 <div className="ornamental-divider">❖</div>
 
+                {/* WHERE TO FIND BY GAME (ALL GAMES) */}
+                <div className="journal-section">
+                  <h3 className="journal-section-title">
+                    <MapPin size={14} />
+                    {isEn
+                      ? `Where to Find by Game (${availableSourceGames.length})`
+                      : `Onde Encontrar por Jogo (${availableSourceGames.length})`}
+                  </h3>
+
+                  <div className="game-data-pills item-game-pills">
+                    {availableSourceGames.map((g) => {
+                      const entry = itemCrossGameSources?.[g];
+                      const isCurrent = activeSourceGame === g;
+                      const gCount = entry?.g?.length || 0;
+                      const dCount = entry?.d?.length || 0;
+                      return (
+                        <button
+                          key={g}
+                          type="button"
+                          className={`ink-chip ${isCurrent ? 'active' : ''}`}
+                          onClick={() => setSourceGameTab(g)}
+                        >
+                          <Gamepad2 size={11} />
+                          <span>{GAMES_META[g]?.short || g}</span>
+                          {gCount > 0 && (
+                            <span className="item-pill-badge" title={isEn ? 'Gathering spots' : 'Locais de coleta'}>
+                              🗺️{gCount}
+                            </span>
+                          )}
+                          {dCount > 0 && (
+                            <span className="item-pill-badge" title={isEn ? 'Monster drops' : 'Drops de monstros'}>
+                              🐉{dCount}
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="item-game-sources-card">
+                    {(() => {
+                      const isSameAsActiveGame = activeSourceGame === selectedGame;
+                      const gatherRows = isSameAsActiveGame
+                        ? selectedItem.locations || []
+                        : (activeSourceEntry?.g || []).map((l) => ({
+                            map: l.m,
+                            rank: l.r,
+                            area: l.a,
+                            chance: l.c,
+                          }));
+                      const dropSummary = activeSourceEntry?.d || [];
+                      const shopPrice = activeSourceEntry?.s || 0;
+                      const isCraftableInGame = isSameAsActiveGame
+                        ? (selectedItem.recipes || []).length > 0
+                        : Boolean(activeSourceEntry?.c);
+
+                      const hasAnySource =
+                        gatherRows.length > 0 ||
+                        dropSummary.length > 0 ||
+                        shopPrice > 0 ||
+                        isCraftableInGame;
+
+                      return (
+                        <>
+                          {shopPrice > 0 && (
+                            <div className="item-shop-banner">
+                              <span>
+                                <Store size={13} />{' '}
+                                <strong>
+                                  {isEn
+                                    ? 'Provisions Stockpile / Village Shop'
+                                    : 'Loja / Armazém de Provisões'}
+                                </strong>
+                              </span>
+                              <span className="item-shop-price">{shopPrice}z</span>
+                            </div>
+                          )}
+
+                          {gatherRows.length > 0 && (
+                            <div style={{ marginBottom: dropSummary.length > 0 ? 10 : 0 }}>
+                              <div className="item-sub-label">
+                                🌿{' '}
+                                {isEn
+                                  ? `Map Gathering Locations in ${GAMES_META[activeSourceGame]?.short}`
+                                  : `Locais de Coleta nos Mapas (${GAMES_META[activeSourceGame]?.short})`}
+                              </div>
+                              <div className="hitzone-table-wrap">
+                                <table className="hitzone-table">
+                                  <thead>
+                                    <tr>
+                                      <th>{isEn ? 'Map' : 'Mapa'}</th>
+                                      <th>Rank</th>
+                                      <th>{isEn ? 'Area / Spot' : 'Área / Ponto'}</th>
+                                      <th>%</th>
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                    {gatherRows.map((loc, idx) => (
+                                      <tr key={idx}>
+                                        <td className="hitzone-part-name">{loc.map}</td>
+                                        <td>
+                                          <span className="hz-tag">{loc.rank}</span>
+                                        </td>
+                                        <td>{loc.area}</td>
+                                        <td className="hz-high">
+                                          {loc.chance > 0 ? `${loc.chance}%` : '—'}
+                                        </td>
+                                      </tr>
+                                    ))}
+                                  </tbody>
+                                </table>
+                              </div>
+                            </div>
+                          )}
+
+                          {dropSummary.length > 0 && (
+                            <div>
+                              <div className="item-sub-label">
+                                🐉{' '}
+                                {isEn
+                                  ? `Monster Drops & Hunting Maps (${GAMES_META[activeSourceGame]?.short})`
+                                  : `Monstros & Mapas onde Dropa (${GAMES_META[activeSourceGame]?.short})`}
+                              </div>
+                              <div className="hitzone-table-wrap">
+                                <table className="hitzone-table">
+                                  <thead>
+                                    <tr>
+                                      <th>{isEn ? 'Monster' : 'Monstro'}</th>
+                                      <th>Rank</th>
+                                      <th>{isEn ? 'Maps' : 'Mapas'}</th>
+                                      <th>%</th>
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                    {dropSummary.map((dr, idx) => (
+                                      <tr key={`${dr.id}-${idx}`}>
+                                        <td>
+                                          <button
+                                            type="button"
+                                            className="table-link-btn"
+                                            onClick={() => onOpenMonster(dr.id)}
+                                          >
+                                            {dr.n}
+                                          </button>
+                                        </td>
+                                        <td>
+                                          <span className="hz-tag">{dr.r}</span>
+                                        </td>
+                                        <td className="item-source-maps-cell">
+                                          {dr.maps?.length
+                                            ? dr.maps.join(' · ')
+                                            : '—'}
+                                        </td>
+                                        <td className="hz-high">{dr.c}%</td>
+                                      </tr>
+                                    ))}
+                                  </tbody>
+                                </table>
+                              </div>
+                            </div>
+                          )}
+
+                          {!hasAnySource && (
+                            <p
+                              className="journal-paragraph"
+                              style={{ fontStyle: 'italic', color: 'var(--ink-muted)', margin: 0 }}
+                            >
+                              {isEn
+                                ? `Obtained via special quests, rewards, or village facilities in ${GAMES_META[activeSourceGame]?.short}.`
+                                : `Obtido via missões especiais, recompensas ou instalações da vila em ${GAMES_META[activeSourceGame]?.short}.`}
+                            </p>
+                          )}
+
+                          {isCraftableInGame && !gatherRows.length && !dropSummary.length && !shopPrice && (
+                            <p
+                              className="journal-paragraph"
+                              style={{ margin: 0, fontWeight: 600 }}
+                            >
+                              🔨{' '}
+                              {isEn
+                                ? 'Obtained by Crafting (see recipes below).'
+                                : 'Obtido por Craft / Combinação (veja as receitas abaixo).'}
+                            </p>
+                          )}
+                        </>
+                      );
+                    })()}
+                  </div>
+                </div>
+
                 {/* CRAFTING RECIPES */}
                 <div className="journal-section">
                   <h3 className="journal-section-title">
@@ -521,52 +743,14 @@ export default function ItemsModule({
                   )}
                 </div>
 
-                {/* GATHERING LOCATIONS */}
-                {selectedItem.locations?.length > 0 && (
-                  <div className="journal-section">
-                    <h3 className="journal-section-title">
-                      <MapPin size={14} />
-                      {isEn
-                        ? `Gathering Locations (${selectedItem.locations.length})`
-                        : `Locais de Coleta nos Mapas (${selectedItem.locations.length})`}
-                    </h3>
-                    <div className="hitzone-table-wrap">
-                      <table className="hitzone-table">
-                        <thead>
-                          <tr>
-                            <th>{isEn ? 'Map' : 'Mapa'}</th>
-                            <th>Rank</th>
-                            <th>{isEn ? 'Area / Spot' : 'Área / Ponto'}</th>
-                            <th>%</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {selectedItem.locations.map((loc, idx) => (
-                            <tr key={idx}>
-                              <td className="hitzone-part-name">{loc.map}</td>
-                              <td>
-                                <span className="hz-tag">{loc.rank}</span>
-                              </td>
-                              <td>{loc.area}</td>
-                              <td className="hz-high">
-                                {loc.chance > 0 ? `${loc.chance}%` : '—'}
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                )}
-
-                {/* MONSTER DROPS */}
+                {/* DETAILED MONSTER DROPS (ACTIVE GAME) */}
                 {selectedItem.dropsFrom?.length > 0 && (
                   <div className="journal-section">
                     <h3 className="journal-section-title">
                       <Footprints size={14} />
                       {isEn
-                        ? `Dropped by Monsters (${selectedItem.dropsFrom.length})`
-                        : `Drop de Monstros (${selectedItem.dropsFrom.length})`}
+                        ? `Detailed Drop Rates in ${GAMES_META[selectedGame]?.short} (${selectedItem.dropsFrom.length})`
+                        : `Taxas Detalhadas de Drop em ${GAMES_META[selectedGame]?.short} (${selectedItem.dropsFrom.length})`}
                     </h3>
                     <div className="hitzone-table-wrap">
                       <table className="hitzone-table">

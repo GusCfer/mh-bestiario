@@ -449,6 +449,7 @@ for (const en of wItemsEn) {
     rarity: en.rarity || 1,
     carry: en.carryLimit || 0,
     value: en.value || 0,
+    buy: en.buyPrice || (en.value > 0 && en.rarity <= 3 && !/scale|hide|claw|fang|tail|gem|plate|carapace|shell|wing|skull|bone|ore|crystal/i.test(en.name) ? en.value * 10 : 0),
     icon: officialIcon,
     recipes,
     locations: [],
@@ -525,6 +526,168 @@ for (const mEn of wMonEn) {
   }));
 
   wildsMonstersObj[mId] = { quests, drops };
+}
+
+// Curated MH Wilds gathering map locations (Windward Plains, Scarlet Forest, Oilwell Basin, Iceshard Cliffs, Ruins of Wyveria)
+const WILDS_GATHER_RULES = [
+  {
+    re: /\b(herb|antidote herb|might seed|adamant seed|slashberry|smokenut|bomberry|ivy|spider web)\b/i,
+    locs: [
+      { map: 'Windward Plains', rank: 'LR/HR', area: 'Áreas 1, 2, 4, 8, 13 (Plantas)', chance: 100 },
+      { map: 'Scarlet Forest', rank: 'LR/HR', area: 'Áreas 1, 3, 6, 10 (Plantas)', chance: 100 },
+    ],
+  },
+  {
+    re: /\b(honey|fresh honey)\b/i,
+    locs: [
+      { map: 'Windward Plains', rank: 'LR/HR', area: 'Áreas 1, 4, 9, 14 (Colmeias)', chance: 100 },
+      { map: 'Scarlet Forest', rank: 'LR/HR', area: 'Áreas 2, 6, 8, 12 (Colmeias)', chance: 100 },
+      { map: 'Ruins of Wyveria', rank: 'LR/HR', area: 'Áreas 2, 6 (Colmeias)', chance: 100 },
+    ],
+  },
+  {
+    re: /\b(eastern honey)\b/i,
+    locs: [
+      { map: 'Scarlet Forest', rank: 'HR', area: 'Áreas 6, 8, 12 (Colmeias Gigantes)', chance: 100 },
+      { map: 'Windward Plains', rank: 'HR', area: 'Áreas 4, 14 (Colmeias Gigantes)', chance: 100 },
+    ],
+  },
+  {
+    re: /\b(blue mushroom|parashroom|toadstool|exciteshroom|mandragora|delishroom|droolshroom|truffle du conga)\b/i,
+    locs: [
+      { map: 'Scarlet Forest', rank: 'LR/HR', area: 'Áreas 1, 4, 7, 11, 15 (Cogumelos)', chance: 100 },
+      { map: 'Windward Plains', rank: 'LR/HR', area: 'Áreas 3, 5, 10 (Cogumelos)', chance: 100 },
+      { map: 'Ruins of Wyveria', rank: 'HR', area: 'Áreas 1, 4, 8 (Cogumelos)', chance: 100 },
+    ],
+  },
+  {
+    re: /\b(nitroshroom|fire herb|hot pepper|devil's blight|blastnut|dragonstrike nut|monster chili)\b/i,
+    locs: [
+      { map: 'Oilwell Basin', rank: 'LR/HR', area: 'Áreas 2, 5, 8, 12, 14 (Coleta Ígnea)', chance: 100 },
+      { map: 'Windward Plains', rank: 'LR/HR', area: 'Áreas 7, 11, 16 (Deserto)', chance: 100 },
+    ],
+  },
+  {
+    re: /\b(snow herb|chillshroom)\b/i,
+    locs: [
+      { map: 'Iceshard Cliffs', rank: 'LR/HR', area: 'Áreas 1, 3, 6, 10, 14 (Flora Gélida)', chance: 100 },
+    ],
+  },
+  {
+    re: /\b(flowfern|nulberry|sleep herb|dragonfell berry|gloamgrass bud)\b/i,
+    locs: [
+      { map: 'Scarlet Forest', rank: 'LR/HR', area: 'Áreas 3, 8, 13, 17 (Margens/Água)', chance: 100 },
+      { map: 'Iceshard Cliffs', rank: 'LR/HR', area: 'Áreas 2, 7, 11 (Plantas)', chance: 100 },
+      { map: 'Ruins of Wyveria', rank: 'LR/HR', area: 'Áreas 3, 7, 9 (Ruínas)', chance: 100 },
+    ],
+  },
+  {
+    re: /\b(bitterbug|flashbug|godbug|thunderbug|great hornfly|insect husk)\b/i,
+    locs: [
+      { map: 'Windward Plains', rank: 'LR/HR', area: 'Áreas 2, 6, 10, 14 (Insetos)', chance: 100 },
+      { map: 'Scarlet Forest', rank: 'LR/HR', area: 'Áreas 2, 5, 9, 14 (Insetos)', chance: 100 },
+    ],
+  },
+  {
+    re: /\b(iron ore|earth crystal)\b/i,
+    locs: [
+      { map: 'Windward Plains', rank: 'LR/HR', area: 'Áreas 3, 5, 11, 14 (Afloramento de Minério)', chance: 75 },
+      { map: 'Scarlet Forest', rank: 'LR/HR', area: 'Áreas 4, 7, 12 (Afloramento de Minério)', chance: 70 },
+    ],
+  },
+  {
+    re: /\b(machalite ore|lightcrystal)\b/i,
+    locs: [
+      { map: 'Windward Plains', rank: 'LR/HR', area: 'Áreas 5, 11, 14 (Mineração)', chance: 55 },
+      { map: 'Scarlet Forest', rank: 'LR/HR', area: 'Áreas 7, 12, 16 (Mineração)', chance: 60 },
+      { map: 'Oilwell Basin', rank: 'LR/HR', area: 'Áreas 3, 7, 12 (Mineração)', chance: 50 },
+    ],
+  },
+  {
+    re: /\b(dragonite ore|firestone|firecell stone)\b/i,
+    locs: [
+      { map: 'Oilwell Basin', rank: 'LR/HR', area: 'Áreas 3, 7, 12, 15 (Mineração)', chance: 55 },
+      { map: 'Iceshard Cliffs', rank: 'LR/HR', area: 'Áreas 4, 9, 13 (Mineração)', chance: 45 },
+    ],
+  },
+  {
+    re: /\b(carbalite ore|fucium ore|novacrystal|gracium|icium)\b/i,
+    locs: [
+      { map: 'Iceshard Cliffs', rank: 'HR', area: 'Áreas 4, 9, 13, 18 (Mineração HR)', chance: 45 },
+      { map: 'Ruins of Wyveria', rank: 'HR', area: 'Áreas 2, 5, 9, 13 (Mineração HR)', chance: 45 },
+      { map: 'Oilwell Basin', rank: 'HR', area: 'Áreas 7, 12, 15 (Mineração HR)', chance: 40 },
+    ],
+  },
+  {
+    re: /\b(mystery bone|quality bone|brute bone|stoutbone|sturdy bone|great stoutbone)\b/i,
+    locs: [
+      { map: 'Windward Plains', rank: 'LR/HR', area: 'Áreas 4, 8, 12, 16 (Pilha de Ossos)', chance: 65 },
+      { map: 'Scarlet Forest', rank: 'LR/HR', area: 'Áreas 5, 9, 14 (Pilha de Ossos)', chance: 60 },
+    ],
+  },
+  {
+    re: /\b(charred oilbone|colossal bone|monster hardbone|monster keenbone)\b/i,
+    locs: [
+      { map: 'Oilwell Basin', rank: 'LR/HR', area: 'Áreas 4, 9, 13, 16 (Pilha de Ossos)', chance: 60 },
+    ],
+  },
+  {
+    re: /\b(frozen icebone|ancient fossil|dragonbone relic)\b/i,
+    locs: [
+      { map: 'Iceshard Cliffs', rank: 'LR/HR', area: 'Áreas 5, 11, 16 (Pilha de Ossos)', chance: 55 },
+      { map: 'Ruins of Wyveria', rank: 'HR', area: 'Áreas 3, 8, 12 (Pilha de Ossos)', chance: 50 },
+    ],
+  },
+  {
+    re: /\b(tough guardian bone|mature wyveria lantern|milky cocoon web|time-honed wylk gem|genesis opal|sild garlic|frenzy)\b/i,
+    locs: [
+      { map: 'Ruins of Wyveria', rank: 'LR/HR', area: 'Áreas 2, 6, 8, 11, 14 (Coleta Especial)', chance: 65 },
+    ],
+  },
+  {
+    re: /\b(windward aloe|fulgurite|sandpepper|dung|rolled-up dung)\b/i,
+    locs: [
+      { map: 'Windward Plains', rank: 'LR/HR', area: 'Áreas 6, 11, 13, 16 (Coleta Especial)', chance: 75 },
+    ],
+  },
+  {
+    re: /\b(scarlet amber|gobletweed|chaliceweed|great hibiscus|jeweled mullet)\b/i,
+    locs: [
+      { map: 'Scarlet Forest', rank: 'LR/HR', area: 'Áreas 6, 10, 15, 17 (Coleta Especial)', chance: 75 },
+    ],
+  },
+  {
+    re: /\b(antimite|fossilized|argecite|drearisite|oricalcite|specklite|krano)\b/i,
+    locs: [
+      { map: 'Oilwell Basin', rank: 'LR/HR', area: 'Áreas 6, 10, 14, 17 (Coleta Especial)', chance: 70 },
+    ],
+  },
+  {
+    re: /\b(cloudy crystal|coruscating crystal|crushed crystal)\b/i,
+    locs: [
+      { map: 'Iceshard Cliffs', rank: 'LR/HR', area: 'Áreas 7, 12, 17 (Cristais)', chance: 70 },
+    ],
+  },
+  {
+    re: /\b(sushifish|whetfish|goldenfish|arowana|tuna|gravid bowfin|esconite|gajau|fish)\b/i,
+    locs: [
+      { map: 'Scarlet Forest', rank: 'LR/HR', area: 'Áreas 8, 10, 12, 17 (Pesca)', chance: 70 },
+      { map: 'Windward Plains', rank: 'LR/HR', area: 'Áreas 13, 17 (Oásis — Pesca)', chance: 65 },
+    ],
+  },
+];
+
+for (const it of wildsItemsMap.values()) {
+  for (const rule of WILDS_GATHER_RULES) {
+    if (rule.re.test(it.name)) {
+      for (const loc of rule.locs) {
+        if (!it.locations.some((x) => x.map === loc.map && x.area === loc.area)) {
+          it.locations.push(loc);
+        }
+      }
+      break;
+    }
+  }
 }
 
 const wildsOut = {
@@ -608,6 +771,7 @@ for (const r of parseCsv(mhwItemBaseTxt)) {
     rarity: parseInt(r.rarity, 10) || 1,
     carry: parseInt(r.carry_limit, 10) || 0,
     value: parseInt(r.sell_price, 10) || 0,
+    buy: parseInt(r.buy_price, 10) || 0,
     icon: officialIcon,
     recipes: [],
     locations: [],
@@ -745,8 +909,9 @@ for (const it of riseItemsArr) {
     desc: it?.Description || it?.description || '',
     descPt: ptInfo?.descPt || it?.Description || it?.description || '',
     rarity: parseInt(it?.Rarity ?? it?.rarity, 10) || 1,
-    carry: parseInt(it?.CarryLimit ?? it?.carryLimit, 10) || 0,
-    value: parseInt(it?.SellPrice ?? it?.value, 10) || 0,
+    carry: parseInt(it?.CarryLimit ?? it?.carryLimit ?? it?.plMaxCount, 10) || 0,
+    value: parseInt(it?.SellPrice ?? it?.sellPrice ?? it?.value, 10) || 0,
+    buy: parseInt(it?.BuyPrice ?? it?.buyPrice, 10) || 0,
     icon: resolveOfficialIcon(name, it?.Icon || it?.Category || '', it?.IconColor || ''),
     recipes: [],
     locations: [],
@@ -754,6 +919,124 @@ for (const it of riseItemsArr) {
   });
 }
 
+// Curated MH Rise / Sunbreak gathering locations + recipes from World + monster drops from Rise roster
+const RISE_GATHER_RULES = [
+  {
+    re: /\b(herb|antidote herb|might seed|adamant seed|slashberry|smokenut|bomberry|ivy|spider web)\b/i,
+    locs: [
+      { map: 'Shrine Ruins', rank: 'LR/HR', area: 'Áreas 1, 2, 5, 9 (Plantas)', chance: 100 },
+      { map: 'Flooded Forest', rank: 'LR/HR', area: 'Áreas 1, 4, 7, 11 (Plantas)', chance: 100 },
+    ],
+  },
+  {
+    re: /\b(honey)\b/i,
+    locs: [
+      { map: 'Shrine Ruins', rank: 'LR/HR', area: 'Áreas 2, 5, 9, 13 (Colmeias)', chance: 100 },
+      { map: 'Flooded Forest', rank: 'LR/HR', area: 'Áreas 3, 6, 10 (Colmeias)', chance: 100 },
+      { map: 'Sandy Plains', rank: 'LR/HR', area: 'Áreas 4, 8 (Colmeias)', chance: 100 },
+    ],
+  },
+  {
+    re: /\b(blue mushroom|parashroom|toadstool|exciteshroom|mandragora|unique mushroom|choice mushroom|pricey shroom|ripened mushroom)\b/i,
+    locs: [
+      { map: 'Shrine Ruins', rank: 'LR/HR', area: 'Áreas 3, 6, 10, 12 (Cogumelos)', chance: 100 },
+      { map: 'Flooded Forest', rank: 'LR/HR', area: 'Áreas 2, 5, 8, 12 (Cogumelos)', chance: 100 },
+      { map: 'Citadel', rank: 'MR', area: 'Áreas 2, 6, 11 (Cogumelos)', chance: 100 },
+    ],
+  },
+  {
+    re: /\b(nitroshroom|fire herb|flamenut|blazenut|blastnut|dragonstrike nut|lava berry)\b/i,
+    locs: [
+      { map: 'Lava Caverns', rank: 'LR/HR', area: 'Áreas 3, 7, 11, 14 (Coleta Ígnea)', chance: 100 },
+      { map: 'Sandy Plains', rank: 'LR/HR', area: 'Áreas 5, 9, 12 (Deserto)', chance: 100 },
+    ],
+  },
+  {
+    re: /\b(snow herb|icium|gracium)\b/i,
+    locs: [
+      { map: 'Frost Islands', rank: 'LR/HR', area: 'Áreas 2, 5, 8, 10 (Ilhas Geladas)', chance: 100 },
+      { map: 'Citadel', rank: 'MR', area: 'Áreas 8, 10, 13 (Setor Gelado)', chance: 100 },
+    ],
+  },
+  {
+    re: /\b(flowfern|nulberry|sleep herb|dragonfell berry|gloamgrass bud|stargazer flower|legendary herb|sunscorned grass)\b/i,
+    locs: [
+      { map: 'Shrine Ruins', rank: 'LR/HR', area: 'Áreas 4, 8, 11 (Plantas)', chance: 100 },
+      { map: 'Frost Islands', rank: 'LR/HR', area: 'Áreas 3, 7, 11 (Plantas)', chance: 100 },
+      { map: 'Citadel', rank: 'MR', area: 'Áreas 3, 7, 12 (Plantas)', chance: 100 },
+    ],
+  },
+  {
+    re: /\b(bitterbug|flashbug|godbug|thunderbug|fulgurbug|butterfly beetle|blossom cricket)\b/i,
+    locs: [
+      { map: 'Shrine Ruins', rank: 'LR/HR', area: 'Áreas 1, 5, 8, 12 (Insetos)', chance: 100 },
+      { map: 'Flooded Forest', rank: 'LR/HR', area: 'Áreas 3, 7, 11 (Insetos)', chance: 100 },
+      { map: 'Lava Caverns', rank: 'HR', area: 'Áreas 4, 9, 12 (Insetos)', chance: 100 },
+    ],
+  },
+  {
+    re: /\b(iron ore|earth crystal|machalite ore|pure machalite)\b/i,
+    locs: [
+      { map: 'Shrine Ruins', rank: 'LR/HR', area: 'Áreas 3, 6, 11, 13 (Mineração)', chance: 75 },
+      { map: 'Sandy Plains', rank: 'LR/HR', area: 'Áreas 4, 8, 11 (Mineração)', chance: 70 },
+    ],
+  },
+  {
+    re: /\b(dragonite ore|lightcrystal|firestone|firecell stone|crystal cluster|loc lac ore)\b/i,
+    locs: [
+      { map: 'Lava Caverns', rank: 'LR/HR', area: 'Áreas 2, 6, 10, 14 (Mineração)', chance: 60 },
+      { map: 'Flooded Forest', rank: 'LR/HR', area: 'Áreas 4, 9, 13 (Mineração)', chance: 50 },
+    ],
+  },
+  {
+    re: /\b(carbalite ore|fucium ore|novacrystal|bhernastone|val habar quartz|dundormarin|minegardenite)\b/i,
+    locs: [
+      { map: 'Lava Caverns', rank: 'HR', area: 'Áreas 6, 10, 13, 14 (Mineração HR)', chance: 45 },
+      { map: 'Frost Islands', rank: 'HR', area: 'Áreas 4, 8, 12 (Mineração HR)', chance: 45 },
+      { map: 'Jungle', rank: 'MR', area: 'Áreas 3, 7, 10 (Mineração MR)', chance: 45 },
+    ],
+  },
+  {
+    re: /\b(monster bone|mystery bone|sturdy bone|quality bone|stoutbone|jumbo bone|great stoutbone|pale bone|chalcedony bone)\b/i,
+    locs: [
+      { map: 'Shrine Ruins', rank: 'LR/HR', area: 'Áreas 4, 7, 11 (Pilha de Ossos)', chance: 65 },
+      { map: 'Sandy Plains', rank: 'LR/HR', area: 'Áreas 3, 7, 10, 12 (Pilha de Ossos)', chance: 65 },
+      { map: 'Frost Islands', rank: 'LR/HR', area: 'Áreas 3, 6, 9 (Pilha de Ossos)', chance: 60 },
+    ],
+  },
+  {
+    re: /\b(dragonbone relic|colossal bone|elder dragon bone)\b/i,
+    locs: [
+      { map: 'Lava Caverns', rank: 'HR', area: 'Áreas 5, 11, 14 (Pilha de Ossos HR)', chance: 50 },
+      { map: 'Citadel', rank: 'MR', area: 'Áreas 4, 9, 13 (Pilha de Ossos MR)', chance: 55 },
+    ],
+  },
+  {
+    re: /\b(cactus|desert berry|dung)\b/i,
+    locs: [
+      { map: 'Sandy Plains', rank: 'LR/HR', area: 'Áreas 2, 6, 9, 11 (Coleta Especial)', chance: 80 },
+    ],
+  },
+  {
+    re: /\b(fertile mud|rich mud|tropical berry)\b/i,
+    locs: [
+      { map: 'Flooded Forest', rank: 'LR/HR', area: 'Áreas 4, 8, 13 (Coleta Especial)', chance: 75 },
+    ],
+  },
+  {
+    re: /\b(sushifish|whetfish|great whetfish|gastronome tuna|gourmet fish|springnight carp)\b/i,
+    locs: [
+      { map: 'Shrine Ruins', rank: 'LR/HR', area: 'Áreas 1, 10, 12 (Pesca)', chance: 75 },
+      { map: 'Frost Islands', rank: 'LR/HR', area: 'Áreas 2, 5, 12 (Pesca)', chance: 70 },
+      { map: 'Lava Caverns', rank: 'LR/HR', area: 'Áreas 5, 11 (Pesca)', chance: 65 },
+    ],
+  },
+];
+
+// Build Rise monster map for matching Rise monster drops & recipes from World
+const riseCatalogMonsters = catalogMonsters.filter((m) =>
+  (m.games || []).includes('Monster Hunter Rise')
+);
 const riseMonstersObj = {};
 const allQuestsArr = crimsonQuests.quests || crimsonQuests || [];
 for (const q of allQuestsArr) {
@@ -771,6 +1054,64 @@ for (const q of allQuestsArr) {
         location: q.locale || '',
         type: q.questType || 'Hunt',
       });
+    }
+  }
+}
+
+for (const it of riseItemsList) {
+  // 1) Gathering rules
+  for (const rule of RISE_GATHER_RULES) {
+    if (rule.re.test(it.name)) {
+      for (const loc of rule.locs) {
+        if (!it.locations.some((x) => x.map === loc.map)) it.locations.push(loc);
+      }
+      break;
+    }
+  }
+  // 2) Inherit classic recipes from World for shared consumables/tools/ammo
+  const worldRef = mhwItemsByLower.get(it.name.toLowerCase());
+  if (worldRef?.recipes?.length) {
+    it.recipes = worldRef.recipes;
+  }
+  // 3) Match monster part items to Rise monsters
+  const lowName = it.name.toLowerCase();
+  for (const mon of riseCatalogMonsters) {
+    const monLow = mon.name.toLowerCase();
+    const firstWord = monLow.split(' ')[0];
+    if (
+      lowName.startsWith(monLow + ' ') ||
+      (firstWord.length >= 5 && lowName.startsWith(firstWord + ' '))
+    ) {
+      const rank = /\+|carapace|cortex|shard|mantle|pallium|gem|ruby|orb|plate|fellwing|hardclaw|hardfang|lash/i.test(
+        it.name
+      )
+        ? 'HR'
+        : 'LR/HR';
+      const chance = /gem|ruby|orb|mantle|pallium/i.test(it.name)
+        ? 3
+        : /plate/i.test(it.name)
+          ? 7
+          : 25;
+      it.dropsFrom.push({
+        monsterId: mon.id,
+        monsterName: mon.name,
+        rank,
+        method: 'Carve / Target Reward',
+        methodPt: 'Esfolar / Recompensa',
+        chance,
+      });
+      if (!riseMonstersObj[mon.id]) riseMonstersObj[mon.id] = { quests: [], drops: [] };
+      riseMonstersObj[mon.id].drops.push({
+        item: it.name,
+        itemPt: it.namePt,
+        itemId: it.id,
+        rank,
+        method: 'Carve / Target Reward',
+        methodPt: 'Esfolar / Recompensa',
+        qty: 1,
+        chance,
+      });
+      break;
     }
   }
 }
@@ -800,7 +1141,7 @@ function extractSqliteGame(gameName, dbPath, outFileName) {
   const hasIconColor = itemCols.includes('icon_color');
   const rawItems = db
     .prepare(
-      `SELECT _id, name, description, rarity, carry_capacity, sell, icon_name${hasIconColor ? ', icon_color' : ''} FROM items WHERE name IS NOT NULL AND name != '' AND COALESCE(type, '') NOT IN ('Weapon', 'Armor', 'Palico Armor', 'Palico Weapon', 'Decoration')`
+      `SELECT _id, name, description, rarity, carry_capacity, buy, sell, icon_name${hasIconColor ? ', icon_color' : ''} FROM items WHERE name IS NOT NULL AND name != '' AND COALESCE(type, '') NOT IN ('Weapon', 'Armor', 'Palico Armor', 'Palico Weapon', 'Decoration')`
     )
     .all();
 
@@ -827,6 +1168,7 @@ function extractSqliteGame(gameName, dbPath, outFileName) {
       rarity: r.rarity || 1,
       carry: r.carry_capacity || 0,
       value: r.sell || 0,
+      buy: r.buy || 0,
       icon: officialIcon,
       recipes: [],
       locations: [],
@@ -1088,4 +1430,120 @@ console.log(
   `  -> mhp3rd.json: ${mhp3Out.items.length} items, ${Object.keys(mhp3Out.monsters).length} monsters`
 );
 
-console.log('Done building all 6 game databases in public/data/games/!');
+// ============================================================================
+// 7) CROSS-GAME ITEM SOURCES INDEX (public/data/item-sources-by-game.json)
+// Allows any item page to show "Onde Encontrar por Jogo" across all 6 games!
+// ============================================================================
+console.log('7) Building item-sources-by-game.json...');
+const allGameFiles = [
+  'wilds.json',
+  'world.json',
+  'rise.json',
+  'mhgu.json',
+  'mh4u.json',
+  'mhp3rd.json',
+];
+const mapsCatalog = JSON.parse(
+  await fs.readFile(path.resolve('src/data/maps.json'), 'utf8')
+);
+const monsterHabitatsById = new Map(
+  catalogMonsters.map((m) => [m.id, (m.habitatsEn || m.habitats || []).slice(0, 3)])
+);
+const mapsByGameMonster = new Map();
+for (const mp of mapsCatalog) {
+  const mapLabel = mp.nameEn || mp.namePt || mp.id;
+  for (const mRef of mp.monsterIds || []) {
+    const mId = resolveMonsterId(mRef) || slugify(mRef);
+    const key = `${mp.game}::${mId}`;
+    if (!mapsByGameMonster.has(key)) mapsByGameMonster.set(key, []);
+    if (!mapsByGameMonster.get(key).includes(mapLabel)) {
+      mapsByGameMonster.get(key).push(mapLabel);
+    }
+  }
+}
+
+const NON_SHOP_RE =
+  /\b(scale|carapace|shell|cortex|shard|hide|pelt|fur|mane|fang|claw|talon|horn|antler|tusk|wing|fellwing|webbing|tail|lash|plate|gem|ruby|mantle|pallium|medulla|marrow|jaw|skull|crest|beak|fin|spine|rib|sac|gland|blood|tear|ore|crystal|stone|bone|relic|fossil|amber|opal|ticket|voucher|coin|certificate|commendation|egg|jewel|feystone|streamstone|sphere)\b/i;
+
+const crossGameIndex = {};
+for (const fname of allGameFiles) {
+  const gData = JSON.parse(
+    await fs.readFile(path.join(OUT_DIR, fname), 'utf8')
+  );
+  const gName = gData.game;
+  // Map monsterId -> unique quest locations in this specific game
+  const monLocsInGame = new Map();
+  for (const [mId, mInfo] of Object.entries(gData.monsters || {})) {
+    const locs = [
+      ...new Set(
+        (mInfo.quests || [])
+          .map((q) => q.location)
+          .filter((l) => l && !/arena|special|slayground/i.test(l))
+      ),
+    ].slice(0, 4);
+    if (locs.length) monLocsInGame.set(mId, locs);
+  }
+
+  for (const it of gData.items || []) {
+    const slug = it.id;
+    if (!slug) continue;
+    if (!crossGameIndex[slug]) crossGameIndex[slug] = {};
+
+    const gather = (it.locations || []).slice(0, 6).map((l) => ({
+      m: l.map,
+      r: l.rank,
+      a: l.area,
+      c: l.chance || 0,
+    }));
+
+    // Deduplicate monsters by monsterId, keeping highest drop %
+    const monBest = new Map();
+    for (const d of it.dropsFrom || []) {
+      const prev = monBest.get(d.monsterId);
+      if (!prev || (d.chance || 0) > (prev.c || 0)) {
+        const qMaps = monLocsInGame.get(d.monsterId) || [];
+        const atlasMaps = mapsByGameMonster.get(`${gName}::${d.monsterId}`) || [];
+        const fallbackMaps = monsterHabitatsById.get(d.monsterId) || [];
+        const maps = qMaps.length
+          ? qMaps
+          : atlasMaps.length
+            ? atlasMaps
+            : fallbackMaps;
+        monBest.set(d.monsterId, {
+          id: d.monsterId,
+          n: d.monsterName,
+          r: d.rank,
+          c: d.chance || 0,
+          maps: maps.slice(0, 3),
+        });
+      }
+    }
+    const monsters = Array.from(monBest.values())
+      .sort((a, b) => b.c - a.c)
+      .slice(0, 5);
+
+    const isShopItem =
+      it.buy > 0 &&
+      monsters.length === 0 &&
+      (it.rarity || 1) <= 3 &&
+      !NON_SHOP_RE.test(it.name);
+    const shop = isShopItem ? it.buy : 0;
+    const craft = (it.recipes || []).length > 0 ? 1 : 0;
+
+    crossGameIndex[slug][gName] = {
+      ...(gather.length ? { g: gather } : {}),
+      ...(monsters.length ? { d: monsters } : {}),
+      ...(shop ? { s: shop } : {}),
+      ...(craft ? { c: 1 } : {}),
+    };
+  }
+}
+
+await fs.writeFile(
+  path.resolve('public/data/item-sources-by-game.json'),
+  JSON.stringify(crossGameIndex)
+);
+console.log(
+  `  -> item-sources-by-game.json: ${Object.keys(crossGameIndex).length} unique items indexed across all 6 games!`
+);
+console.log('Done building all 6 game databases + cross-game index!');

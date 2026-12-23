@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mh-bestiario-v4';
+const CACHE_NAME = 'mh-bestiario-v5';
 const APP_SHELL = [
   '/',
   '/index.html',
