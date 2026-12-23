@@ -21,9 +21,9 @@ import { UI } from '../utils/i18n';
 
 const ELEMENT_ORDER = ['fire', 'water', 'thunder', 'ice', 'dragon'];
 
-function renderStars(count) {
-  if (!count || count <= 0) return '✕';
-  return '★'.repeat(Math.min(3, count)) + '☆'.repeat(Math.max(0, 3 - count));
+function renderRatingValue(count) {
+  if (!count || count <= 0) return '0';
+  return `${Math.min(3, count)}★`;
 }
 
 function CompareColumn({
@@ -204,7 +204,7 @@ function CompareColumn({
                         className={`weakness-stars ${stars === 0 ? 'immune' : ''}`}
                         style={stars > 0 ? { color: meta.color } : undefined}
                       >
-                        {renderStars(stars)}
+                        {renderRatingValue(stars)}
                       </span>
                     </div>
                   );
@@ -382,8 +382,7 @@ export default function MonsterCompareSpread({
                             key={el}
                             title={translateElement(el, lang)}
                           >
-                            {ELEMENTS_META[el].symbol}
-                            {'★'.repeat(s)}
+                            {ELEMENTS_META[el].symbol} {s}★
                           </span>
                         );
                       })}

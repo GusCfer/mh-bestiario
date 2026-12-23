@@ -32,6 +32,7 @@ function StatMeter({ label, value }) {
             className={`weapon-stat-pip ${n <= value ? 'filled' : ''}`}
           />
         ))}
+        <span className="weapon-stat-num">{value}/5</span>
       </div>
     </div>
   );

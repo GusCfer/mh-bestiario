@@ -40,9 +40,9 @@ import { UI } from '../utils/i18n';
 const ELEMENT_ORDER = ['fire', 'water', 'thunder', 'ice', 'dragon'];
 const STATUS_ORDER = ['poison', 'sleep', 'paralysis', 'blast', 'stun'];
 
-function renderStars(count) {
-  if (!count || count <= 0) return '✕';
-  return '★'.repeat(Math.min(3, count)) + '☆'.repeat(Math.max(0, 3 - count));
+function renderRatingValue(count) {
+  if (!count || count <= 0) return '0';
+  return `${Math.min(3, count)}★`;
 }
 
 function getStatusRating(statusMap, key) {
@@ -88,13 +88,13 @@ function HitzonesTable({ monster, lang, t }) {
                   {lang === 'en' ? p.partEn || p.part : p.part}
                 </td>
                 <td className={p.slash >= 3 ? 'hz-high' : ''}>
-                  {renderStars(p.slash)}
+                  {renderRatingValue(p.slash)}
                 </td>
                 <td className={p.blunt >= 3 ? 'hz-high' : ''}>
-                  {renderStars(p.blunt)}
+                  {renderRatingValue(p.blunt)}
                 </td>
                 <td className={p.pierce >= 3 ? 'hz-high' : ''}>
-                  {renderStars(p.pierce)}
+                  {renderRatingValue(p.pierce)}
                 </td>
                 <td>
                   <div className="hz-badges">
@@ -210,7 +210,7 @@ function WeaknessSection({ monster, lang, t }) {
                   className={`weakness-stars ${stars === 0 ? 'immune' : ''}`}
                   style={stars > 0 ? { color: meta.color } : undefined}
                 >
-                  {isImmune ? t.immune : renderStars(stars)}
+                  {isImmune ? t.immune : renderRatingValue(stars)}
                 </span>
               </div>
             );
@@ -234,8 +234,8 @@ function WeaknessSection({ monster, lang, t }) {
                   <span>
                     {meta.symbol} {translateStatus(stKey, lang)}
                   </span>
-                  <span style={{ color: meta.color, letterSpacing: 1 }}>
-                    {renderStars(rating)}
+                  <span style={{ color: meta.color, fontWeight: 700 }}>
+                    {renderRatingValue(rating)}
                   </span>
                 </div>
               );
@@ -657,9 +657,7 @@ export default function MonsterDossierPage({
         {dangerCount && (
           <span className="stat-seal">
             {t.threat}
-            <span className="danger-stars">
-              {'★'.repeat(Math.min(6, Math.ceil(dangerCount / 1.5)))}
-            </span>
+            <strong className="danger-stars">{dangerCount}/10</strong>
           </span>
         )}
         <span className="stat-seal">
