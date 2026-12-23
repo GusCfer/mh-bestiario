@@ -1,7 +1,5 @@
-const CACHE_NAME = 'mh-bestiario-v7';
+const CACHE_NAME = 'mh-bestiario-v8';
 const APP_SHELL = [
-  '/',
-  '/index.html',
   '/manifest.webmanifest',
   '/favicon.svg',
   '/icons/icon-192.png',
@@ -35,23 +33,29 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Always network-first; never serve stale cached JSON from old versions
+  // Never intercept /data/ JSON files or HTML navigations with stale cache
+  const isNavigation =
+    request.mode === 'navigate' ||
+    url.pathname === '/' ||
+    url.pathname.endsWith('.html');
+  const isData = url.pathname.startsWith('/data/');
+
+  if (isNavigation || isData) {
+    event.respondWith(
+      fetch(request, { cache: 'no-store' }).catch(() => caches.match(request))
+    );
+    return;
+  }
+
   event.respondWith(
     fetch(request)
       .then((response) => {
-        if (
-          response &&
-          response.status === 200 &&
-          response.type === 'basic' &&
-          !url.pathname.startsWith('/data/')
-        ) {
+        if (response && response.status === 200 && response.type === 'basic') {
           const copy = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
         }
         return response;
       })
-      .catch(() =>
-        caches.match(request).then((cached) => cached || caches.match('/index.html'))
-      )
+      .catch(() => caches.match(request))
   );
 });

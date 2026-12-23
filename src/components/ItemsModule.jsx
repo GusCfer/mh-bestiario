@@ -168,6 +168,9 @@ export default function ItemsModule({
   }, [search, sourceFilter, selectedGame]);
 
   const selectedItem = useMemo(() => {
+    if (search.trim() && filteredItems.length === 0) {
+      return null;
+    }
     if (selectedItemId) {
       const inFiltered = filteredItems.find((i) => i.id === selectedItemId);
       if (inFiltered) return inFiltered;
@@ -176,8 +179,24 @@ export default function ItemsModule({
         if (exact) return exact;
       }
     }
-    return filteredItems[0] || allItems[0] || null;
+    return filteredItems[0] || (search.trim() ? null : allItems[0]) || null;
   }, [allItems, filteredItems, selectedItemId, search]);
+
+  // If current sourceFilter hides search matches, count how many match under 'all'
+  const unfilteredSearchCount = useMemo(() => {
+    if (sourceFilter === 'all' || !search.trim()) return 0;
+    const normQuery = normalizeText(search);
+    const rawTokens = normQuery ? normQuery.split(' ') : [];
+    const sig = rawTokens.filter((t) => !SEARCH_STOP_WORDS.has(t));
+    const tokens = sig.length > 0 ? sig : rawTokens;
+    if (!tokens.length) return 0;
+    let count = 0;
+    for (const it of allItems) {
+      const hay = `${normalizeText(it.namePt)} ${normalizeText(it.name)}`;
+      if (tokens.every((tok) => hay.includes(tok))) count++;
+    }
+    return count;
+  }, [allItems, search, sourceFilter]);
 
   const handleSelectGame = (g) => {
     setSelectedGame(g);
@@ -335,12 +354,28 @@ export default function ItemsModule({
                 </div>
               ) : displayedItems.length === 0 ? (
                 <div className="empty-parchment">
-                  {isEn
-                    ? 'No items found for these filters.'
-                    : 'Nenhum item encontrado para os filtros selecionados.'}
+                  <p style={{ margin: '0 0 8px' }}>
+                    {isEn
+                      ? `No items named "${search.trim()}" found in ${GAMES_META[selectedGame]?.short}.`
+                      : `Nenhum item com "${search.trim()}" encontrado em ${GAMES_META[selectedGame]?.short}.`}
+                  </p>
+                  {unfilteredSearchCount > 0 && (
+                    <button
+                      type="button"
+                      className="page-nav-btn page-nav-btn--primary"
+                      onClick={() => setSourceFilter('all')}
+                    >
+                      {isEn
+                        ? `Show ${unfilteredSearchCount} result(s) in All`
+                        : `Ver ${unfilteredSearchCount} resultado(s) em Todos`}
+                    </button>
+                  )}
                 </div>
               ) : (
-                <>
+                <div
+                  key={`${selectedGame}::${sourceFilter}::${normalizeText(search)}`}
+                  style={{ display: 'flex', flexDirection: 'column', gap: 'inherit' }}
+                >
                   {displayedItems.map((it) => {
                     const isSelected = !isMobile && it.id === selectedItem?.id;
                     return (
@@ -398,7 +433,7 @@ export default function ItemsModule({
                         : `Mostrar mais (${filteredItems.length - visibleLimit} restantes)`}
                     </button>
                   )}
-                </>
+                </div>
               )}
             </div>
 
