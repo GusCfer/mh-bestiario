@@ -1,4 +1,12 @@
-import { Download, Share, PlusSquare, MoreVertical, Smartphone, X } from 'lucide-react';
+import {
+  Download,
+  Share,
+  PlusSquare,
+  MoreVertical,
+  Smartphone,
+  X,
+} from 'lucide-react';
+import { UI } from '../utils/i18n';
 
 export default function InstallAppModal({
   isOpen,
@@ -6,8 +14,11 @@ export default function InstallAppModal({
   canNativeInstall,
   isIos,
   onTriggerNativeInstall,
+  lang = 'pt',
 }) {
   if (!isOpen) return null;
+  const t = UI[lang] || UI.pt;
+  const isEn = lang === 'en';
 
   return (
     <div
@@ -15,7 +26,7 @@ export default function InstallAppModal({
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="Baixar Bestiário como Aplicativo"
+      aria-label={t.installTitle}
     >
       <div
         className="lightbox-card install-modal-card"
@@ -25,7 +36,7 @@ export default function InstallAppModal({
           type="button"
           className="lightbox-close"
           onClick={onClose}
-          aria-label="Fechar janela de instalação"
+          aria-label={t.exit}
         >
           <X size={18} />
         </button>
@@ -33,18 +44,15 @@ export default function InstallAppModal({
         <div className="install-modal-badge" aria-hidden="true">
           <img
             src="/icons/icon-192.png"
-            alt="Ícone Anotações do Caçador"
+            alt={t.brandTitle}
             width={64}
             height={64}
             style={{ borderRadius: 14, border: '2px solid #c99d49' }}
           />
         </div>
 
-        <h2 className="install-modal-title">Instalar Bestiário como App</h2>
-        <p className="install-modal-desc">
-          Adicione as <strong>Anotações do Caçador</strong> à tela inicial do seu
-          celular para abrir em tela cheia, com carregamento rápido e acesso offline.
-        </p>
+        <h2 className="install-modal-title">{t.installTitle}</h2>
+        <p className="install-modal-desc">{t.installDesc}</p>
 
         {canNativeInstall ? (
           <button
@@ -56,27 +64,32 @@ export default function InstallAppModal({
             }}
           >
             <Download size={17} />
-            Instalar Aplicativo Agora
+            {t.installNow}
           </button>
         ) : isIos ? (
           <ol className="install-steps-list">
             <li>
               <Share size={16} />
               <span>
-                Toque no botão <strong>Compartilhar</strong> na barra inferior do
-                Safari.
+                {isEn
+                  ? 'Tap the Share button on Safari’s bottom bar.'
+                  : 'Toque no botão Compartilhar na barra inferior do Safari.'}
               </span>
             </li>
             <li>
               <PlusSquare size={16} />
               <span>
-                Role e toque em <strong>“Adicionar à Tela de Início”</strong>.
+                {isEn
+                  ? 'Scroll and tap “Add to Home Screen”.'
+                  : 'Role e toque em “Adicionar à Tela de Início”.'}
               </span>
             </li>
             <li>
               <Smartphone size={16} />
               <span>
-                Confirme em <strong>Adicionar</strong> para abrir como aplicativo.
+                {isEn
+                  ? 'Confirm Add to launch it like a native app.'
+                  : 'Confirme em Adicionar para abrir como aplicativo.'}
               </span>
             </li>
           </ol>
@@ -85,22 +98,25 @@ export default function InstallAppModal({
             <li>
               <MoreVertical size={16} />
               <span>
-                Toque no menu do navegador (<strong>⋮</strong> no canto superior
-                direito).
+                {isEn
+                  ? 'Tap the browser menu (⋮ in the top-right corner).'
+                  : 'Toque no menu do navegador (⋮ no canto superior direito).'}
               </span>
             </li>
             <li>
               <Download size={16} />
               <span>
-                Selecione <strong>“Instalar aplicativo”</strong> ou{' '}
-                <strong>“Adicionar à tela inicial”</strong>.
+                {isEn
+                  ? 'Select “Install app” or “Add to Home screen”.'
+                  : 'Selecione “Instalar aplicativo” ou “Adicionar à tela inicial”.'}
               </span>
             </li>
             <li>
               <Smartphone size={16} />
               <span>
-                Após hospedar no Firebase (HTTPS), o botão acima instalará com 1
-                toque automaticamente.
+                {isEn
+                  ? 'Open anytime directly from your home screen.'
+                  : 'Abra direto da sua tela inicial em tela cheia.'}
               </span>
             </li>
           </ol>

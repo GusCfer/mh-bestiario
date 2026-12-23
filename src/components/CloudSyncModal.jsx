@@ -1,5 +1,14 @@
-import { Cloud, CloudOff, LogIn, LogOut, RefreshCw, X, CheckCircle2 } from 'lucide-react';
+import {
+  Cloud,
+  CloudOff,
+  LogIn,
+  LogOut,
+  RefreshCw,
+  X,
+  CheckCircle2,
+} from 'lucide-react';
 import { isFirebaseConfigured } from '../firebase/config';
+import { UI } from '../utils/i18n';
 
 export default function CloudSyncModal({
   isOpen,
@@ -10,8 +19,10 @@ export default function CloudSyncModal({
   onLogin,
   onLogout,
   onManualSync,
+  lang = 'pt',
 }) {
   if (!isOpen) return null;
+  const t = UI[lang] || UI.pt;
 
   return (
     <div
@@ -19,7 +30,7 @@ export default function CloudSyncModal({
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="Sincronização na Nuvem com Firebase"
+      aria-label={t.cloudTitle}
     >
       <div
         className="lightbox-card install-modal-card"
@@ -29,38 +40,39 @@ export default function CloudSyncModal({
           type="button"
           className="lightbox-close"
           onClick={onClose}
-          aria-label="Fechar janela de sincronização"
+          aria-label={t.exit}
         >
           <X size={18} />
         </button>
 
         <div className="cloud-icon-circle" aria-hidden="true">
-          {user ? <Cloud size={30} color="#2b5e4a" /> : <CloudOff size={30} color="#7f1d1d" />}
+          {user ? (
+            <Cloud size={30} color="#2b5e4a" />
+          ) : (
+            <CloudOff size={30} color="#7f1d1d" />
+          )}
         </div>
 
-        <h2 className="install-modal-title">Sincronização da Guilda</h2>
+        <h2 className="install-modal-title">{t.cloudTitle}</h2>
 
         {!isFirebaseConfigured ? (
           <>
-            <p className="install-modal-desc">
-              Você está no <strong>Modo Local</strong>. Seus Favoritos, Monstros
-              Caçados, Coroas e Anotações Pessoais já estão sendo salvos neste
-              dispositivo.
-            </p>
+            <p className="install-modal-desc">{t.cloudLocalDesc}</p>
             <ol className="install-steps-list">
               <li>
                 <Cloud size={16} />
                 <span>
-                  Crie seu projeto no <strong>Firebase Console</strong> e preencha o{' '}
-                  <code>.env.local</code>.
+                  {lang === 'en'
+                    ? 'Create your Firebase project and fill in .env.local.'
+                    : 'Crie seu projeto no Firebase Console e preencha o .env.local.'}
                 </span>
               </li>
               <li>
                 <CheckCircle2 size={16} />
                 <span>
-                  Ative <strong>Authentication → Google</strong> e publique o{' '}
-                  <code>firestore.rules</code> para sincronizar PC e celular
-                  automaticamente.
+                  {lang === 'en'
+                    ? 'Enable Authentication → Google and deploy firestore.rules to sync PC & mobile.'
+                    : 'Ative Authentication → Google e publique o firestore.rules para sincronizar PC e celular.'}
                 </span>
               </li>
             </ol>
@@ -71,14 +83,14 @@ export default function CloudSyncModal({
               {user.photoURL && (
                 <img
                   src={user.photoURL}
-                  alt={user.displayName || 'Caçador'}
+                  alt={user.displayName || 'Hunter'}
                   className="cloud-user-avatar"
                   referrerPolicy="no-referrer"
                 />
               )}
               <div style={{ textAlign: 'left', minWidth: 0 }}>
                 <strong style={{ display: 'block', color: '#24140a' }}>
-                  {user.displayName || 'Caçador da Guilda'}
+                  {user.displayName || t.huntersGuild}
                 </strong>
                 <small style={{ color: '#6e553b' }}>{user.email}</small>
               </div>
@@ -88,10 +100,10 @@ export default function CloudSyncModal({
               Status:{' '}
               <strong>
                 {syncStatus === 'syncing'
-                  ? 'Sincronizando com o Firestore...'
+                  ? t.statusSyncing
                   : syncStatus === 'error'
-                    ? 'Erro ao sincronizar (salvo localmente)'
-                    : 'Sincronizado na nuvem ✓'}
+                    ? t.statusError
+                    : t.statusSynced}
               </strong>
             </p>
 
@@ -104,7 +116,7 @@ export default function CloudSyncModal({
                 disabled={syncStatus === 'syncing'}
               >
                 <RefreshCw size={15} />
-                Sincronizar
+                {t.syncNow}
               </button>
               <button
                 type="button"
@@ -113,20 +125,21 @@ export default function CloudSyncModal({
                 onClick={onLogout}
               >
                 <LogOut size={15} />
-                Sair
+                {t.signOut}
               </button>
             </div>
           </>
         ) : (
           <>
-            <p className="install-modal-desc">
-              Entre com sua conta <strong>Google</strong> para sincronizar seus{' '}
-              <strong>Favoritos</strong>, <strong>Caçados</strong>,{' '}
-              <strong>Coroas</strong> e <strong>Anotações Pessoais</strong> entre o
-              computador e o app no celular.
-            </p>
+            <p className="install-modal-desc">{t.cloudLoginDesc}</p>
             {authError && (
-              <p style={{ margin: '4px 0', color: '#7f1d1d', fontSize: '0.88rem' }}>
+              <p
+                style={{
+                  margin: '4px 0',
+                  color: '#7f1d1d',
+                  fontSize: '0.88rem',
+                }}
+              >
                 {authError}
               </p>
             )}
@@ -136,7 +149,7 @@ export default function CloudSyncModal({
               onClick={onLogin}
             >
               <LogIn size={16} />
-              Entrar com Google
+              {t.signInGoogle}
             </button>
           </>
         )}

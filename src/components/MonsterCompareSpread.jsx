@@ -15,8 +15,9 @@ import {
   GAMES_META,
   translateAilment,
   translateElement,
-  translateSpecies,
+  formatSpecies,
 } from '../utils/mhConstants';
+import { UI } from '../utils/i18n';
 
 const ELEMENT_ORDER = ['fire', 'water', 'thunder', 'ice', 'dragon'];
 
@@ -36,6 +37,8 @@ function CompareColumn({
   onSwap,
   onRandomDuel,
   onExitCompare,
+  lang,
+  t,
 }) {
   const sharedGames = useMemo(() => {
     if (!monster || !otherMonster) return new Set();
@@ -56,7 +59,7 @@ function CompareColumn({
       className={`parchment-page ${
         isLeft ? 'parchment-page--left' : 'parchment-page--right'
       }`}
-      aria-label={`Comparador - ${sideLabel}`}
+      aria-label={sideLabel}
     >
       <div className="page-content">
         <div className="page-header">
@@ -72,7 +75,7 @@ function CompareColumn({
                 onClick={onExitCompare}
               >
                 <ArrowLeft size={13} />
-                Sair
+                {t.exit}
               </button>
             ) : (
               <>
@@ -80,7 +83,6 @@ function CompareColumn({
                   type="button"
                   className="page-nav-btn"
                   onClick={onSwap}
-                  title="Inverter lados"
                 >
                   <ArrowLeftRight size={13} />
                 </button>
@@ -88,10 +90,9 @@ function CompareColumn({
                   type="button"
                   className="page-nav-btn"
                   onClick={onRandomDuel}
-                  title="Sortear duelo aleatório"
                 >
                   <Shuffle size={13} />
-                  Sortear
+                  {t.roll}
                 </button>
               </>
             )}
@@ -103,11 +104,11 @@ function CompareColumn({
             className="parchment-select"
             value={monster?.id || ''}
             onChange={(e) => onSelectMonster(e.target.value)}
-            aria-label={`Escolher monstro do ${sideLabel}`}
+            aria-label={sideLabel}
           >
             {monsters.map((m) => (
               <option key={m.id} value={m.id}>
-                {m.name} ({m.speciesPt || translateSpecies(m.speciesEn)})
+                {m.name} ({formatSpecies(m.speciesEn, lang)})
               </option>
             ))}
           </select>
@@ -135,10 +136,10 @@ function CompareColumn({
 
             <div style={{ textAlign: 'center', margin: '8px 0 10px' }}>
               <span className="species-tag">
-                {monster.speciesPt || translateSpecies(monster.speciesEn)}
+                {formatSpecies(monster.speciesEn, lang)}
               </span>
               <h3 className="compare-monster-name">{monster.name}</h3>
-              {monster.titlePt && (
+              {lang === 'pt' && monster.titlePt && (
                 <p className="monster-epithet" style={{ fontSize: '0.96rem' }}>
                   “{monster.titlePt}”
                 </p>
@@ -147,17 +148,17 @@ function CompareColumn({
 
             <div className="compare-metrics-grid">
               <div className={`compare-metric ${dangerHigher ? 'winner' : ''}`}>
-                <span className="compare-metric-label">Ameaça</span>
+                <span className="compare-metric-label">{t.threat}</span>
                 <strong className="compare-metric-val">
-                  {myDanger ? `${myDanger} / 10` : 'N/D'}
+                  {myDanger ? `${myDanger} / 10` : t.na}
                 </strong>
               </div>
               <div className={`compare-metric ${sizeHigher ? 'winner' : ''}`}>
                 <span className="compare-metric-label">
-                  <Ruler size={11} /> Comprimento
+                  <Ruler size={11} /> {t.length}
                 </span>
                 <strong className="compare-metric-val">
-                  {mySize ? `${(mySize / 100).toFixed(1)} m` : 'N/D'}
+                  {mySize ? `${(mySize / 100).toFixed(1)} m` : t.na}
                 </strong>
               </div>
               <div
@@ -168,10 +169,10 @@ function CompareColumn({
                 }`}
               >
                 <span className="compare-metric-label">
-                  <Gamepad2 size={11} /> Aparições
+                  <Gamepad2 size={11} /> {t.appearances}
                 </span>
                 <strong className="compare-metric-val">
-                  {monster.games?.length || 0} títulos
+                  {monster.games?.length || 0} {t.titlePlural}
                 </strong>
               </div>
             </div>
@@ -179,7 +180,7 @@ function CompareColumn({
             <div className="journal-section" style={{ marginTop: 10 }}>
               <h4 className="journal-section-title">
                 <Flame size={13} />
-                Fraquezas Elementais
+                {t.elemWeakShort}
               </h4>
               <div className="weakness-grid">
                 {ELEMENT_ORDER.map((elKey) => {
@@ -197,7 +198,7 @@ function CompareColumn({
                     >
                       <span className="weakness-symbol">{meta.symbol}</span>
                       <span className="weakness-name" style={{ color: meta.color }}>
-                        {meta.label}
+                        {translateElement(elKey, lang)}
                       </span>
                       <span
                         className={`weakness-stars ${stars === 0 ? 'immune' : ''}`}
@@ -214,23 +215,23 @@ function CompareColumn({
             <div className="journal-section">
               <h4 className="journal-section-title">
                 <ShieldAlert size={13} />
-                Elementos & Aflições
+                {t.elementsShort}
               </h4>
               <div className="tag-cloud">
                 {(monster.elementsEn || []).length === 0 &&
                 (monster.ailmentsEn || []).length === 0 ? (
-                  <span className="parchment-tag">Ataques físicos</span>
+                  <span className="parchment-tag">{t.physicalAttacks}</span>
                 ) : (
                   <>
                     {(monster.elementsEn || []).map((el) => (
                       <span key={el} className="parchment-tag">
                         {ELEMENTS_META[el.toLowerCase()]?.symbol || '✦'}{' '}
-                        {translateElement(el)}
+                        {translateElement(el, lang)}
                       </span>
                     ))}
                     {(monster.ailmentsEn || []).map((ail) => (
                       <span key={ail} className="parchment-tag">
-                        ⚠️ {translateAilment(ail)}
+                        ⚠️ {translateAilment(ail, lang)}
                       </span>
                     ))}
                   </>
@@ -241,7 +242,7 @@ function CompareColumn({
             <div className="journal-section">
               <h4 className="journal-section-title">
                 <Gamepad2 size={13} />
-                Jogos ({sharedGames.size} em comum)
+                {t.sharedGames(sharedGames.size)}
               </h4>
               <div className="tag-cloud">
                 {(monster.games || []).map((g) => (
@@ -266,9 +267,9 @@ function CompareColumn({
             className="page-nav-btn"
             onClick={() => monster && onOpenDossier(monster.id)}
           >
-            Abrir Ficha Completa
+            {t.openFullDossier}
           </button>
-          <span>{isLeft ? 'Desafiante A' : 'Desafiante B'}</span>
+          <span>{isLeft ? t.challengerA : t.challengerB}</span>
         </div>
       </div>
     </section>
@@ -286,7 +287,9 @@ export default function MonsterCompareSpread({
   onExitCompare,
   onOpenDossier,
   isMobile,
+  lang = 'pt',
 }) {
+  const t = UI[lang] || UI.pt;
   const leftMonster = monsters.find((m) => m.id === leftId) || monsters[0];
   const rightMonster =
     monsters.find((m) => m.id === rightId) || monsters[1] || monsters[0];
@@ -295,7 +298,7 @@ export default function MonsterCompareSpread({
     return (
       <section
         className="parchment-page parchment-page--right page-turn-forward"
-        aria-label="Comparador de Monstros"
+        aria-label={t.compareMonsters}
       >
         <div className="page-content">
           <div className="page-header">
@@ -305,11 +308,11 @@ export default function MonsterCompareSpread({
               onClick={onExitCompare}
             >
               <ArrowLeft size={13} />
-              Voltar
+              {t.back}
             </button>
-            <h2 className="page-title" style={{ fontSize: '0.92rem' }}>
-              <Swords size={15} />
-              Duelo
+            <h2 className="page-title" style={{ fontSize: '0.86rem' }}>
+              <Swords size={14} />
+              {t.duel}
             </h2>
             <button
               type="button"
@@ -361,20 +364,24 @@ export default function MonsterCompareSpread({
                     </div>
                     <strong className="compare-mobile-name">{m.name}</strong>
                     <span className="compare-mobile-species">
-                      {m.speciesPt || translateSpecies(m.speciesEn)}
+                      {formatSpecies(m.speciesEn, lang)}
                     </span>
                     <div className="compare-mobile-stat">
-                      Ameaça: <strong>{m.danger ? `${m.danger}/10` : 'N/D'}</strong>
+                      {t.threat}{' '}
+                      <strong>{m.danger ? `${m.danger}/10` : t.na}</strong>
                     </div>
                     <div className="compare-mobile-stat">
-                      Jogos: <strong>{m.games?.length || 0}</strong>
+                      {t.tabGames}: <strong>{m.games?.length || 0}</strong>
                     </div>
                     <div className="compare-mobile-weak">
                       {ELEMENT_ORDER.map((el) => {
                         const s = m.elementWeaknesses?.[el] || 0;
                         if (s < 2) return null;
                         return (
-                          <span key={el} title={ELEMENTS_META[el].label}>
+                          <span
+                            key={el}
+                            title={translateElement(el, lang)}
+                          >
                             {ELEMENTS_META[el].symbol}
                             {'★'.repeat(s)}
                           </span>
@@ -384,10 +391,14 @@ export default function MonsterCompareSpread({
                     <button
                       type="button"
                       className="wax-btn"
-                      style={{ marginTop: 6, width: '100%', justifyContent: 'center' }}
+                      style={{
+                        marginTop: 6,
+                        width: '100%',
+                        justifyContent: 'center',
+                      }}
                       onClick={() => onOpenDossier(m.id)}
                     >
-                      Ver Ficha
+                      {t.viewDossier}
                     </button>
                   </div>
                 ))}
@@ -402,7 +413,7 @@ export default function MonsterCompareSpread({
   return (
     <>
       <CompareColumn
-        sideLabel="Monstro A"
+        sideLabel={t.monsterA}
         monster={leftMonster}
         otherMonster={rightMonster}
         monsters={monsters}
@@ -412,9 +423,11 @@ export default function MonsterCompareSpread({
         onSwap={onSwap}
         onRandomDuel={onRandomDuel}
         onExitCompare={onExitCompare}
+        lang={lang}
+        t={t}
       />
       <CompareColumn
-        sideLabel="Monstro B"
+        sideLabel={t.monsterB}
         monster={rightMonster}
         otherMonster={leftMonster}
         monsters={monsters}
@@ -424,6 +437,8 @@ export default function MonsterCompareSpread({
         onSwap={onSwap}
         onRandomDuel={onRandomDuel}
         onExitCompare={onExitCompare}
+        lang={lang}
+        t={t}
       />
     </>
   );

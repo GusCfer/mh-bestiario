@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { computeGuildProgress } from '../utils/hunterPrep';
 import { exportGuildCardPng } from '../utils/guildCardExport';
+import { UI } from '../utils/i18n';
 
 const HUNTER_NAME_KEY = 'mh_bestiario_hunter_name_v1';
 
@@ -21,7 +22,9 @@ export default function GuildProgressModal({
   hunterLog,
   user,
   onFilterByGame,
+  lang = 'pt',
 }) {
+  const t = UI[lang] || UI.pt;
   const [customName, setCustomName] = useState(() => {
     try {
       return localStorage.getItem(HUNTER_NAME_KEY) || '';
@@ -32,8 +35,8 @@ export default function GuildProgressModal({
   const [exporting, setExporting] = useState(false);
 
   const stats = useMemo(
-    () => computeGuildProgress(monsters, hunterLog),
-    [monsters, hunterLog]
+    () => computeGuildProgress(monsters, hunterLog, lang),
+    [monsters, hunterLog, lang]
   );
 
   const featuredMonster = useMemo(() => {
@@ -53,7 +56,9 @@ export default function GuildProgressModal({
   if (!isOpen) return null;
 
   const displayName =
-    customName.trim() || user?.displayName || 'Caçador da Guilda';
+    customName.trim() ||
+    user?.displayName ||
+    (lang === 'en' ? 'Guild Hunter' : 'Caçador da Guilda');
 
   const handleNameChange = (val) => {
     setCustomName(val);
@@ -84,7 +89,7 @@ export default function GuildProgressModal({
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="Caderno de Progresso e Coroas da Guilda"
+      aria-label={t.guildCardKicker}
     >
       <div
         className="lightbox-card progress-modal-card"
@@ -94,7 +99,7 @@ export default function GuildProgressModal({
           type="button"
           className="lightbox-close"
           onClick={onClose}
-          aria-label="Fechar painel de progresso"
+          aria-label={t.exit}
         >
           <X size={18} />
         </button>
@@ -104,7 +109,7 @@ export default function GuildProgressModal({
             {stats.rankEmblem}
           </span>
           <div style={{ minWidth: 0, flex: 1 }}>
-            <p className="progress-kicker">Cartão da Guilda dos Caçadores</p>
+            <p className="progress-kicker">{t.guildCardKicker}</p>
             <h2 className="progress-rank-title">{stats.rankTitle}</h2>
           </div>
         </div>
@@ -113,11 +118,11 @@ export default function GuildProgressModal({
           <input
             type="text"
             className="parchment-input export-name-input"
-            placeholder={user?.displayName || 'Seu nome de caçador no cartão...'}
+            placeholder={user?.displayName || t.hunterNamePlaceholder}
             value={customName}
             onChange={(e) => handleNameChange(e.target.value)}
             maxLength={26}
-            aria-label="Nome exibido no Cartão da Guilda"
+            aria-label={t.hunterNamePlaceholder}
           />
           <button
             type="button"
@@ -126,7 +131,7 @@ export default function GuildProgressModal({
             disabled={exporting}
           >
             <Download size={14} />
-            {exporting ? 'Gerando...' : 'Baixar Cartão (PNG)'}
+            {exporting ? t.generating : t.downloadCard}
           </button>
         </div>
 
@@ -136,24 +141,26 @@ export default function GuildProgressModal({
             <strong>
               {stats.huntedCount} / {stats.total}
             </strong>
-            <span>Caçados ({stats.percent}%)</span>
+            <span>
+              {t.hunted} ({stats.percent}%)
+            </span>
           </div>
           <div className="progress-stat-box">
             <Crown size={15} color="#9e6d14" />
             <strong>
               {stats.miniCrownsCount} / {stats.goldCrownsCount}
             </strong>
-            <span>Coroas Mini / Ouro</span>
+            <span>{t.crownsLabel}</span>
           </div>
           <div className="progress-stat-box">
             <Star size={15} color="#b07d12" />
             <strong>{stats.favoritesCount}</strong>
-            <span>Favoritos</span>
+            <span>{t.favorites}</span>
           </div>
           <div className="progress-stat-box">
             <Feather size={15} color="#5b2710" />
             <strong>{stats.notesCount}</strong>
-            <span>Notas à Tinta</span>
+            <span>{t.notesLabel}</span>
           </div>
         </div>
 
@@ -161,7 +168,7 @@ export default function GuildProgressModal({
           <div className="journal-section">
             <h3 className="journal-section-title">
               <Trophy size={14} />
-              Progresso por Título (clique para filtrar o índice)
+              {t.progressByTitle}
             </h3>
             <div className="progress-games-list">
               {stats.byGame.map((g) => (
@@ -199,8 +206,10 @@ export default function GuildProgressModal({
           <div className="journal-section" style={{ marginBottom: 0 }}>
             <h3 className="journal-section-title">
               <Award size={14} />
-              Selos de Conquista da Guilda (
-              {stats.seals.filter((s) => s.unlocked).length}/{stats.seals.length})
+              {t.sealsHeading(
+                stats.seals.filter((s) => s.unlocked).length,
+                stats.seals.length
+              )}
             </h3>
             <div className="seals-grid">
               {stats.seals.map((seal) => (

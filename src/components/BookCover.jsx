@@ -1,6 +1,9 @@
 import { BookOpen } from 'lucide-react';
+import { UI } from '../utils/i18n';
 
-export default function BookCover({ totalMonsters, onOpen }) {
+export default function BookCover({ totalMonsters, onOpen, lang = 'pt' }) {
+  const t = UI[lang] || UI.pt;
+
   return (
     <div className="book-cover-stage">
       <div
@@ -11,14 +14,20 @@ export default function BookCover({ totalMonsters, onOpen }) {
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') onOpen();
         }}
-        aria-label="Abrir o Bestiário da Guilda"
+        aria-label={t.openGrimoire}
       >
         <div className="cover-frame">
           <div>
-            <p className="cover-subtitle">Comissão de Pesquisa • Guilda dos Caçadores</p>
+            <p className="cover-subtitle">{t.coverKicker}</p>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+            }}
+          >
             <div className="cover-emblem" aria-hidden="true">
               <svg width="86" height="86" viewBox="0 0 100 100" fill="none">
                 <circle
@@ -39,11 +48,9 @@ export default function BookCover({ totalMonsters, onOpen }) {
               </svg>
             </div>
 
-            <h1 className="cover-title">
-              Anotações do Caçador
-            </h1>
+            <h1 className="cover-title">{t.brandTitle}</h1>
             <p className="cover-subtitle" style={{ marginTop: 6 }}>
-              Bestiário Completo da Franquia Monster Hunter
+              {t.coverSub}
             </p>
           </div>
 
@@ -57,12 +64,14 @@ export default function BookCover({ totalMonsters, onOpen }) {
                 margin: '0 0 12px',
               }}
             >
-              {totalMonsters} Monstros Grandes • De Freedom Unite a Wilds
+              {t.coverCount(totalMonsters)}
             </p>
             <div className="cover-cta">
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+              <span
+                style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}
+              >
                 <BookOpen size={17} />
-                Abrir Grimório
+                {t.openGrimoire}
               </span>
             </div>
           </div>

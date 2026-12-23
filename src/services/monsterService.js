@@ -41,10 +41,26 @@ export async function fetchMonsters() {
       const q = query(collection(db, 'monsters'), orderBy('name', 'asc'));
       const snap = await getDocs(q);
       if (!snap.empty) {
-        const monsters = snap.docs.map((d) => ({
-          id: d.id,
-          ...d.data(),
-        }));
+        // Hydrate any newer schema fields (hitzones, EN fields) from bundled catalog if Firestore docs predate them
+        const local = await loadLocalCatalog();
+        const localById = new Map(local.map((item) => [item.id, item]));
+        const monsters = snap.docs.map((d) => {
+          const remote = d.data();
+          const fallback = localById.get(d.id) || {};
+          return {
+            ...fallback,
+            ...remote,
+            id: d.id,
+            hitzones: remote.hitzones || fallback.hitzones || null,
+            summaryEn: remote.summaryEn || fallback.summaryEn || '',
+            loreEn: remote.loreEn || fallback.loreEn || '',
+            tipsEn: remote.tipsEn || fallback.tipsEn || '',
+            habitatsEn:
+              remote.habitatsEn?.length > 0
+                ? remote.habitatsEn
+                : fallback.habitatsEn || [],
+          };
+        });
         memoryCache = { monsters, source: 'firestore' };
         return memoryCache;
       }

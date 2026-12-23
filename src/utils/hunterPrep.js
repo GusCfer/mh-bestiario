@@ -1,10 +1,19 @@
-import { ELEMENTS_META, STATUS_META, GAME_LIST, GAMES_META } from './mhConstants';
+import {
+  ELEMENTS_META,
+  STATUS_META,
+  GAME_LIST,
+  GAMES_META,
+  translateElement,
+  translateStatus,
+} from './mhConstants';
 
 /**
  * Generates an automatic Hunter's Preparation Loadout (weapons, status, items)
  * tailored to a monster's weaknesses, ailments, species, and habitats.
+ * - In PT-BR: item names include the English name in parentheses, e.g. "Fruta Nula (Nulberry)".
+ * - In EN: pure English item names and descriptions.
  */
-export function buildHunterPrep(monster) {
+export function buildHunterPrep(monster, lang = 'pt') {
   if (!monster) return { bestElements: [], bestStatuses: [], items: [] };
 
   const bestElements = Object.entries(monster.elementWeaknesses || {})
@@ -14,7 +23,9 @@ export function buildHunterPrep(monster) {
     .map(([key, stars]) => ({
       key,
       stars,
-      ...(ELEMENTS_META[key] || { label: key, symbol: '✦', color: '#5b2710' }),
+      label: translateElement(key, lang),
+      symbol: ELEMENTS_META[key]?.symbol || '✦',
+      color: ELEMENTS_META[key]?.color || '#5b2710',
     }));
 
   const bestStatuses = Object.entries(monster.statusWeaknesses || {})
@@ -24,22 +35,33 @@ export function buildHunterPrep(monster) {
     .map(([key, stars]) => ({
       key,
       stars,
-      ...(STATUS_META[key] || { label: key, symbol: '✦', color: '#5b2710' }),
+      label: translateStatus(key, lang),
+      symbol: STATUS_META[key]?.symbol || '✦',
+      color: STATUS_META[key]?.color || '#5b2710',
     }));
 
   const items = [];
-  const addItem = (icon, name, reason) => {
-    if (!items.some((i) => i.name === name)) {
-      items.push({ icon, name, reason });
+  const addItem = (icon, ptName, enName, ptReason, enReason) => {
+    const displayName = lang === 'en' ? enName : `${ptName} (${enName})`;
+    if (!items.some((i) => i.name === displayName)) {
+      items.push({
+        icon,
+        name: displayName,
+        reason: lang === 'en' ? enReason : ptReason,
+      });
     }
   };
 
   const ailments = (monster.ailmentsEn || []).map((a) => a.toLowerCase());
-  const habitatsJoined = (monster.habitatsPt || []).join(' ').toLowerCase();
+  const habitatsJoined = [
+    ...(monster.habitatsPt || []),
+    ...(monster.habitatsEn || []),
+  ]
+    .join(' ')
+    .toLowerCase();
   const species = (monster.speciesEn || '').toLowerCase();
   const nameLower = (monster.name || '').toLowerCase();
 
-  // Blights -> Nulberry
   if (
     ailments.some(
       (a) =>
@@ -49,25 +71,45 @@ export function buildHunterPrep(monster) {
         a.includes('frostbite')
     )
   ) {
-    addItem('🫐', 'Fruta Nula (Nulberry)', 'Remove pragas elementais, eflúvio e frenesi');
+    addItem(
+      '🫐',
+      'Fruta Nula',
+      'Nulberry',
+      'Remove pragas elementais, eflúvio e frenesi',
+      'Cures elemental blights, effluvium, and frenzy'
+    );
   }
 
-  // Poison
   if (ailments.some((a) => a.includes('poison'))) {
-    addItem('🧪', 'Remédio Herbal / Antídoto', 'Cura veneno rapidamente sem demorar');
+    addItem(
+      '🧪',
+      'Remédio Herbal / Antídoto',
+      'Herbal Medicine / Antidote',
+      'Cura veneno rapidamente sem perder ritmo',
+      'Quickly cures poison and restores minor HP'
+    );
   }
 
-  // Bleeding
   if (ailments.some((a) => a.includes('bleed'))) {
-    addItem('🥩', 'Carne Seca (Astera Jerky)', 'Estanca sangramento instantaneamente');
+    addItem(
+      '🥩',
+      'Carne Seca',
+      'Astera Jerky',
+      'Estanca sangramento instantaneamente',
+      'Instantly cures bleeding and recovers red HP'
+    );
   }
 
-  // Defense Down
   if (ailments.some((a) => a.includes('defen'))) {
-    addItem('🛡️', 'Semente de Armadura', 'Anula penalidade de defesa reduzida');
+    addItem(
+      '🛡️',
+      'Semente de Armadura',
+      'Adamant Seed',
+      'Anula penalidade de defesa reduzida',
+      'Negates Defense Down debuff'
+    );
   }
 
-  // Webbed / Snowman / Muddy / Mucus
   if (
     ailments.some(
       (a) =>
@@ -77,20 +119,35 @@ export function buildHunterPrep(monster) {
         a.includes('mucus')
     )
   ) {
-    addItem('🧴', 'Limpador (Cleanser)', 'Liberta de teia, neve, lama ou muco');
+    addItem(
+      '🧴',
+      'Limpador',
+      'Cleanser',
+      'Liberta de teia, neve, lama ou muco',
+      'Removes webbed, snowman, muddy, or mucus status'
+    );
   }
 
-  // Stench / Soiled
   if (ailments.some((a) => a.includes('stench') || a.includes('soil'))) {
-    addItem('🌿', 'Desodorante', 'Remove fedor para voltar a usar poções');
+    addItem(
+      '🌿',
+      'Desodorante',
+      'Deodorant',
+      'Remove fedor para voltar a usar poções',
+      'Clears stench so healing items can be used'
+    );
   }
 
-  // Sleep
   if (ailments.some((a) => a.includes('sleep'))) {
-    addItem('⚡', 'Bebida Energética', 'Evita cair no sono durante o combate');
+    addItem(
+      '⚡',
+      'Bebida Energética',
+      'Energy Drink',
+      'Evita cair no sono durante o combate',
+      'Prevents falling asleep mid-hunt'
+    );
   }
 
-  // Flying monsters -> Flash Pod
   if (
     species === 'flying wyvern' ||
     nameLower.includes('kushala') ||
@@ -99,44 +156,81 @@ export function buildHunterPrep(monster) {
     nameLower.includes('velkhana') ||
     nameLower.includes('malzeno')
   ) {
-    addItem('✨', 'Cápsula de Luz (Flash)', 'Derruba monstros em voo para janela de dano');
+    addItem(
+      '✨',
+      'Cápsula de Luz',
+      'Flash Pod',
+      'Derruba monstros em voo para janela de dano',
+      'Knocks airborne monsters out of the sky'
+    );
   }
 
-  // Burrowers -> Sonic Bomb
   if (
     species === 'piscine wyvern' ||
     nameLower.includes('diablos') ||
     nameLower.includes('balahara') ||
     nameLower.includes('nibelsnarf')
   ) {
-    addItem('🔊', 'Cápsula Sônica', 'Força o monstro a sair do subsolo/areia');
+    addItem(
+      '🔊',
+      'Cápsula Sônica',
+      'Sonic Pod',
+      'Força o monstro a sair do subsolo/areia',
+      'Forces burrowing monsters out of the ground'
+    );
   }
 
-  // Non-Elder capture gear
   if (species !== 'elder dragon' && species !== 'construct' && species !== '???') {
-    addItem('🕸️', 'Armadilha + Tranquilizante', 'Permite imobilizar ou capturar ao mancar');
+    addItem(
+      '🕸️',
+      'Armadilha + Tranquilizante',
+      'Trap + Tranq Bomb',
+      'Permite imobilizar ou capturar ao mancar',
+      'Immobilizes or captures when weakened'
+    );
   } else {
-    addItem('💣', 'Mega Bomba Barril', 'Imune a armadilhas; ótimo dano ao despertar');
+    addItem(
+      '💣',
+      'Mega Bomba Barril',
+      'Mega Barrel Bomb',
+      'Imune a armadilhas; ótimo dano ao despertar',
+      'Immune to traps; high wake-up burst damage'
+    );
   }
 
-  // Climate drinks
   if (
     habitatsJoined.includes('vulc') ||
     habitatsJoined.includes('lava') ||
     habitatsJoined.includes('oleídea') ||
+    habitatsJoined.includes('oilwell') ||
     habitatsJoined.includes('deserto') ||
-    habitatsJoined.includes('ermo')
+    habitatsJoined.includes('ermo') ||
+    habitatsJoined.includes('recess')
   ) {
-    addItem('🧊', 'Bebida Fria', 'Protege contra calor extremo do habitat');
+    addItem(
+      '🧊',
+      'Bebida Fria',
+      'Cool Drink',
+      'Protege contra calor extremo do habitat',
+      'Protects against extreme heat environments'
+    );
   }
   if (
     habitatsJoined.includes('gelo') ||
     habitatsJoined.includes('frígid') ||
+    habitatsJoined.includes('iceshard') ||
+    habitatsJoined.includes('hoarfrost') ||
     habitatsJoined.includes('neve') ||
     habitatsJoined.includes('tundra') ||
     habitatsJoined.includes('geada')
   ) {
-    addItem('☕', 'Bebida Quente', 'Mantém o vigor em regiões glaciais');
+    addItem(
+      '☕',
+      'Bebida Quente',
+      'Hot Drink',
+      'Mantém o vigor em regiões glaciais',
+      'Prevents stamina drain in freezing climates'
+    );
   }
 
   return {
@@ -146,10 +240,8 @@ export function buildHunterPrep(monster) {
   };
 }
 
-/**
- * Computes overall Hunter Rank, per-game progress, and unlockable Guild Seals.
- */
-export function computeGuildProgress(monsters, hunterLog) {
+export function computeGuildProgress(monsters, hunterLog, lang = 'pt') {
+  const isEn = lang === 'en';
   const total = monsters.length || 1;
   const huntedSet = new Set(hunterLog.hunted || []);
   const favSet = new Set(hunterLog.favorites || []);
@@ -162,26 +254,25 @@ export function computeGuildProgress(monsters, hunterLog) {
   const huntedCount = huntedSet.size;
   const percent = Math.round((huntedCount / total) * 100);
 
-  let rankTitle = 'Caçador Recruta';
+  let rankTitle = isEn ? 'Recruit Hunter' : 'Caçador Recruta';
   let rankEmblem = '🥉';
   if (percent >= 85) {
-    rankTitle = 'Lenda da Estrela Safira';
+    rankTitle = isEn ? 'Sapphire Star Legend' : 'Lenda da Estrela Safira';
     rankEmblem = '💠';
   } else if (percent >= 55) {
-    rankTitle = 'Mestre da Guilda';
+    rankTitle = isEn ? 'Guild Master' : 'Mestre da Guilda';
     rankEmblem = '👑';
   } else if (percent >= 30) {
-    rankTitle = 'Caçador de Rank Mestre';
+    rankTitle = isEn ? 'Master Rank Hunter' : 'Caçador de Rank Mestre';
     rankEmblem = '⚜️';
   } else if (percent >= 12) {
-    rankTitle = 'Caçador de Rank Alto';
+    rankTitle = isEn ? 'High Rank Hunter' : 'Caçador de Rank Alto';
     rankEmblem = '🛡️';
   } else if (huntedCount >= 1) {
-    rankTitle = 'Caçador de Campo';
+    rankTitle = isEn ? 'Field Hunter' : 'Caçador de Campo';
     rankEmblem = '⚔️';
   }
 
-  // Per-game progress
   const byGame = GAME_LIST.map((game) => {
     const inGame = monsters.filter((m) => (m.games || []).includes(game));
     const done = inGame.filter((m) => huntedSet.has(m.id)).length;
@@ -196,7 +287,6 @@ export function computeGuildProgress(monsters, hunterLog) {
     };
   });
 
-  // Species counters for badges
   const eldersHunted = monsters.filter(
     (m) => m.speciesEn === 'Elder Dragon' && huntedSet.has(m.id)
   ).length;
@@ -209,57 +299,73 @@ export function computeGuildProgress(monsters, hunterLog) {
     {
       id: 'first-hunt',
       icon: '⚔️',
-      title: 'Batismo de Caça',
-      desc: 'Marque seu primeiro monstro como caçado.',
+      title: isEn ? 'First Hunt' : 'Batismo de Caça',
+      desc: isEn
+        ? 'Mark your first monster as hunted.'
+        : 'Marque seu primeiro monstro como caçado.',
       unlocked: huntedCount >= 1,
     },
     {
       id: 'veteran-15',
       icon: '🛡️',
-      title: 'Veterano da Guilda',
-      desc: 'Cace pelo menos 15 monstros diferentes.',
+      title: isEn ? 'Guild Veteran' : 'Veterano da Guilda',
+      desc: isEn
+        ? 'Hunt at least 15 different monsters.'
+        : 'Cace pelo menos 15 monstros diferentes.',
       unlocked: huntedCount >= 15,
     },
     {
       id: 'elder-slayer',
       icon: '🐉',
-      title: 'Matador de Anciões',
-      desc: 'Cace 5 ou mais Dragões Anciões.',
+      title: isEn ? 'Elder Dragon Slayer' : 'Matador de Anciões',
+      desc: isEn
+        ? 'Hunt 5 or more Elder Dragons.'
+        : 'Cace 5 ou mais Dragões Anciões.',
       unlocked: eldersHunted >= 5,
     },
     {
       id: 'sky-lord',
       icon: '🦅',
-      title: 'Senhor dos Céus',
-      desc: 'Cace 10 ou mais Serpes Aladas.',
+      title: isEn ? 'King of the Skies' : 'Senhor dos Céus',
+      desc: isEn
+        ? 'Hunt 10 or more Flying Wyverns.'
+        : 'Cace 10 ou mais Serpes Aladas.',
       unlocked: wyvernsHunted >= 10,
     },
     {
       id: 'crown-collector',
       icon: '👑',
-      title: 'Colecionador de Coroas',
-      desc: 'Registre 5 coroas (Mini ou Ouro).',
+      title: isEn ? 'Crown Collector' : 'Colecionador de Coroas',
+      desc: isEn
+        ? 'Record 5 crowns (Mini or Gold).'
+        : 'Registre 5 coroas (Mini ou Ouro).',
       unlocked: miniSet.size + goldSet.size >= 5,
     },
     {
       id: 'scholar',
       icon: '✒️',
-      title: 'Erudito da Comissão',
-      desc: 'Escreva anotações pessoais em 3 monstros.',
+      title: isEn ? 'Commission Scholar' : 'Erudito da Comissão',
+      desc: isEn
+        ? 'Write personal notes on 3 monsters.'
+        : 'Escreva anotações pessoais em 3 monstros.',
       unlocked: notesCount >= 3,
     },
     {
       id: 'all-eras',
       icon: '🌍',
-      title: 'Viajante das Gerações',
-      desc: 'Cace monstros presentes em todos os 7 títulos.',
+      title: isEn ? 'Cross-Gen Hunter' : 'Viajante das Gerações',
+      desc: isEn
+        ? 'Hunt monsters appearing across all 7 titles.'
+        : 'Cace monstros presentes em todos os 7 títulos.',
       unlocked: gamesWithHunt >= 7,
     },
     {
       id: 'completionist',
       icon: '💠',
-      title: 'Mestre do Bestiário',
-      desc: 'Cace 100 monstros da franquia.',
+      title: isEn ? 'Bestiary Master' : 'Mestre do Bestiário',
+      desc: isEn
+        ? 'Hunt 100 monsters across the franchise.'
+        : 'Cace 100 monstros da franquia.',
       unlocked: huntedCount >= 100,
     },
   ];

@@ -14,8 +14,10 @@ import {
   ELEMENTS_META,
   GAME_LIST,
   GAMES_META,
-  translateSpecies,
+  formatSpecies,
+  translateElement,
 } from '../utils/mhConstants';
+import { UI } from '../utils/i18n';
 
 const ELEMENT_KEYS = ['fire', 'water', 'thunder', 'ice', 'dragon'];
 
@@ -32,8 +34,10 @@ export default function MonsterIndexPage({
   isMobile,
   flipKey,
   flipDirection,
+  lang = 'pt',
 }) {
   const [filtersOpenMobile, setFiltersOpenMobile] = useState(false);
+  const t = UI[lang] || UI.pt;
 
   const activeFilterCount =
     (filters.species !== 'all' ? 1 : 0) +
@@ -67,7 +71,7 @@ export default function MonsterIndexPage({
     <section
       key={isMobile ? `mobile-idx-${flipKey}` : 'desktop-idx'}
       className={`parchment-page parchment-page--left ${pageAnimClass}`}
-      aria-label="Índice do Bestiário"
+      aria-label={t.fieldIndex}
     >
       {isMobile && flipKey > 0 && (
         <div
@@ -81,8 +85,8 @@ export default function MonsterIndexPage({
       <div className="page-content">
         <div className="page-header">
           <h2 className="page-title">
-            <BookMarked size={18} />
-            Índice de Campo
+            <BookMarked size={17} />
+            {t.fieldIndex}
           </h2>
           <span className="page-counter">
             {monsters.length} / {totalCount}
@@ -92,11 +96,11 @@ export default function MonsterIndexPage({
         <div className="index-controls">
           <div className="search-toolbar-row">
             <div className="parchment-search-wrap">
-              <Search size={15} className="parchment-search-icon" />
+              <Search size={14} className="parchment-search-icon" />
               <input
                 type="text"
                 className="parchment-input"
-                placeholder="Buscar monstro, título ou habitat..."
+                placeholder={t.searchPlaceholder}
                 value={filters.search}
                 onChange={(e) => onFilterChange({ search: e.target.value })}
               />
@@ -105,7 +109,7 @@ export default function MonsterIndexPage({
                   type="button"
                   className="clear-search-btn"
                   onClick={() => onFilterChange({ search: '' })}
-                  aria-label="Limpar busca"
+                  aria-label={t.clear}
                 >
                   <X size={14} />
                 </button>
@@ -120,8 +124,9 @@ export default function MonsterIndexPage({
               onClick={() => setFiltersOpenMobile((v) => !v)}
               aria-expanded={filtersOpenMobile}
             >
-              <SlidersHorizontal size={14} />
-              Filtros{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
+              <SlidersHorizontal size={13} />
+              {t.filters}
+              {activeFilterCount > 0 ? ` (${activeFilterCount})` : ''}
             </button>
           </div>
 
@@ -135,12 +140,12 @@ export default function MonsterIndexPage({
                 className="parchment-select"
                 value={filters.species}
                 onChange={(e) => onFilterChange({ species: e.target.value })}
-                aria-label="Filtrar por classificação"
+                aria-label={t.allSpecies}
               >
-                <option value="all">Todas as Espécies</option>
+                <option value="all">{t.allSpecies}</option>
                 {speciesOptions.map((sp) => (
                   <option key={sp} value={sp}>
-                    {translateSpecies(sp)}
+                    {formatSpecies(sp, lang)}
                   </option>
                 ))}
               </select>
@@ -149,9 +154,9 @@ export default function MonsterIndexPage({
                 className="parchment-select"
                 value={filters.game}
                 onChange={(e) => onFilterChange({ game: e.target.value })}
-                aria-label="Filtrar por jogo"
+                aria-label={t.allGames}
               >
-                <option value="all">Todos os Jogos</option>
+                <option value="all">{t.allGames}</option>
                 {GAME_LIST.map((g) => (
                   <option key={g} value={g}>
                     {GAMES_META[g]?.short || g}
@@ -163,7 +168,7 @@ export default function MonsterIndexPage({
             <div className="quick-filter-row">
               <span
                 style={{
-                  fontSize: '0.76rem',
+                  fontSize: '0.74rem',
                   color: 'var(--ink-muted)',
                   fontWeight: 600,
                   display: 'inline-flex',
@@ -172,11 +177,12 @@ export default function MonsterIndexPage({
                 }}
               >
                 <Filter size={11} />
-                Fraqueza:
+                {t.weaknessLabel}
               </span>
               {ELEMENT_KEYS.map((elKey) => {
                 const meta = ELEMENTS_META[elKey];
                 const isActive = filters.weakness === elKey;
+                const elLabel = translateElement(elKey, lang);
                 return (
                   <button
                     key={elKey}
@@ -185,10 +191,10 @@ export default function MonsterIndexPage({
                     onClick={() =>
                       onFilterChange({ weakness: isActive ? 'all' : elKey })
                     }
-                    title={`Filtrar monstros fracos a ${meta.label}`}
+                    title={elLabel}
                   >
                     <span>{meta.symbol}</span>
-                    <span>{meta.label}</span>
+                    <span>{elLabel}</span>
                   </button>
                 );
               })}
@@ -207,7 +213,7 @@ export default function MonsterIndexPage({
                   }
                 >
                   <Star size={11} />
-                  Favoritos ({favoritesSet.size})
+                  {t.favorites} ({favoritesSet.size})
                 </button>
                 <button
                   type="button"
@@ -217,7 +223,7 @@ export default function MonsterIndexPage({
                   }
                 >
                   <CheckCircle2 size={11} />
-                  Caçados ({huntedSet.size})
+                  {t.hunted} ({huntedSet.size})
                 </button>
                 {hasActiveFilters && (
                   <button
@@ -227,21 +233,21 @@ export default function MonsterIndexPage({
                     style={{ color: '#7f1d1d' }}
                   >
                     <X size={11} />
-                    Limpar
+                    {t.clear}
                   </button>
                 )}
               </div>
 
               <select
                 className="parchment-select"
-                style={{ width: 'auto', padding: '3px 7px', fontSize: '0.8rem' }}
+                style={{ width: 'auto', padding: '3px 7px', fontSize: '0.78rem' }}
                 value={filters.sort}
                 onChange={(e) => onFilterChange({ sort: e.target.value })}
-                aria-label="Ordenação"
+                aria-label="Sort"
               >
-                <option value="name">A → Z</option>
-                <option value="danger">Maior Perigo</option>
-                <option value="games">Mais Jogos</option>
+                <option value="name">{t.sortAZ}</option>
+                <option value="danger">{t.sortDanger}</option>
+                <option value="games">{t.sortGames}</option>
               </select>
             </div>
           </div>
@@ -250,13 +256,10 @@ export default function MonsterIndexPage({
         <div
           className="monster-index-list"
           role="listbox"
-          aria-label="Lista de monstros"
+          aria-label={t.fieldIndex}
         >
           {monsters.length === 0 ? (
-            <div className="empty-parchment">
-              Nenhum registro encontrado no arquivo da Guilda para os filtros
-              selecionados.
-            </div>
+            <div className="empty-parchment">{t.emptyIndex}</div>
           ) : (
             monsters.map((m) => {
               const isSelected = !isMobile && m.id === selectedId;
@@ -278,7 +281,7 @@ export default function MonsterIndexPage({
                     <MonsterImage
                       src={m.iconUrl}
                       fallbackSrc={m.renderUrl}
-                      alt={`Ícone de ${m.name}`}
+                      alt={m.name}
                       className="monster-row-icon"
                     />
                   </div>
@@ -286,18 +289,18 @@ export default function MonsterIndexPage({
                   <div>
                     <div className="monster-row-name">{m.name}</div>
                     <div className="monster-row-meta">
-                      <span>{m.speciesPt || translateSpecies(m.speciesEn)}</span>
+                      <span>{formatSpecies(m.speciesEn, lang)}</span>
                       {m.games?.length > 0 && (
                         <span>
                           • {m.games.length}{' '}
-                          {m.games.length === 1 ? 'jogo' : 'jogos'}
+                          {m.games.length === 1 ? t.gameSingular : t.gamePlural}
                         </span>
                       )}
                     </div>
                   </div>
 
                   <div className="monster-row-badges">
-                    <div className="weakness-mini-dots" title="Principais fraquezas">
+                    <div className="weakness-mini-dots">
                       {topWeaknesses.map(([k]) => (
                         <span key={k}>{ELEMENTS_META[k]?.symbol || ''}</span>
                       ))}
@@ -307,7 +310,7 @@ export default function MonsterIndexPage({
                         <Star size={12} fill="currentColor" />
                       )}
                       {huntedSet.has(m.id) && <CheckCircle2 size={12} />}
-                      {isMobile && <ChevronRight size={15} color="#6e553b" />}
+                      {isMobile && <ChevronRight size={14} color="#6e553b" />}
                     </div>
                   </div>
                 </button>
@@ -317,11 +320,7 @@ export default function MonsterIndexPage({
         </div>
 
         <div className="page-footer">
-          <span>
-            {isMobile
-              ? 'Toque em um monstro para virar a página'
-              : 'Arquivo da Comissão de Pesquisa'}
-          </span>
+          <span>{isMobile ? t.tapMonsterHint : t.researchArchive}</span>
           <span>Fólio I</span>
         </div>
       </div>

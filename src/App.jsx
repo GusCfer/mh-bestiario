@@ -13,6 +13,7 @@ import {
   Cloud,
   CloudOff,
   Settings,
+  Languages,
 } from 'lucide-react';
 import {
   fetchMonsters,
@@ -30,6 +31,7 @@ import {
   saveSoundEnabled,
   playPageTurnSound,
 } from './utils/pageSound';
+import { loadLanguage, saveLanguage, UI } from './utils/i18n';
 import { usePwaInstall } from './hooks/usePwaInstall';
 import BookCover from './components/BookCover';
 import MonsterIndexPage from './components/MonsterIndexPage';
@@ -99,6 +101,20 @@ export default function App() {
   );
   const [flipState, setFlipState] = useState({ key: 0, dir: 'next' });
   const [soundEnabled, setSoundEnabled] = useState(() => loadSoundEnabled());
+  const [lang, setLang] = useState(() => loadLanguage());
+  const t = UI[lang] || UI.pt;
+
+  useEffect(() => {
+    document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
+  }, [lang]);
+
+  const handleToggleLanguage = useCallback(() => {
+    setLang((prev) => {
+      const next = prev === 'pt' ? 'en' : 'pt';
+      saveLanguage(next);
+      return next;
+    });
+  }, []);
 
   const [lightboxMonster, setLightboxMonster] = useState(null);
   const [installModalOpen, setInstallModalOpen] = useState(false);
@@ -254,7 +270,10 @@ export default function App() {
           m.speciesEn,
           m.summaryPt,
           m.lorePt,
+          m.summaryEn,
+          m.loreEn,
           ...(m.habitatsPt || []),
+          ...(m.habitatsEn || []),
           ...(m.games || []),
         ]
           .filter(Boolean)
@@ -553,10 +572,8 @@ export default function App() {
             <Compass size={19} />
           </div>
           <div style={{ minWidth: 0 }}>
-            <h1 className="guild-brand-title">Anotações do Caçador</h1>
-            <p className="guild-brand-sub">
-              Bestiário da Guilda • {monsters.length} Monstros
-            </p>
+            <h1 className="guild-brand-title">{t.brandTitle}</h1>
+            <p className="guild-brand-sub">{t.brandSub(monsters.length)}</p>
           </div>
         </div>
 
@@ -566,10 +583,10 @@ export default function App() {
               type="button"
               className="topbar-btn topbar-btn--install"
               onClick={handleInstallClick}
-              title="Baixar o bestiário como aplicativo no celular"
+              title={t.downloadApp}
             >
               <Download size={13} />
-              <span>Baixar App</span>
+              <span>{t.downloadApp}</span>
             </button>
           )}
 
@@ -580,29 +597,29 @@ export default function App() {
               onClick={() => setSettingsMenuOpen((v) => !v)}
               aria-expanded={settingsMenuOpen}
               aria-haspopup="menu"
-              title="Opções da Guilda"
+              title={t.optionsHeader}
             >
               {user?.photoURL ? (
                 <img
                   src={user.photoURL}
-                  alt="Conta"
+                  alt="Account"
                   className="topbar-avatar"
                   referrerPolicy="no-referrer"
                 />
               ) : (
                 <Settings size={14} />
               )}
-              <span>Opções</span>
+              <span>{t.options}</span>
             </button>
 
             {settingsMenuOpen && (
               <div
                 className="settings-dropdown"
                 role="menu"
-                aria-label="Opções do Bestiário"
+                aria-label={t.optionsHeader}
               >
                 <div className="settings-dropdown-header">
-                  Opções da Guilda
+                  {t.optionsHeader}
                 </div>
 
                 <button
@@ -615,7 +632,7 @@ export default function App() {
                   }}
                 >
                   <Trophy size={15} />
-                  <span>Progresso & Coroas</span>
+                  <span>{t.progressCrowns}</span>
                   <span className="settings-item-badge">
                     {huntedSet.size}/{monsters.length}
                   </span>
@@ -638,7 +655,7 @@ export default function App() {
                   >
                     <Swords size={15} />
                     <span>
-                      {isCompareMode ? 'Sair do Comparador' : 'Comparar Monstros'}
+                      {isCompareMode ? t.exitCompare : t.compareMonsters}
                     </span>
                   </button>
                 )}
@@ -653,7 +670,7 @@ export default function App() {
                   }}
                 >
                   <Shuffle size={15} />
-                  <span>Monstro Aleatório</span>
+                  <span>{t.randomMonster}</span>
                 </button>
 
                 {!isMobile && !isCoverClosed && !isCompareMode && (
@@ -668,9 +685,7 @@ export default function App() {
                     }}
                   >
                     <BookOpen size={15} />
-                    <span>
-                      {isSpreadMode ? 'Voltar ao Índice' : 'Modo 2 Páginas'}
-                    </span>
+                    <span>{isSpreadMode ? t.backToIndex : t.twoPages}</span>
                   </button>
                 )}
 
@@ -684,7 +699,7 @@ export default function App() {
                   }}
                 >
                   <Book size={15} />
-                  <span>{isCoverClosed ? 'Abrir Grimório' : 'Ver Capa do Livro'}</span>
+                  <span>{isCoverClosed ? t.openGrimoire : t.showCover}</span>
                 </button>
 
                 <div className="settings-divider" />
@@ -693,16 +708,29 @@ export default function App() {
                   type="button"
                   role="menuitem"
                   className="settings-item"
+                  onClick={handleToggleLanguage}
+                >
+                  <Languages size={15} />
+                  <span>{t.languageLabel}</span>
+                  <span className="settings-item-badge badge-on">
+                    {lang === 'en' ? 'EN' : 'PT-BR'}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  className="settings-item"
                   onClick={handleToggleSound}
                 >
                   {soundEnabled ? <Volume2 size={15} /> : <VolumeX size={15} />}
-                  <span>Som de Pergaminho</span>
+                  <span>{t.pageSound}</span>
                   <span
                     className={`settings-item-badge ${
                       soundEnabled ? 'badge-on' : ''
                     }`}
                   >
-                    {soundEnabled ? 'Ativo' : 'Mudo'}
+                    {soundEnabled ? t.soundOn : t.soundOff}
                   </span>
                 </button>
 
@@ -716,13 +744,11 @@ export default function App() {
                   }}
                 >
                   {user ? <Cloud size={15} /> : <CloudOff size={15} />}
-                  <span>
-                    {user ? 'Conta Google (Nuvem)' : 'Login Google / Sync'}
-                  </span>
+                  <span>{user ? t.cloudGoogle : t.loginGoogleSync}</span>
                   <span
                     className={`settings-item-badge ${user ? 'badge-on' : ''}`}
                   >
-                    {user ? 'Online' : 'Local'}
+                    {user ? t.online : t.local}
                   </span>
                 </button>
               </div>
@@ -734,6 +760,7 @@ export default function App() {
       {isCoverClosed ? (
         <BookCover
           totalMonsters={monsters.length}
+          lang={lang}
           onOpen={() => {
             setIsCoverClosed(false);
             triggerFlip('next');
@@ -777,6 +804,7 @@ export default function App() {
                 }}
                 onOpenDossier={(id) => handleSelectMonster(id)}
                 isMobile={isMobile}
+                lang={lang}
               />
             )}
 
@@ -794,6 +822,7 @@ export default function App() {
                 isMobile={isMobile}
                 flipKey={flipState.key}
                 flipDirection={flipState.dir}
+                lang={lang}
               />
             )}
 
@@ -841,6 +870,7 @@ export default function App() {
                 onNext={handleNext}
                 currentIndex={currentIndex}
                 totalFiltered={filteredMonsters.length}
+                lang={lang}
               />
             )}
           </div>
@@ -906,6 +936,7 @@ export default function App() {
         monsters={monsters}
         hunterLog={hunterLog}
         user={user}
+        lang={lang}
         onFilterByGame={(game) => {
           setFilters((prev) => ({ ...prev, game }));
           setIsCompareMode(false);
@@ -923,6 +954,7 @@ export default function App() {
         onLogin={handleGoogleLogin}
         onLogout={logoutGoogle}
         onManualSync={handleManualSync}
+        lang={lang}
       />
 
       <InstallAppModal
@@ -931,6 +963,7 @@ export default function App() {
         canNativeInstall={canNativeInstall}
         isIos={isIos}
         onTriggerNativeInstall={promptInstall}
+        lang={lang}
       />
     </div>
   );

@@ -29,38 +29,38 @@ const SPECIES_PT = {
 };
 
 const PART_TRANSLATIONS = [
-  ['head', 'Cabeça'],
-  ['face', 'Rosto'],
-  ['horn', 'Chifres'],
-  ['crown', 'Crista'],
-  ['crest', 'Crista'],
-  ['mouth', 'Boca'],
-  ['neck', 'Pescoço'],
-  ['throat', 'Garganta'],
-  ['chest', 'Peito'],
-  ['belly', 'Ventre'],
-  ['abdomen', 'Abdômen'],
-  ['torso', 'Tronco'],
-  ['body', 'Corpo'],
-  ['back', 'Costas'],
-  ['wing', 'Asas'],
-  ['foreleg', 'Patas Dianteiras'],
-  ['front-leg', 'Patas Dianteiras'],
-  ['arm', 'Braços'],
-  ['claw', 'Garras'],
-  ['hind-leg', 'Patas Traseiras'],
-  ['back-leg', 'Patas Traseiras'],
-  ['leg', 'Pernas'],
-  ['tail-tip', 'Ponta da Cauda'],
-  ['tail', 'Cauda'],
-  ['tentacle', 'Tentáculos'],
-  ['mantle', 'Manto'],
-  ['shell', 'Carapaça'],
-  ['fin', 'Barbatana'],
-  ['petal', 'Pétalas'],
-  ['tongue', 'Língua'],
-  ['hide', 'Couro'],
-  ['ridge', 'Dorso'],
+  ['head', 'Cabeça', 'Head'],
+  ['face', 'Rosto', 'Face'],
+  ['horn', 'Chifres', 'Horns'],
+  ['crown', 'Crista', 'Crest'],
+  ['crest', 'Crista', 'Crest'],
+  ['mouth', 'Boca', 'Mouth'],
+  ['neck', 'Pescoço', 'Neck'],
+  ['throat', 'Garganta', 'Throat'],
+  ['chest', 'Peito', 'Chest'],
+  ['belly', 'Ventre', 'Belly'],
+  ['abdomen', 'Abdômen', 'Abdomen'],
+  ['torso', 'Tronco', 'Torso'],
+  ['body', 'Corpo', 'Body'],
+  ['back', 'Costas', 'Back'],
+  ['wing', 'Asas', 'Wings'],
+  ['foreleg', 'Patas Dianteiras', 'Forelegs'],
+  ['front-leg', 'Patas Dianteiras', 'Forelegs'],
+  ['arm', 'Braços', 'Arms'],
+  ['claw', 'Garras', 'Claws'],
+  ['hind-leg', 'Patas Traseiras', 'Hind Legs'],
+  ['back-leg', 'Patas Traseiras', 'Hind Legs'],
+  ['leg', 'Pernas', 'Legs'],
+  ['tail-tip', 'Ponta da Cauda', 'Tail Tip'],
+  ['tail', 'Cauda', 'Tail'],
+  ['tentacle', 'Tentáculos', 'Tentacles'],
+  ['mantle', 'Manto', 'Mantle'],
+  ['shell', 'Carapaça', 'Shell'],
+  ['fin', 'Barbatana', 'Fin'],
+  ['petal', 'Pétalas', 'Petals'],
+  ['tongue', 'Língua', 'Tongue'],
+  ['hide', 'Couro', 'Hide'],
+  ['ridge', 'Dorso', 'Ridge'],
 ];
 
 function translatePartName(rawPart) {
@@ -68,13 +68,14 @@ function translatePartName(rawPart) {
     .toLowerCase()
     .replace(/^(left|right)-/, '')
     .replace(/-wear$|-broken$|-wound$/, '');
-  for (const [key, label] of PART_TRANSLATIONS) {
-    if (clean.includes(key)) return label;
+  for (const [key, pt, en] of PART_TRANSLATIONS) {
+    if (clean.includes(key)) return { pt, en };
   }
-  return clean
+  const fallback = clean
     .split('-')
     .map((w) => (w ? w[0].toUpperCase() + w.slice(1) : ''))
     .join(' ');
+  return { pt: fallback, en: fallback };
 }
 
 function multToStars(val) {
@@ -96,20 +97,24 @@ function buildWildsHitzones(wildsMonster) {
     const pierce = multToStars(mult.pierce);
     if (slash === 0 && blunt === 0 && pierce === 0) continue;
 
-    const label = translatePartName(p.name || p.part || p.kind);
+    const { pt, en } = translatePartName(p.name || p.part || p.kind);
     const isTail = (p.name || p.part || '').toLowerCase().includes('tail');
     const breakable = Boolean(p.health && p.health > 0);
     const score = slash + blunt + pierce;
 
-    const prev = byLabel.get(label);
+    const prev = byLabel.get(pt);
     if (!prev || score > prev._score) {
-      byLabel.set(label, {
-        part: label,
+      byLabel.set(pt, {
+        part: pt,
+        partEn: en,
         slash,
         blunt,
         pierce,
         breakable: prev ? prev.breakable || breakable : breakable,
-        severable: isTail && (wildsMonster.species !== 'fanged-beast' && wildsMonster.species !== 'amphibian'),
+        severable:
+          isTail &&
+          wildsMonster.species !== 'fanged-beast' &&
+          wildsMonster.species !== 'amphibian',
         _score: score,
       });
     }
@@ -126,78 +131,78 @@ function buildWildsHitzones(wildsMonster) {
 function buildSpeciesHitzones(speciesEn) {
   const profiles = {
     'Elder Dragon': [
-      { part: 'Cabeça / Chifres', slash: 3, blunt: 3, pierce: 3, breakable: true, severable: false },
-      { part: 'Asas', slash: 2, blunt: 2, pierce: 3, breakable: true, severable: false },
-      { part: 'Patas Dianteiras', slash: 2, blunt: 2, pierce: 2, breakable: true, severable: false },
-      { part: 'Cauda', slash: 3, blunt: 2, pierce: 2, breakable: true, severable: true },
+      { part: 'Cabeça / Chifres', partEn: 'Head / Horns', slash: 3, blunt: 3, pierce: 3, breakable: true, severable: false },
+      { part: 'Asas', partEn: 'Wings', slash: 2, blunt: 2, pierce: 3, breakable: true, severable: false },
+      { part: 'Patas Dianteiras', partEn: 'Forelegs', slash: 2, blunt: 2, pierce: 2, breakable: true, severable: false },
+      { part: 'Cauda', partEn: 'Tail', slash: 3, blunt: 2, pierce: 2, breakable: true, severable: true },
     ],
     'Flying Wyvern': [
-      { part: 'Cabeça', slash: 3, blunt: 3, pierce: 3, breakable: true, severable: false },
-      { part: 'Asas', slash: 2, blunt: 2, pierce: 3, breakable: true, severable: false },
-      { part: 'Pernas', slash: 2, blunt: 2, pierce: 2, breakable: false, severable: false },
-      { part: 'Cauda', slash: 3, blunt: 2, pierce: 2, breakable: true, severable: true },
+      { part: 'Cabeça', partEn: 'Head', slash: 3, blunt: 3, pierce: 3, breakable: true, severable: false },
+      { part: 'Asas', partEn: 'Wings', slash: 2, blunt: 2, pierce: 3, breakable: true, severable: false },
+      { part: 'Pernas', partEn: 'Legs', slash: 2, blunt: 2, pierce: 2, breakable: false, severable: false },
+      { part: 'Cauda', partEn: 'Tail', slash: 3, blunt: 2, pierce: 2, breakable: true, severable: true },
     ],
     'Brute Wyvern': [
-      { part: 'Cabeça', slash: 3, blunt: 3, pierce: 2, breakable: true, severable: false },
-      { part: 'Tronco / Peito', slash: 2, blunt: 2, pierce: 3, breakable: false, severable: false },
-      { part: 'Pernas', slash: 2, blunt: 2, pierce: 2, breakable: false, severable: false },
-      { part: 'Cauda', slash: 3, blunt: 2, pierce: 2, breakable: true, severable: true },
+      { part: 'Cabeça', partEn: 'Head', slash: 3, blunt: 3, pierce: 2, breakable: true, severable: false },
+      { part: 'Tronco / Peito', partEn: 'Chest / Torso', slash: 2, blunt: 2, pierce: 3, breakable: false, severable: false },
+      { part: 'Pernas', partEn: 'Legs', slash: 2, blunt: 2, pierce: 2, breakable: false, severable: false },
+      { part: 'Cauda', partEn: 'Tail', slash: 3, blunt: 2, pierce: 2, breakable: true, severable: true },
     ],
     Leviathan: [
-      { part: 'Cabeça', slash: 3, blunt: 3, pierce: 3, breakable: true, severable: false },
-      { part: 'Peito / Dorso', slash: 2, blunt: 3, pierce: 2, breakable: true, severable: false },
-      { part: 'Patas Dianteiras', slash: 2, blunt: 2, pierce: 2, breakable: true, severable: false },
-      { part: 'Cauda', slash: 3, blunt: 2, pierce: 2, breakable: true, severable: true },
+      { part: 'Cabeça', partEn: 'Head', slash: 3, blunt: 3, pierce: 3, breakable: true, severable: false },
+      { part: 'Peito / Dorso', partEn: 'Chest / Back', slash: 2, blunt: 3, pierce: 2, breakable: true, severable: false },
+      { part: 'Patas Dianteiras', partEn: 'Forelegs', slash: 2, blunt: 2, pierce: 2, breakable: true, severable: false },
+      { part: 'Cauda', partEn: 'Tail', slash: 3, blunt: 2, pierce: 2, breakable: true, severable: true },
     ],
     'Fanged Wyvern': [
-      { part: 'Cabeça', slash: 3, blunt: 3, pierce: 3, breakable: true, severable: false },
-      { part: 'Costas / Dorso', slash: 2, blunt: 2, pierce: 3, breakable: true, severable: false },
-      { part: 'Patas Dianteiras', slash: 2, blunt: 2, pierce: 2, breakable: true, severable: false },
-      { part: 'Cauda', slash: 3, blunt: 2, pierce: 2, breakable: true, severable: true },
+      { part: 'Cabeça', partEn: 'Head', slash: 3, blunt: 3, pierce: 3, breakable: true, severable: false },
+      { part: 'Costas / Dorso', partEn: 'Back / Ridge', slash: 2, blunt: 2, pierce: 3, breakable: true, severable: false },
+      { part: 'Patas Dianteiras', partEn: 'Forelegs', slash: 2, blunt: 2, pierce: 2, breakable: true, severable: false },
+      { part: 'Cauda', partEn: 'Tail', slash: 3, blunt: 2, pierce: 2, breakable: true, severable: true },
     ],
     'Fanged Beast': [
-      { part: 'Cabeça', slash: 3, blunt: 3, pierce: 3, breakable: true, severable: false },
-      { part: 'Braços', slash: 2, blunt: 3, pierce: 2, breakable: true, severable: false },
-      { part: 'Tronco / Traseira', slash: 3, blunt: 2, pierce: 2, breakable: false, severable: false },
+      { part: 'Cabeça', partEn: 'Head', slash: 3, blunt: 3, pierce: 3, breakable: true, severable: false },
+      { part: 'Braços', partEn: 'Arms', slash: 2, blunt: 3, pierce: 2, breakable: true, severable: false },
+      { part: 'Tronco / Traseira', partEn: 'Torso / Rear', slash: 3, blunt: 2, pierce: 2, breakable: false, severable: false },
     ],
     'Bird Wyvern': [
-      { part: 'Cabeça / Crista', slash: 3, blunt: 3, pierce: 3, breakable: true, severable: false },
-      { part: 'Asas / Braços', slash: 2, blunt: 2, pierce: 3, breakable: true, severable: false },
-      { part: 'Cauda', slash: 2, blunt: 2, pierce: 2, breakable: false, severable: false },
+      { part: 'Cabeça / Crista', partEn: 'Head / Crest', slash: 3, blunt: 3, pierce: 3, breakable: true, severable: false },
+      { part: 'Asas / Braços', partEn: 'Wings / Arms', slash: 2, blunt: 2, pierce: 3, breakable: true, severable: false },
+      { part: 'Cauda', partEn: 'Tail', slash: 2, blunt: 2, pierce: 2, breakable: false, severable: false },
     ],
     Carapaceon: [
-      { part: 'Cabeça / Rosto', slash: 3, blunt: 3, pierce: 3, breakable: false, severable: false },
-      { part: 'Carapaça', slash: 1, blunt: 3, pierce: 2, breakable: true, severable: false },
-      { part: 'Garras', slash: 2, blunt: 3, pierce: 2, breakable: true, severable: false },
+      { part: 'Cabeça / Rosto', partEn: 'Head / Face', slash: 3, blunt: 3, pierce: 3, breakable: false, severable: false },
+      { part: 'Carapaça', partEn: 'Shell', slash: 1, blunt: 3, pierce: 2, breakable: true, severable: false },
+      { part: 'Garras', partEn: 'Claws', slash: 2, blunt: 3, pierce: 2, breakable: true, severable: false },
     ],
     Amphibian: [
-      { part: 'Cabeça / Mandíbula', slash: 3, blunt: 3, pierce: 3, breakable: true, severable: false },
-      { part: 'Patas Dianteiras', slash: 2, blunt: 2, pierce: 2, breakable: true, severable: false },
-      { part: 'Cauda / Traseira', slash: 3, blunt: 3, pierce: 2, breakable: false, severable: false },
+      { part: 'Cabeça / Mandíbula', partEn: 'Head / Jaw', slash: 3, blunt: 3, pierce: 3, breakable: true, severable: false },
+      { part: 'Patas Dianteiras', partEn: 'Forelegs', slash: 2, blunt: 2, pierce: 2, breakable: true, severable: false },
+      { part: 'Cauda / Traseira', partEn: 'Tail / Rear', slash: 3, blunt: 3, pierce: 2, breakable: false, severable: false },
     ],
     Temnoceran: [
-      { part: 'Cabeça / Quelíceras', slash: 3, blunt: 3, pierce: 3, breakable: true, severable: false },
-      { part: 'Abdômen', slash: 3, blunt: 2, pierce: 3, breakable: true, severable: false },
-      { part: 'Garras', slash: 2, blunt: 2, pierce: 2, breakable: true, severable: false },
+      { part: 'Cabeça / Quelíceras', partEn: 'Head / Chelicerae', slash: 3, blunt: 3, pierce: 3, breakable: true, severable: false },
+      { part: 'Abdômen', partEn: 'Abdomen', slash: 3, blunt: 2, pierce: 3, breakable: true, severable: false },
+      { part: 'Garras', partEn: 'Claws', slash: 2, blunt: 2, pierce: 2, breakable: true, severable: false },
     ],
     'Piscine Wyvern': [
-      { part: 'Cabeça', slash: 3, blunt: 3, pierce: 3, breakable: true, severable: false },
-      { part: 'Barbatana Dorsal', slash: 2, blunt: 2, pierce: 3, breakable: true, severable: false },
-      { part: 'Pernas', slash: 2, blunt: 3, pierce: 2, breakable: false, severable: false },
-      { part: 'Cauda', slash: 2, blunt: 2, pierce: 2, breakable: false, severable: false },
+      { part: 'Cabeça', partEn: 'Head', slash: 3, blunt: 3, pierce: 3, breakable: true, severable: false },
+      { part: 'Barbatana Dorsal', partEn: 'Dorsal Fin', slash: 2, blunt: 2, pierce: 3, breakable: true, severable: false },
+      { part: 'Pernas', partEn: 'Legs', slash: 2, blunt: 3, pierce: 2, breakable: false, severable: false },
+      { part: 'Cauda', partEn: 'Tail', slash: 2, blunt: 2, pierce: 2, breakable: false, severable: false },
     ],
     Cephalopod: [
-      { part: 'Cabeça / Manto', slash: 3, blunt: 3, pierce: 3, breakable: true, severable: false },
-      { part: 'Tentáculos', slash: 3, blunt: 2, pierce: 2, breakable: true, severable: true },
+      { part: 'Cabeça / Manto', partEn: 'Head / Mantle', slash: 3, blunt: 3, pierce: 3, breakable: true, severable: false },
+      { part: 'Tentáculos', partEn: 'Tentacles', slash: 3, blunt: 2, pierce: 2, breakable: true, severable: true },
     ],
   };
 
   return {
     exact: false,
     parts: profiles[speciesEn] || [
-      { part: 'Cabeça', slash: 3, blunt: 3, pierce: 3, breakable: true, severable: false },
-      { part: 'Tronco', slash: 2, blunt: 2, pierce: 2, breakable: false, severable: false },
-      { part: 'Membros', slash: 2, blunt: 2, pierce: 2, breakable: true, severable: false },
+      { part: 'Cabeça', partEn: 'Head', slash: 3, blunt: 3, pierce: 3, breakable: true, severable: false },
+      { part: 'Tronco', partEn: 'Torso', slash: 2, blunt: 2, pierce: 2, breakable: false, severable: false },
+      { part: 'Membros', partEn: 'Limbs', slash: 2, blunt: 2, pierce: 2, breakable: true, severable: false },
     ],
   };
 }
@@ -311,6 +316,23 @@ const finalCatalog = rawMonsters.map((m) => {
   const hitzones =
     buildWildsHitzones(wilds) || buildSpeciesHitzones(m.speciesEn);
 
+  const habitatsEn =
+    wilds?.locations?.length
+      ? wilds.locations.map((l) => l.name)
+      : mhw?.locations?.length
+        ? mhw.locations.map((l) => l.name)
+        : [];
+
+  const summaryEn =
+    wilds?.description ||
+    m.enSummary ||
+    mhw?.description ||
+    m.enLore?.slice(0, 280) ||
+    '';
+
+  const loreEn = m.enLore || summaryEn;
+  const tipsEn = wilds?.tips || '';
+
   return {
     id: m.id,
     name: m.name,
@@ -329,6 +351,7 @@ const finalCatalog = rawMonsters.map((m) => {
       Array.isArray(loc.habitats) && loc.habitats.length > 0
         ? loc.habitats
         : m.habitats || [],
+    habitatsEn,
     size: m.size || null,
     iconUrl: m.iconUrl || '',
     renderUrl: m.renderUrl || m.iconUrl || '',
@@ -336,13 +359,16 @@ const finalCatalog = rawMonsters.map((m) => {
     summaryPt: loc.summary || m.ptDescription || m.enSummary || '',
     lorePt: loc.lore || m.enLore || loc.summary || m.enSummary || '',
     tipsPt: loc.tips || m.ptTips || '',
+    summaryEn,
+    loreEn,
+    tipsEn,
   };
 });
 
 await fs.mkdir(path.dirname(OUT_FILE), { recursive: true });
 await fs.writeFile(OUT_FILE, JSON.stringify(finalCatalog, null, 2), 'utf8');
 
-const exactCount = finalCatalog.filter((m) => m.hitzones?.exact).length;
+const enCount = finalCatalog.filter((m) => Boolean(m.summaryEn)).length;
 console.log(
-  `Merged ${finalCatalog.length} monsters into src/data/monsters.json (${exactCount} exact Wilds hitzones + ${finalCatalog.length - exactCount} species profiles)`
+  `Merged ${finalCatalog.length} monsters into src/data/monsters.json (${enCount} with EN summary/lore)`
 );
