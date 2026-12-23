@@ -18,11 +18,12 @@
 
 ## 📜 Sobre o Projeto
 
-**Anotações do Caçador** é uma aplicação web progressiva (**PWA**) construída em **React + Vite + Firebase** com estética artesanal de **livro antigo de couro e pergaminho**, organizada em **3 Tomos selecionáveis na tela inicial**:
+**Anotações do Caçador** é uma aplicação web progressiva (**PWA**) construída em **React + Vite + Firebase** com estética artesanal de **livro antigo de couro e pergaminho**, organizada em **4 Tomos selecionáveis na tela inicial**:
 
-1. **📖 Tomo I — Bestiário de Monstros**: **253 monstros grandes** da série principal (de *MHFU* até *MH Wilds*) com renders oficiais, fraquezas, hitzones, kit de preparação, ecologia/lore, parentes/variantes, coroas, duelo em 2 páginas e Cartão da Guilda exportável em PNG.
+1. **📖 Tomo I — Bestiário de Monstros**: **253 monstros grandes** da série principal (de *MHFU* até *MH Wilds*) com renders oficiais, fraquezas, hitzones, kit de preparação, **quests e tabelas de drops com porcentagem (%) por jogo**, ecologia/lore, parentes/variantes, coroas, duelo em 2 páginas e Cartão da Guilda exportável em PNG.
 2. **⚔️ Tomo II — Arsenal de Armas & Combos**: **todas as 14 armas oficiais** com renders e ícones oficiais, barras de atributos, mecânicas essenciais e **combos específicos por jogo** (*MHFU*, *MH3U*, *MH4U*, *MHGU*, *MH World/Iceborne*, *MH Rise/Sunbreak* e *MH Wilds*).
 3. **🗺️ Tomo III — Atlas de Mapas Interativos**: **40 mapas oficiais** distribuídos pelos 7 títulos principais com **zoom suave (`100%`–`400%`), arrastar/pan, pinça no celular, camadas subterrâneas** (*MH Rise*), acampamentos (*MH Wilds*) e atalhos diretos para os monstros de cada região.
+4. **🎒 Tomo IV — Compêndio de Itens & Craft**: **7.256 itens** com carregamento sob demanda para **MH Wilds, MH World/Iceborne, MH Rise, MHGU e MH4U**, exibindo **receitas de craft clicáveis**, **locais de coleta por mapa/área (%)** e **monstros que dropam cada item (%)**.
 
 - **Bilíngue (PT-BR / EN)**: alternável em **Opções → Idioma**, mantendo no modo PT-BR o nome em inglês entre parênteses para espécies e itens de caçada.
 

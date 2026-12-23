@@ -14,6 +14,7 @@ dist-ssr
 .env
 .firebaserc
 .firebase/
+scripts/raw/dbs/
 
 # Editor directories and files
 .vscode/*

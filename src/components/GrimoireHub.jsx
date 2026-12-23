@@ -1,4 +1,11 @@
-import { BookOpen, Swords, Map as MapIcon, ChevronRight, Sparkles } from 'lucide-react';
+import {
+  BookOpen,
+  Swords,
+  Map as MapIcon,
+  Package,
+  ChevronRight,
+  Sparkles,
+} from 'lucide-react';
 
 export default function GrimoireHub({
   lang = 'pt',
@@ -19,8 +26,8 @@ export default function GrimoireHub({
         ? `${monsterCount} Large Monsters • ${huntedCount} Hunted`
         : `${monsterCount} Monstros Grandes • ${huntedCount} Caçados`,
       desc: isEn
-        ? 'Weaknesses, hitzones, ecology, lore, preparation kits, crowns, variants, and side-by-side duels.'
-        : 'Fraquezas, hitzones, ecologia, história, kit de caçada, coroas, variantes e duelo em 2 páginas.',
+        ? 'Weaknesses, hitzones, ecology, drop rates (%) & quests per game, crowns, variants, and duels.'
+        : 'Fraquezas, hitzones, ecologia, drops (%) e quests por jogo, coroas, variantes e duelos.',
       cta: isEn ? 'Open Bestiary' : 'Abrir Bestiário',
       accent: 'crimson',
       Icon: BookOpen,
@@ -30,11 +37,11 @@ export default function GrimoireHub({
       badge: isEn ? 'Volume II' : 'Tomo II',
       title: isEn ? 'Guild Armory & Combos' : 'Arsenal de Armas & Combos',
       subtitle: isEn
-        ? `${weaponCount} Weapon Classes • 7 Mainline Games`
-        : `${weaponCount} Classes de Armas • 7 Títulos Principais`,
+        ? `${weaponCount} Weapon Classes • 7 Games`
+        : `${weaponCount} Classes de Armas • 7 Jogos`,
       desc: isEn
-        ? 'Official renders, combat stats, core mechanics, and authentic combo guides for every game from MHFU to Wilds.'
-        : 'Renders oficiais, atributos, mecânicas essenciais e guias de combos específicos de MHFU até MH Wilds.',
+        ? 'Official renders, combat stats, core mechanics, and combo guides from MHFU to MH Wilds.'
+        : 'Renders oficiais, atributos, mecânicas e guias de combos de MHFU até MH Wilds.',
       cta: isEn ? 'Open Armory' : 'Abrir Arsenal',
       accent: 'bronze',
       Icon: Swords,
@@ -44,19 +51,36 @@ export default function GrimoireHub({
       badge: isEn ? 'Volume III' : 'Tomo III',
       title: isEn ? 'Hunting Grounds Atlas' : 'Atlas de Mapas de Caça',
       subtitle: isEn
-        ? `${mapCount} Hunting Maps • Interactive Zoom`
-        : `${mapCount} Mapas Oficiais • Zoom Interativo`,
+        ? `${mapCount} Official Maps • Zoom & Pan`
+        : `${mapCount} Mapas Oficiais • Zoom & Pan`,
       desc: isEn
-        ? 'Explore hunting zones by game with smooth zoom & pan, underground layers, camps, and direct links to local monsters.'
-        : 'Explore mapas por jogo com zoom suave, arrastar, camadas subterrâneas, acampamentos e monstros da região.',
+        ? 'Interactive zoomable maps by game, underground layers, camps, and local monsters.'
+        : 'Mapas interativos com zoom por jogo, camadas subterrâneas, acampamentos e fauna local.',
       cta: isEn ? 'Open Atlas' : 'Abrir Atlas',
       accent: 'emerald',
       Icon: MapIcon,
     },
+    {
+      id: 'items',
+      badge: isEn ? 'Volume IV' : 'Tomo IV',
+      title: isEn ? 'Item & Craft Compendium' : 'Compêndio de Itens & Craft',
+      subtitle: isEn
+        ? '7,200+ Items • 5 Full Game DBs'
+        : '7.200+ Itens • 5 Bases de Jogos',
+      desc: isEn
+        ? 'Crafting recipes, gathering locations by map, and monster drop rates (%) across Wilds, World, Rise, MHGU & MH4U.'
+        : 'Receitas de craft, locais de coleta por mapa e drops (%) em Wilds, World, Rise, MHGU e MH4U.',
+      cta: isEn ? 'Open Items' : 'Abrir Itens',
+      accent: 'indigo',
+      Icon: Package,
+    },
   ];
 
   return (
-    <main className="hub-stage" aria-label={isEn ? 'Select Grimoire Module' : 'Seleção de Módulo do Grimório'}>
+    <main
+      className="hub-stage"
+      aria-label={isEn ? 'Select Grimoire Module' : 'Seleção de Módulo do Grimório'}
+    >
       <div className="hub-hero-header">
         <span className="hub-kicker">
           <Sparkles size={13} />
@@ -69,12 +93,12 @@ export default function GrimoireHub({
         </h2>
         <p className="hub-subtext">
           {isEn
-            ? 'Select a volume to consult monsters, master weapon combos across generations, or inspect interactive hunting maps.'
-            : 'Selecione um módulo para consultar monstros, dominar combos de armas por jogo ou explorar mapas interativos.'}
+            ? 'Consult monsters with drop rates & quests, master weapon combos, explore maps, or search items & crafting.'
+            : 'Consulte monstros com drops e quests, domine combos de armas, explore mapas ou pesquise itens e receitas.'}
         </p>
       </div>
 
-      <div className="hub-volumes-grid">
+      <div className="hub-volumes-grid hub-volumes-grid--four">
         {volumes.map(({ id, badge, title, subtitle, desc, cta, accent, Icon }) => (
           <button
             key={id}
@@ -86,7 +110,7 @@ export default function GrimoireHub({
               <div className="hub-volume-top">
                 <span className="hub-volume-badge">{badge}</span>
                 <div className="hub-volume-icon-ring" aria-hidden="true">
-                  <Icon size={32} />
+                  <Icon size={28} />
                 </div>
               </div>
 
@@ -98,7 +122,7 @@ export default function GrimoireHub({
 
               <div className="hub-volume-cta">
                 <span>{cta}</span>
-                <ChevronRight size={16} />
+                <ChevronRight size={15} />
               </div>
             </div>
           </button>

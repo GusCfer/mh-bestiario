@@ -16,6 +16,7 @@ import {
   Languages,
   Map as MapIcon,
   LayoutGrid,
+  Package,
 } from 'lucide-react';
 import {
   fetchMonsters,
@@ -44,6 +45,7 @@ import MonsterDossierPage from './components/MonsterDossierPage';
 import MonsterCompareSpread from './components/MonsterCompareSpread';
 import WeaponsModule from './components/WeaponsModule';
 import MapsModule from './components/MapsModule';
+import ItemsModule from './components/ItemsModule';
 import MonsterImage from './components/MonsterImage';
 import InstallAppModal from './components/InstallAppModal';
 import GuildProgressModal from './components/GuildProgressModal';
@@ -97,7 +99,11 @@ export default function App() {
 
   const [activeModule, setActiveModule] = useState(() =>
     getMonsterFromUrl() ? 'monsters' : 'hub'
-  ); // 'hub' | 'monsters' | 'weapons' | 'maps'
+  ); // 'hub' | 'monsters' | 'weapons' | 'maps' | 'items'
+  const [itemTarget, setItemTarget] = useState({
+    game: 'Monster Hunter Wilds',
+    itemId: null,
+  });
   const [monsters, setMonsters] = useState([]);
   const [selectedId, setSelectedId] = useState(() => getMonsterFromUrl() || 'rathalos');
   const [filters, setFilters] = useState(INITIAL_FILTERS);
@@ -351,6 +357,17 @@ export default function App() {
       }
     },
     [isMobile, triggerFlip]
+  );
+
+  const handleOpenItemFromMonster = useCallback(
+    (game, itemId) => {
+      setItemTarget({ game, itemId });
+      setActiveModule('items');
+      setIsCoverClosed(false);
+      setIsCompareMode(false);
+      triggerFlip('next');
+    },
+    [triggerFlip]
   );
 
   const handleFilterChange = useCallback((patch) => {
@@ -652,6 +669,14 @@ export default function App() {
               <MapIcon size={13} />
               <span>{lang === 'en' ? 'Maps' : 'Mapas'}</span>
             </button>
+            <button
+              type="button"
+              className={`module-switch-btn ${activeModule === 'items' ? 'active' : ''}`}
+              onClick={() => handleSelectModule('items')}
+            >
+              <Package size={13} />
+              <span>{lang === 'en' ? 'Items' : 'Itens'}</span>
+            </button>
           </nav>
         )}
 
@@ -762,6 +787,19 @@ export default function App() {
                 >
                   <MapIcon size={15} />
                   <span>{lang === 'en' ? 'Hunting Maps Atlas' : 'Atlas de Mapas'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  className={`settings-item ${activeModule === 'items' ? 'is-on' : ''}`}
+                  onClick={() => {
+                    setSettingsMenuOpen(false);
+                    handleSelectModule('items');
+                  }}
+                >
+                  <Package size={15} />
+                  <span>{lang === 'en' ? 'Items & Crafting' : 'Itens & Craft'}</span>
                 </button>
 
                 <div className="settings-divider" />
@@ -950,6 +988,25 @@ export default function App() {
             onOpenLightbox={setLightboxMonster}
           />
         </main>
+      ) : activeModule === 'items' ? (
+        <main className="tome-wrapper" aria-label="Compêndio de Itens">
+          <span className="brass-corner tl" aria-hidden="true" />
+          <span className="brass-corner tr" aria-hidden="true" />
+          <span className="brass-corner bl" aria-hidden="true" />
+          <span className="brass-corner br" aria-hidden="true" />
+          <div className="silk-ribbon" aria-hidden="true" />
+          <ItemsModule
+            key={`${itemTarget.game}-${itemTarget.itemId || 'root'}`}
+            initialGame={itemTarget.game}
+            initialItemId={itemTarget.itemId}
+            lang={lang}
+            isMobile={isMobile}
+            onTriggerFlip={triggerFlip}
+            flipKey={flipState.key}
+            flipDirection={flipState.dir}
+            onOpenMonster={handleOpenMonsterFromMap}
+          />
+        </main>
       ) : isCoverClosed ? (
         <BookCover
           totalMonsters={monsters.length}
@@ -1024,6 +1081,7 @@ export default function App() {
                 monster={selectedMonster}
                 allMonsters={monsters}
                 onSelectMonster={handleSelectMonster}
+                onOpenItem={handleOpenItemFromMonster}
                 activeTab={activeTab}
                 onTabChange={setActiveTab}
                 isSpreadMode={isSpreadMode}

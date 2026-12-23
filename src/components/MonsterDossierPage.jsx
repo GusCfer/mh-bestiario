@@ -1,4 +1,4 @@
-import { useRef, useMemo } from 'react';
+import { useRef, useMemo, useState, useEffect } from 'react';
 import {
   ScrollText,
   Flame,
@@ -22,6 +22,9 @@ import {
   Swords,
   Check,
   GitBranch,
+  Package,
+  Scroll,
+  Loader2,
 } from 'lucide-react';
 import MonsterImage from './MonsterImage';
 import {
@@ -35,6 +38,11 @@ import {
 } from '../utils/mhConstants';
 import { buildHunterPrep } from '../utils/hunterPrep';
 import { getRelatedMonsters } from '../utils/monsterRelations';
+import {
+  hasGameDatabase,
+  loadGameData,
+  formatItemLabel,
+} from '../services/gameDataService';
 import { UI } from '../utils/i18n';
 
 const ELEMENT_ORDER = ['fire', 'water', 'thunder', 'ice', 'dragon'];
@@ -399,37 +407,250 @@ function EcologySection({
   );
 }
 
-function GamesSection({ monster, lang, t }) {
+function GamesSection({ monster, lang, t, onOpenItem, compact = false }) {
+  const isEn = lang === 'en';
+  const games = useMemo(() => monster.games || [], [monster.games]);
+  const defaultGame = useMemo(
+    () => games.find((g) => hasGameDatabase(g)) || games[0] || '',
+    [games]
+  );
+
+  const [selectedGame, setSelectedGame] = useState(defaultGame);
+  const [subTab, setSubTab] = useState('drops'); // 'drops' | 'quests'
+  const [rankFilter, setRankFilter] = useState('all');
+  const [loadedMap, setLoadedMap] = useState({});
+
+  const activeGame = games.includes(selectedGame) ? selectedGame : defaultGame;
+  const supported = hasGameDatabase(activeGame);
+  const gameData = loadedMap[activeGame] || null;
+
+  useEffect(() => {
+    if (compact || !supported || !activeGame || loadedMap[activeGame]) return;
+    let alive = true;
+    loadGameData(activeGame).then((data) => {
+      if (!alive || !data) return;
+      setLoadedMap((prev) => ({ ...prev, [activeGame]: data }));
+    });
+    return () => {
+      alive = false;
+    };
+  }, [activeGame, supported, compact, loadedMap]);
+
+  if (compact) {
+    return (
+      <div className="journal-section" style={{ marginBottom: 0 }}>
+        <h3 className="journal-section-title">
+          <Gamepad2 size={14} />
+          {t.gamesHeading(games.length)}
+        </h3>
+        <div className="games-list">
+          {games.map((game) => {
+            const meta = GAMES_META[game];
+            const genLabel = isEn ? meta?.genEn : meta?.gen;
+            return (
+              <div key={game} className="game-entry-card">
+                <div>
+                  <div className="game-entry-title">{meta?.short || game}</div>
+                  <div className="game-entry-sub">
+                    {game} {genLabel ? `• ${genLabel}` : ''}
+                  </div>
+                </div>
+                {meta?.year && (
+                  <span
+                    className="game-year-seal"
+                    style={{ background: meta.color }}
+                  >
+                    {meta.year}
+                  </span>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
+
+  const monsterGameData = gameData?.monsters?.[monster.id] || null;
+  const drops = monsterGameData?.drops || [];
+  const quests = monsterGameData?.quests || [];
+
+  const ranks = Array.from(new Set(drops.map((d) => d.rank).filter(Boolean)));
+
+  const effectiveRank = ranks.includes(rankFilter) ? rankFilter : 'all';
+  const filteredDrops =
+    effectiveRank === 'all'
+      ? drops
+      : drops.filter((d) => d.rank === effectiveRank);
+
+  const isLoading = supported && !gameData;
+
   return (
     <div className="journal-section" style={{ marginBottom: 0 }}>
       <h3 className="journal-section-title">
         <Gamepad2 size={14} />
-        {t.gamesHeading(monster.games?.length || 0)}
+        {t.gamesHeading(games.length)}
       </h3>
-      <div className="games-list">
-        {(monster.games || []).map((game) => {
+
+      <div className="combo-game-pills" style={{ marginBottom: 8 }}>
+        {games.map((game) => {
           const meta = GAMES_META[game];
-          const genLabel = lang === 'en' ? meta?.genEn : meta?.gen;
+          const isSelected = game === activeGame;
+          const hasData = hasGameDatabase(game);
           return (
-            <div key={game} className="game-entry-card">
-              <div>
-                <div className="game-entry-title">{meta?.short || game}</div>
-                <div className="game-entry-sub">
-                  {game} {genLabel ? `• ${genLabel}` : ''}
-                </div>
-              </div>
-              {meta?.year && (
-                <span
-                  className="game-year-seal"
-                  style={{ background: meta.color }}
-                >
-                  {meta.year}
-                </span>
-              )}
-            </div>
+            <button
+              key={game}
+              type="button"
+              className={`ink-chip ${isSelected ? 'active' : ''}`}
+              onClick={() => {
+                setSelectedGame(game);
+                setRankFilter('all');
+              }}
+            >
+              <span>{meta?.short || game}</span>
+              {hasData && <span style={{ opacity: 0.78 }}>• DB</span>}
+            </button>
           );
         })}
       </div>
+
+      {!supported ? (
+        <div className="hunter-tip-box">
+          {isEn
+            ? `${GAMES_META[activeGame]?.short || activeGame}: detailed drop tables & quests are available for MH Wilds, MH World/Iceborne, MH Rise, MHGU, and MH4U.`
+            : `${GAMES_META[activeGame]?.short || activeGame}: tabelas detalhadas de drops (%) e quests estão disponíveis para MH Wilds, MH World/Iceborne, MH Rise, MHGU e MH4U.`}
+        </div>
+      ) : isLoading ? (
+        <div className="empty-parchment" style={{ padding: '18px 8px' }}>
+          <Loader2 size={18} className="spin-icon" />{' '}
+          {isEn
+            ? `Loading ${GAMES_META[activeGame]?.short} drops & quests...`
+            : `Carregando drops e quests de ${GAMES_META[activeGame]?.short}...`}
+        </div>
+      ) : (
+        <div>
+          <div className="game-subtabs-row">
+            <button
+              type="button"
+              className={`wax-btn ${subTab === 'drops' ? 'active' : ''}`}
+              onClick={() => setSubTab('drops')}
+            >
+              <Package size={12} />
+              {isEn ? `Drops & % (${drops.length})` : `Drops & % (${drops.length})`}
+            </button>
+            <button
+              type="button"
+              className={`wax-btn ${subTab === 'quests' ? 'active' : ''}`}
+              onClick={() => setSubTab('quests')}
+            >
+              <Scroll size={12} />
+              Quests ({quests.length})
+            </button>
+          </div>
+
+          {subTab === 'drops' ? (
+            drops.length === 0 ? (
+              <p className="journal-paragraph" style={{ fontStyle: 'italic', color: 'var(--ink-muted)' }}>
+                {isEn
+                  ? 'No detailed drop percentages recorded for this monster in this title.'
+                  : 'Sem tabela de porcentagem de drop registrada para este monstro neste título.'}
+              </p>
+            ) : (
+              <div>
+                {ranks.length > 1 && (
+                  <div className="quick-filter-row" style={{ marginBottom: 7 }}>
+                    <button
+                      type="button"
+                      className={`ink-chip ${effectiveRank === 'all' ? 'active' : ''}`}
+                      onClick={() => setRankFilter('all')}
+                    >
+                      {isEn ? 'All Ranks' : 'Todos'}
+                    </button>
+                    {ranks.map((rk) => (
+                      <button
+                        key={rk}
+                        type="button"
+                        className={`ink-chip ${effectiveRank === rk ? 'active' : ''}`}
+                        onClick={() => setRankFilter(rk)}
+                      >
+                        {rk}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                <div className="hitzone-table-wrap">
+                  <table className="hitzone-table">
+                    <thead>
+                      <tr>
+                        <th>Item</th>
+                        <th>Rank</th>
+                        <th>{isEn ? 'Method' : 'Método'}</th>
+                        <th>{isEn ? 'Qty' : 'Qtd'}</th>
+                        <th>%</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {filteredDrops.slice(0, 60).map((d, idx) => (
+                        <tr key={`${d.itemId}-${d.rank}-${d.method}-${idx}`}>
+                          <td>
+                            <button
+                              type="button"
+                              className="table-link-btn"
+                              onClick={() =>
+                                onOpenItem && onOpenItem(activeGame, d.itemId)
+                              }
+                              title={
+                                isEn
+                                  ? 'Open item in Compendium'
+                                  : 'Abrir item no Compêndio'
+                              }
+                            >
+                              {formatItemLabel(d.item, d.itemPt, lang)}
+                            </button>
+                          </td>
+                          <td>
+                            <span className="hz-tag">{d.rank}</span>
+                          </td>
+                          <td>{isEn ? d.method : d.methodPt || d.method}</td>
+                          <td>×{d.qty || 1}</td>
+                          <td className="hz-high">{d.chance}%</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )
+          ) : quests.length === 0 ? (
+            <p className="journal-paragraph" style={{ fontStyle: 'italic', color: 'var(--ink-muted)' }}>
+              {isEn
+                ? 'No quests listed for this monster in this title.'
+                : 'Nenhuma quest listada para este monstro neste título.'}
+            </p>
+          ) : (
+            <div className="games-list">
+              {quests.slice(0, 40).map((q, idx) => (
+                <div key={`${q.name}-${idx}`} className="game-entry-card">
+                  <div>
+                    <div className="game-entry-title">
+                      {isEn ? q.name : q.namePt || q.name}
+                    </div>
+                    <div className="game-entry-sub">
+                      {q.rank}
+                      {q.stars ? ` • ${q.stars}` : ''}
+                      {q.location
+                        ? ` • ${isEn ? q.location : q.locationPt || q.location}`
+                        : ''}
+                    </div>
+                  </div>
+                  <span className="hz-tag">{q.type || 'Hunt'}</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }
@@ -512,6 +733,7 @@ export default function MonsterDossierPage({
   monster,
   allMonsters,
   onSelectMonster,
+  onOpenItem,
   activeTab,
   onTabChange,
   isSpreadMode,
@@ -759,7 +981,7 @@ export default function MonsterDossierPage({
             </div>
 
             <div className="spread-games-strip" style={{ marginTop: 10 }}>
-              <GamesSection monster={monster} lang={lang} t={t} />
+              <GamesSection monster={monster} lang={lang} t={t} compact />
             </div>
 
             <div className="page-footer">
@@ -945,7 +1167,12 @@ export default function MonsterDossierPage({
             <WeaknessSection monster={monster} lang={lang} t={t} />
           )}
           {activeTab === 'games' && (
-            <GamesSection monster={monster} lang={lang} t={t} />
+            <GamesSection
+              monster={monster}
+              lang={lang}
+              t={t}
+              onOpenItem={onOpenItem}
+            />
           )}
           {activeTab === 'notes' && (
             <PersonalNotesSection
