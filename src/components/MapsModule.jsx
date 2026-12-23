@@ -749,7 +749,7 @@ export default function MapsModule({
                                         : 'Abrir item no Tomo IV'
                                     }
                                   >
-                                    <ItemIcon icon={r.icon} size={16} />
+                                    <ItemIcon icon={r.icon} size={20} />
                                     <span>
                                       {formatItemLabel(r.itemName, r.itemNamePt, lang)}
                                     </span>

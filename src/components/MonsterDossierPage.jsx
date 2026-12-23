@@ -899,7 +899,7 @@ function GamesSection({ monster, lang, t, onOpenItem, compact = false }) {
                                     : 'Abrir item no Compêndio'
                                 }
                               >
-                                <ItemIcon icon={itemMeta?.icon} size={16} />
+                                <ItemIcon icon={itemMeta?.icon} size={20} />
                                 <span>
                                   {formatItemLabel(d.item, d.itemPt, lang)}
                                 </span>

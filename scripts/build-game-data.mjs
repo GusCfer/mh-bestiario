@@ -80,90 +80,331 @@ function resolveMonsterId(name) {
   return monsterIdByLower.get(low) || monsterIdByLower.get(slugify(low)) || null;
 }
 
-// Shared EN->PT dictionary populated from official Wilds & World PT-BR data
+// Shared EN->PT dictionary & Official Icon dictionary populated from official game DBs
 const sharedItemPt = new Map();
+const sharedItemIcon = new Map();
 
-function normalizeIconColor(raw) {
-  const c = String(raw || '').toLowerCase().trim();
-  if (!c) return '';
-  if (c.includes('red') || c.includes('crimson') || c.includes('vermelh')) return 'red';
-  if (c.includes('green') || c.includes('emerald') || c.includes('verd')) return 'green';
-  if (c.includes('cyan') || c.includes('sky') || c.includes('light-blue') || c.includes('ice')) return 'cyan';
-  if (c.includes('blue') || c.includes('azul')) return 'blue';
-  if (c.includes('purple') || c.includes('violet') || c.includes('rox')) return 'purple';
-  if (c.includes('pink') || c.includes('rose') || c.includes('rosa')) return 'pink';
-  if (c.includes('orange') || c.includes('laranj')) return 'orange';
-  if (c.includes('yellow') || c.includes('gold') || c.includes('amarel')) return 'yellow';
-  if (c.includes('brown') || c.includes('beige') || c.includes('marrom')) return 'brown';
-  if (c.includes('gray') || c.includes('grey') || c.includes('dark') || c.includes('black')) return 'gray';
-  if (c.includes('white') || c.includes('silver')) return 'white';
+// Verified list of official Monster Hunter item icon files in public/icons/items/
+const ICON_MANIFEST = new Set(
+  JSON.parse(
+    await fs.readFile(path.resolve('scripts/raw/item-icons-manifest.json'), 'utf8')
+  )
+);
+const ICON_MANIFEST_LOWER = new Map(
+  Array.from(ICON_MANIFEST).map((f) => [f.toLowerCase(), f])
+);
+
+const MHGU_COLOR_MAP = {
+  0: 'White',
+  1: 'Red',
+  2: 'Green',
+  3: 'Blue',
+  4: 'Yellow',
+  5: 'Purple',
+  6: 'Cyan',
+  7: 'Orange',
+  8: 'Pink',
+  9: 'YellowGreen',
+  10: 'Grey',
+  11: 'Gold',
+  12: 'Teal',
+  13: 'DarkGreen',
+  14: 'Red',
+  15: 'Blue',
+  16: 'Purple',
+};
+
+const COLOR_FALLBACKS = {
+  DarkRed: ['DarkRed', 'Red', 'Purple', 'Orange', 'White'],
+  Red: ['Red', 'DarkRed', 'Orange', 'Pink', 'White'],
+  Vermilion: ['Orange', 'Red', 'Yellow', 'White'],
+  Orange: ['Orange', 'Yellow', 'Red', 'Gold', 'White'],
+  Gold: ['Gold', 'Yellow', 'Orange', 'White'],
+  Yellow: ['Yellow', 'Gold', 'Orange', 'YellowGreen', 'White'],
+  YellowGreen: ['YellowGreen', 'Green', 'Yellow', 'White'],
+  Green: ['Green', 'DarkGreen', 'YellowGreen', 'Teal', 'White'],
+  DarkGreen: ['DarkGreen', 'Green', 'Teal', 'Grey', 'White'],
+  Teal: ['Teal', 'Cyan', 'Green', 'Blue', 'White'],
+  Cyan: ['Cyan', 'Blue', 'Teal', 'White'],
+  Blue: ['Blue', 'Cyan', 'Purple', 'Teal', 'White'],
+  Purple: ['Purple', 'Pink', 'Blue', 'Red', 'White'],
+  Pink: ['Pink', 'Red', 'Purple', 'White'],
+  Brown: ['Brown', 'Orange', 'Yellow', 'Grey', 'White'],
+  Grey: ['Grey', 'White', 'Black', 'Blue'],
+  Black: ['Black', 'Grey', 'Purple', 'White'],
+  Slime: ['Slime', 'YellowGreen', 'Orange', 'Green', 'Yellow'],
+  White: ['White', 'Grey', 'Yellow', 'Cyan'],
+};
+
+function normalizeOfficialColor(raw) {
+  if (raw === null || raw === undefined || raw === '') return '';
+  if (typeof raw === 'number' || /^\d+$/.test(String(raw).trim())) {
+    return MHGU_COLOR_MAP[Number(raw)] || '';
+  }
+  const c = String(raw).toLowerCase().trim();
+  if (!c || c === 'none') return '';
+  if (c === 'slime') return 'Slime';
+  if (c.includes('dark_red') || c.includes('darkred') || c.includes('crimson')) return 'DarkRed';
+  if (c.includes('vermilion')) return 'Orange';
+  if (c.includes('rose') || c.includes('pink')) return 'Pink';
+  if (c.includes('red')) return 'Red';
+  if (c.includes('yellow-green') || c.includes('yellowgreen') || c.includes('lime') || c.includes('moss')) return 'YellowGreen';
+  if (c.includes('dark_green') || c.includes('darkgreen') || c.includes('sage')) return 'DarkGreen';
+  if (c.includes('emerald') || c.includes('green')) return 'Green';
+  if (c.includes('teal')) return 'Teal';
+  if (c.includes('cyan') || c.includes('sky') || c.includes('light-blue')) return 'Cyan';
+  if (c.includes('blue-purple') || c.includes('violet') || c.includes('purple')) return 'Purple';
+  if (c.includes('ultramarine') || c.includes('blue')) return 'Blue';
+  if (c.includes('gold')) return 'Gold';
+  if (c.includes('lemon') || c.includes('yellow')) return 'Yellow';
+  if (c.includes('orange')) return 'Orange';
+  if (c.includes('beige') || c.includes('brown')) return 'Brown';
+  if (c.includes('ivory') || c.includes('white')) return 'White';
+  if (c.includes('black')) return 'Black';
+  if (c.includes('gray') || c.includes('grey')) return 'Grey';
   return '';
 }
 
-function inferItemIcon(nameEn, rawKind = '', rawColor = '') {
-  const k = String(rawKind || '').toLowerCase();
-  const n = String(nameEn || '').toLowerCase();
-  let color = normalizeIconColor(rawColor);
+const DIRECT_PREFIX_MAP = {
+  // MH World / MH4U / MHGU / Wilds exact icon kinds -> official file prefix
+  liquid: 'Liquid',
+  potion: 'Liquid',
+  curative: 'Liquid',
+  drug: 'Liquid',
+  extract: 'Liquid',
+  pellets: 'Pellets',
+  pill: 'Pellets',
+  honey: 'Honey',
+  seed: 'Seed',
+  nut: 'Seed',
+  meat: 'Meat',
+  'cooking-cheese': 'Meat',
+  sac: 'Sac',
+  powder: 'Sac',
+  webbing: 'Webbing',
+  herb: 'Herb',
+  plant: 'Herb',
+  'cooking-garlic': 'Herb',
+  mushroom: 'Mushroom',
+  'cooking-mushroom': 'Mushroom',
+  bug: 'Bug',
+  bait: 'Bait',
+  fang: 'Fang',
+  claw: 'Fang',
+  smoke: 'Smoke',
+  slinger: 'Slinger',
+  'slinger-ammo': 'Slinger',
+  barrel: 'Barrel',
+  barrelbomb: 'Barrel-Bomb',
+  'barrel-bomb': 'Barrel-Bomb',
+  barrel_bomb: 'Barrel-Bomb',
+  bomb: 'Barrel-Bomb',
+  web: 'Spider',
+  spider: 'Spider',
+  traptool: 'Traptool',
+  'trap-tool': 'Traptool',
+  trap: 'Trap',
+  dung: 'Dung',
+  poop: 'Dung',
+  boomerang: 'Boomerang',
+  binoculars: 'Binoculars',
+  husk: 'Husk',
+  emptybottle: 'Bottle',
+  bottle_empty: 'Bottle',
+  bottle: 'Bottle',
+  phial: 'Bottle',
+  scale: 'Scale',
+  ore: 'Ore',
+  charmore: 'Charm-Stone',
+  charm_stone: 'Charm-Stone',
+  'charm-stone': 'Charm-Stone',
+  bone: 'Bone',
+  sphere: 'Sphere',
+  'armor-sphere': 'Sphere',
+  question: 'QuestionMark',
+  question_mark: 'QuestionMark',
+  questionmark: 'QuestionMark',
+  'mystery-material': 'QuestionMark',
+  gem: 'Monster-Jewel',
+  monster_jewel: 'Monster-Jewel',
+  'monster-jewel': 'Monster-Jewel',
+  jewel: 'Jewel',
+  decoration: 'Jewel',
+  feystone: 'Feystone',
+  'mystery-decoration': 'Feystone',
+  streamstone: 'Streamstone',
+  'mystery-artian': 'Streamstone',
+  hide: 'Hide',
+  body: 'Body',
+  medulla: 'Body',
+  wing: 'Wing',
+  carapace: 'Carapace',
+  shell: 'Carapace',
+  'cooking-shellfish': 'Shell',
+  jaw: 'Jaw',
+  skull: 'Jaw',
+  tail: 'Tail',
+  plate: 'Plate',
+  mantle: 'Mantle',
+  voucher: 'Voucher',
+  vocuher: 'Voucher',
+  certificate: 'Voucher',
+  ticket: 'Ticket',
+  meal_ticket: 'MealTicket',
+  mealticket: 'MealTicket',
+  book: 'Book',
+  coin: 'Coin',
+  egg: 'Egg',
+  'cooking-egg': 'Egg',
+  ammo: 'Ammo',
+  'ammo-basic': 'Ammo',
+  'ammo-special': 'Ammo',
+  'ammo-slug': 'Ammo',
+  'ammo-utility': 'Ammo',
+  'ammo-heavy': 'Ammo',
+  knife: 'Knife',
+  charm: 'Talisman',
+  talisman: 'Talisman',
+  fish: 'Fish',
+  fishing: 'Fishing',
+  'fishing-rod': 'Fishing',
+  whetstone: 'Whetstone',
+  pickaxe: 'Pickaxe',
+  bugnet: 'Bugnet',
+  'capture-net': 'Bugnet',
+  flute: 'Flute',
+  spit: 'BBQSpit',
+  grill: 'BBQSpit',
+  bbqspit: 'BBQSpit',
+  'camping-kit': 'Bag',
+  bag: 'Bag',
+  nectar: 'Nectar',
+  wyvern_crystal: 'Wyvern-Crystal',
+  'wyvern-crystal': 'Wyvern-Crystal',
+  crystal: 'Wyvern-Crystal',
+  sprout: 'Sprout',
+  scraps: 'Scraps',
+  wood: 'Bone',
+  torch: 'Torch',
+};
 
-  // If rawKind has "Carapace-Red.png" format (MH4U)
-  if (!color && k.includes('-')) {
-    color = normalizeIconColor(k.split('-').pop().replace(/\.png$/, ''));
+const SINGLE_FILE_PREFIXES = {
+  Whetstone: 'Whetstone.png',
+  Binoculars: 'Binoculars.png',
+  Sprout: 'Sprout.png',
+  Torch: 'Torch.png',
+};
+
+function pickManifestFile(prefix, color) {
+  if (SINGLE_FILE_PREFIXES[prefix] && ICON_MANIFEST.has(SINGLE_FILE_PREFIXES[prefix])) {
+    return SINGLE_FILE_PREFIXES[prefix];
+  }
+  const chain = COLOR_FALLBACKS[color] || COLOR_FALLBACKS.White;
+  for (const col of chain) {
+    for (const ext of ['png', 'svg']) {
+      const candidate = `${prefix}-${col}.${ext}`;
+      if (ICON_MANIFEST.has(candidate)) return candidate;
+    }
+  }
+  // Try any existing file with this prefix
+  const lowerPref = `${prefix.toLowerCase()}-`;
+  for (const f of ICON_MANIFEST) {
+    if (f.toLowerCase().startsWith(lowerPref)) return f;
+  }
+  if (ICON_MANIFEST.has(`${prefix}.png`)) return `${prefix}.png`;
+  return 'QuestionMark-White.png';
+}
+
+function resolveOfficialIcon(nameEn, rawKind = '', rawColor = '') {
+  const rk = String(rawKind || '').trim();
+
+  // 1) Direct exact MH4U filename (e.g. "Liquid-Green.png", "Whetstone.png")
+  if (rk && ICON_MANIFEST_LOWER.has(rk.toLowerCase())) {
+    return ICON_MANIFEST_LOWER.get(rk.toLowerCase());
   }
 
-  let type = 'material';
-  if (k.includes('potion') || k.includes('liquid') || k.includes('medicine') || k.includes('vial') || k.includes('drink') || /\b(potion|antidote|drink|juice|drug|serum|extract|immunizer|dash|oil|tonic)\b/.test(n)) {
-    type = 'potion';
-  } else if (k.includes('herb') || k.includes('plant') || /\b(herb|ivy|fern|leaf|grass|flower|blossom|moss|kelp)\b/.test(n)) {
-    type = 'herb';
-  } else if (k.includes('mushroom') || /\b(shroom|mushroom|toadstool|truffle)\b/.test(n)) {
-    type = 'mushroom';
-  } else if (k.includes('seed') || k.includes('berry') || k.includes('nut') || /\b(berry|seed|nut|acorn|fruit|husk)\b/.test(n)) {
-    type = 'berry';
-  } else if (k.includes('ore') || k.includes('crystal') || k.includes('stone') || k.includes('sphere') || /\b(ore|crystal|stone|machalite|dragonite|carbalite|fucium|meldspar|novacrystal|armor sphere|earth|ice crystal)\b/.test(n)) {
-    type = 'ore';
-  } else if (k.includes('gem') || k.includes('jewel') || k.includes('plate') || k.includes('mantle') || /\b(gem|ruby|plate|mantle|pallium|medulla|skymerald|jasper|dragonsphire|orb|heart|jewel|pearl)\b/.test(n)) {
-    type = 'gem';
-  } else if (k.includes('bone') || /\b(bone|skull|rib|fangbone|marrow|vertebra|spine)\b/.test(n)) {
-    type = 'bone';
-  } else if (k.includes('scale') || k.includes('shell') || k.includes('carapace') || /\b(scale|cortex|carapace|shell|shard|ridge|chine|pleura|scute|chitin|crust|plate)\b/.test(n)) {
-    type = 'scale';
-  } else if (k.includes('claw') || k.includes('fang') || k.includes('horn') || /\b(claw|talon|fang|horn|antler|tusk|spike|thorn|nail|beak|jaw|mandible)\b/.test(n)) {
-    type = 'claw';
-  } else if (k.includes('hide') || k.includes('wing') || k.includes('pelt') || /\b(hide|pelt|fur|mane|wing|webbing|fellwing|membrane|fleece|velvet|feather|plume|fin)\b/.test(n)) {
-    type = 'hide';
-  } else if (k.includes('tail') || /\b(tail|lash|flail)\b/.test(n)) {
-    type = 'tail';
-  } else if (k.includes('sac') || /\b(sac|gland|venom|fluid|broth|blood|mucus|bile|tear|amber)\b/.test(n)) {
-    type = 'sac';
-  } else if (k.includes('meat') || /\b(meat|steak|liver|jerky|ration)\b/.test(n)) {
-    type = 'meat';
-  } else if (k.includes('bug') || k.includes('insect') || /\b(bug|beetle|fly|ant|cicada|butterfly|cricket|grasshopper|locust|spider|web)\b/.test(n)) {
-    type = 'bug';
-  } else if (k.includes('fish') || /\b(fish|tuna|arowana|sushifish|whetfish|marlin|carp|catfish|crab|oyster|scalebat)\b/.test(n)) {
-    type = 'fish';
-  } else if (k.includes('ammo') || k.includes('coating') || k.includes('phial') || /\b(ammo|shot|coating|phial|arrow|pod|knife)\b/.test(n)) {
-    type = 'ammo';
-  } else if (k.includes('bomb') || k.includes('barrel') || /\b(bomb|barrel|gunpowder|powder|blast)\b/.test(n)) {
-    type = 'bomb';
-  } else if (k.includes('trap') || k.includes('net') || k.includes('tool') || /\b(trap|net|whetstone|pickaxe|binoculars|charm|talon|tranq|farcast|smoke|deodorant|cleanser)\b/.test(n)) {
-    type = 'trap';
-  } else if (k.includes('book') || k.includes('ticket') || k.includes('coin') || /\b(book|ticket|voucher|coin|print|scroll|commendation|certificate|permit|crown|egg)\b/.test(n)) {
-    type = 'ticket';
+  let color = normalizeOfficialColor(rawColor);
+  let cleanedKind = rk.toLowerCase().replace(/^icon_/, '').replace(/\.png$/i, '');
+
+  // Handle "Carapace-Red" style if filename wasn't an exact match
+  if (!color && cleanedKind.includes('-')) {
+    const parts = cleanedKind.split('-');
+    const maybeCol = normalizeOfficialColor(parts[parts.length - 1]);
+    if (maybeCol) {
+      color = maybeCol;
+      cleanedKind = parts.slice(0, -1).join('-');
+    }
+  }
+
+  let prefix = DIRECT_PREFIX_MAP[cleanedKind] || '';
+
+  // 2) Fallback: check shared cross-game official icon dictionary (great for Rise & MHP3rd!)
+  const nameKey = String(nameEn || '').toLowerCase();
+  if (!prefix && sharedItemIcon.has(nameKey)) {
+    return sharedItemIcon.get(nameKey);
+  }
+
+  // 3) Name-based inference if rawKind was missing/unknown
+  const n = nameKey;
+  if (!prefix) {
+    if (/\b(honey|nectar)\b/.test(n)) prefix = 'Honey';
+    else if (/\b(potion|antidote|drink|juice|drug|serum|extract|immunizer|dash|oil|tonic|nutrient|cleanser)\b/.test(n)) prefix = 'Liquid';
+    else if (/\b(pill|powder|dust|lifepowder)\b/.test(n)) prefix = 'Pellets';
+    else if (/\b(herb|ivy|fern|leaf|grass|flower|blossom|moss|kelp|sap)\b/.test(n)) prefix = 'Herb';
+    else if (/\b(shroom|mushroom|toadstool|truffle)\b/.test(n)) prefix = 'Mushroom';
+    else if (/\b(berry|seed|nut|acorn|fruit)\b/.test(n)) prefix = 'Seed';
+    else if (/\b(husk)\b/.test(n)) prefix = 'Husk';
+    else if (/\b(armor sphere)\b/.test(n)) prefix = 'Sphere';
+    else if (/\b(ore|crystal|stone|machalite|dragonite|carbalite|fucium|meldspar|novacrystal|earth|ice crystal)\b/.test(n)) prefix = 'Ore';
+    else if (/\b(mantle|pallium)\b/.test(n)) prefix = 'Mantle';
+    else if (/\b(plate)\b/.test(n)) prefix = 'Plate';
+    else if (/\b(gem|ruby|skymerald|jasper|dragonsphire|orb|heart|jewel|pearl|medulla|ledgestone|wyvern gem)\b/.test(n)) prefix = 'Monster-Jewel';
+    else if (/\b(tail|lash|flail)\b/.test(n)) prefix = 'Tail';
+    else if (/\b(wing|fellwing|webbing|wingtalon|plume)\b/.test(n)) prefix = 'Wing';
+    else if (/\b(skull|jaw|head|crown|crest|beak)\b/.test(n)) prefix = 'Jaw';
+    else if (/\b(bone|rib|fangbone|marrow|vertebra|spine)\b/.test(n)) prefix = 'Bone';
+    else if (/\b(scale|shard|pleura|scute)\b/.test(n)) prefix = 'Scale';
+    else if (/\b(carapace|shell|cortex|ridge|chine|chitin|crust)\b/.test(n)) prefix = 'Carapace';
+    else if (/\b(claw|talon|fang|horn|antler|tusk|spike|thorn|nail|mandible)\b/.test(n)) prefix = 'Fang';
+    else if (/\b(hide|pelt|fur|mane|membrane|fleece|velvet|feather|fin)\b/.test(n)) prefix = 'Hide';
+    else if (/\b(sac|gland|venom|fluid|broth|blood|mucus|bile|tear|amber)\b/.test(n)) prefix = 'Sac';
+    else if (/\b(meat|steak|liver|jerky|ration)\b/.test(n)) prefix = 'Meat';
+    else if (/\b(bug|beetle|fly|ant|cicada|butterfly|cricket|grasshopper|locust)\b/.test(n)) prefix = 'Bug';
+    else if (/\b(spider|web|net)\b/.test(n)) prefix = 'Spider';
+    else if (/\b(fish|tuna|arowana|sushifish|whetfish|marlin|carp|catfish|crab|oyster|scalebat)\b/.test(n)) prefix = 'Fish';
+    else if (/\b(whetstone)\b/.test(n)) prefix = 'Whetstone';
+    else if (/\b(pickaxe)\b/.test(n)) prefix = 'Pickaxe';
+    else if (/\b(ammo|shot|arrow)\b/.test(n)) prefix = 'Ammo';
+    else if (/\b(coating|phial|vial)\b/.test(n)) prefix = 'Bottle';
+    else if (/\b(knife)\b/.test(n)) prefix = 'Knife';
+    else if (/\b(pod|slinger)\b/.test(n)) prefix = 'Slinger';
+    else if (/\b(barrel bomb|mega barrel|large barrel)\b/.test(n)) prefix = 'Barrel-Bomb';
+    else if (/\b(barrel)\b/.test(n)) prefix = 'Barrel';
+    else if (/\b(bomb|gunpowder|blast)\b/.test(n)) prefix = 'Bomb';
+    else if (/\b(smoke|tranq|farcast|flash|sonic|dung)\b/.test(n)) prefix = 'Smoke';
+    else if (/\b(trap tool)\b/.test(n)) prefix = 'Traptool';
+    else if (/\b(trap)\b/.test(n)) prefix = 'Trap';
+    else if (/\b(voucher|ticket|certificate|commendation|permit|print|scroll)\b/.test(n)) prefix = 'Voucher';
+    else if (/\b(coin)\b/.test(n)) prefix = 'Coin';
+    else if (/\b(book)\b/.test(n)) prefix = 'Book';
+    else if (/\b(egg)\b/.test(n)) prefix = 'Egg';
+    else prefix = 'Scale';
   }
 
   if (!color) {
-    if (type === 'herb' || /\b(potion|herb|antidote|emerald|green|rathian)\b/.test(n)) color = 'green';
-    else if (type === 'meat' || /\b(fire|flame|crimson|red|ruby|rathalos|teostra|blood|mega)\b/.test(n)) color = 'red';
-    else if (type === 'fish' || /\b(water|aqua|azure|blue|cool|cold|frost|ice)\b/.test(n)) color = 'blue';
-    else if (/\b(thunder|lightning|gold|yellow|honey|paralysis|shock|zinogre|rajang)\b/.test(n)) color = 'yellow';
-    else if (/\b(poison|purple|dragon|violet|chameleos|gore|sleep|shadow)\b/.test(n)) color = 'purple';
-    else if (type === 'bone' || type === 'claw') color = 'white';
-    else if (type === 'ore') color = 'cyan';
-    else if (type === 'bomb' || type === 'sac') color = 'orange';
-    else color = 'brown';
+    if (prefix === 'Honey' || /\b(honey|thunder|lightning|gold|yellow|paralysis|shock|zinogre|rajang|gold rathian)\b/.test(n)) color = 'Yellow';
+    else if (prefix === 'Herb' || /\b(potion|herb|antidote|emerald|green|rathian|pukei|astalos|espinas)\b/.test(n)) color = 'Green';
+    else if (prefix === 'Meat' || /\b(fire|flame|crimson|red|ruby|rathalos|teostra|blood|inferno|magma|anjanath)\b/.test(n)) color = 'Red';
+    else if (prefix === 'Fish' || /\b(water|aqua|azure|blue|cool|cold|frost|ice|lagiacrus|velkhana|legiana|zamtrios)\b/.test(n)) color = 'Blue';
+    else if (/\b(poison|purple|dragon|violet|chameleos|gore|sleep|shadow|nargacuga|magnamalo|malzeno|fatalis)\b/.test(n)) color = 'Purple';
+    else if (prefix === 'Bone' || prefix === 'Fang' || prefix === 'Egg' || /\b(white|silver|ivory|khezu|barioth)\b/.test(n)) color = 'White';
+    else if (prefix === 'Ore' || prefix === 'Wyvern-Crystal') color = 'Cyan';
+    else if (prefix === 'Barrel-Bomb' || prefix === 'Sac' || prefix === 'Slinger') color = 'Orange';
+    else if (prefix === 'Voucher' || prefix === 'Coin') color = 'Gold';
+    else color = 'Grey';
   }
 
-  return { type, color };
+  return pickManifestFile(prefix, color);
 }
 
 // ============================================================================
@@ -197,6 +438,8 @@ for (const en of wItemsEn) {
       return { en: inpEn, pt: inpPt };
     })
   );
+  const officialIcon = resolveOfficialIcon(en.name, en.icon?.kind, en.icon?.color);
+  sharedItemIcon.set(en.name.toLowerCase(), officialIcon);
   wildsItemsMap.set(en.id, {
     id: slug,
     name: en.name,
@@ -206,7 +449,7 @@ for (const en of wItemsEn) {
     rarity: en.rarity || 1,
     carry: en.carryLimit || 0,
     value: en.value || 0,
-    icon: inferItemIcon(en.name, en.icon?.kind, en.icon?.color),
+    icon: officialIcon,
     recipes,
     locations: [],
     dropsFrom: [],
@@ -354,6 +597,8 @@ for (const r of parseCsv(mhwItemBaseTxt)) {
   if (!r.name_en) continue;
   const key = r.name_en.toLowerCase();
   const tr = mhwTransMap.get(key) || {};
+  const officialIcon = resolveOfficialIcon(r.name_en, r.icon_name, r.icon_color);
+  if (!sharedItemIcon.has(key)) sharedItemIcon.set(key, officialIcon);
   mhwItemsByLower.set(key, {
     id: slugify(r.name_en),
     name: r.name_en,
@@ -363,7 +608,7 @@ for (const r of parseCsv(mhwItemBaseTxt)) {
     rarity: parseInt(r.rarity, 10) || 1,
     carry: parseInt(r.carry_limit, 10) || 0,
     value: parseInt(r.sell_price, 10) || 0,
-    icon: inferItemIcon(r.name_en, r.icon_name, r.icon_color),
+    icon: officialIcon,
     recipes: [],
     locations: [],
     dropsFrom: [],
@@ -502,7 +747,7 @@ for (const it of riseItemsArr) {
     rarity: parseInt(it?.Rarity ?? it?.rarity, 10) || 1,
     carry: parseInt(it?.CarryLimit ?? it?.carryLimit, 10) || 0,
     value: parseInt(it?.SellPrice ?? it?.value, 10) || 0,
-    icon: inferItemIcon(name, it?.Icon || it?.Category || '', it?.IconColor || ''),
+    icon: resolveOfficialIcon(name, it?.Icon || it?.Category || '', it?.IconColor || ''),
     recipes: [],
     locations: [],
     dropsFrom: [],
@@ -565,6 +810,14 @@ function extractSqliteGame(gameName, dbPath, outFileName) {
   for (const r of rawItems) {
     const ptInfo = sharedItemPt.get(r.name.toLowerCase());
     const slug = slugify(r.name);
+    const officialIcon = resolveOfficialIcon(
+      r.name,
+      r.icon_name || '',
+      hasIconColor ? r.icon_color : ''
+    );
+    if (!sharedItemIcon.has(r.name.toLowerCase())) {
+      sharedItemIcon.set(r.name.toLowerCase(), officialIcon);
+    }
     const obj = {
       id: slug,
       name: r.name,
@@ -574,7 +827,7 @@ function extractSqliteGame(gameName, dbPath, outFileName) {
       rarity: r.rarity || 1,
       carry: r.carry_capacity || 0,
       value: r.sell || 0,
-      icon: inferItemIcon(r.name, r.icon_name || '', hasIconColor ? r.icon_color || '' : ''),
+      icon: officialIcon,
       recipes: [],
       locations: [],
       dropsFrom: [],

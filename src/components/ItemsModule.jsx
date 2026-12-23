@@ -308,7 +308,7 @@ export default function ItemsModule({
                         onClick={() => handleSelectItem(it.id)}
                       >
                         <div className="item-icon-frame" title={`R${it.rarity || 1}`}>
-                          <ItemIcon icon={it.icon} size={24} />
+                          <ItemIcon icon={it.icon} size={28} />
                         </div>
 
                         <div style={{ minWidth: 0 }}>
@@ -422,7 +422,7 @@ export default function ItemsModule({
               <div className="notes-scroll-area">
                 <div className="item-detail-hero">
                   <div className="item-detail-seal">
-                    <ItemIcon icon={selectedItem.icon} size={36} />
+                    <ItemIcon icon={selectedItem.icon} size={44} />
                   </div>
                   <div style={{ minWidth: 0, flex: 1 }}>
                     <h1
@@ -498,7 +498,7 @@ export default function ItemsModule({
                                   className="recipe-ing-btn"
                                   onClick={() => handleIngredientClick(ing.en)}
                                 >
-                                  <ItemIcon icon={ingObj?.icon} size={16} />
+                                  <ItemIcon icon={ingObj?.icon} size={20} />
                                   <span>
                                     {formatItemLabel(ing.en, ing.pt, lang)}
                                   </span>
