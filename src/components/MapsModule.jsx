@@ -18,6 +18,7 @@ import {
   Loader2,
 } from 'lucide-react';
 import MonsterImage from './MonsterImage';
+import ItemIcon from './ItemIcon';
 import { GAME_LIST, GAMES_META } from '../utils/mhConstants';
 import {
   hasGameDatabase,
@@ -287,6 +288,7 @@ export default function MapsModule({
             itemId: item.id,
             itemName: item.name,
             itemNamePt: item.namePt || item.name,
+            icon: item.icon || null,
             rank: loc.rank || 'LR',
             areaKey,
             areaFull: areaLabel,
@@ -737,7 +739,7 @@ export default function MapsModule({
                                 <td>
                                   <button
                                     type="button"
-                                    className="table-link-btn"
+                                    className="table-link-btn table-link-btn--with-icon"
                                     onClick={() =>
                                       onOpenItem && onOpenItem(activeMap.game, r.itemId)
                                     }
@@ -747,7 +749,10 @@ export default function MapsModule({
                                         : 'Abrir item no Tomo IV'
                                     }
                                   >
-                                    {formatItemLabel(r.itemName, r.itemNamePt, lang)}
+                                    <ItemIcon icon={r.icon} size={16} />
+                                    <span>
+                                      {formatItemLabel(r.itemName, r.itemNamePt, lang)}
+                                    </span>
                                   </button>
                                 </td>
                                 <td>

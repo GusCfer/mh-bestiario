@@ -11,6 +11,31 @@ export const SUPPORTED_DATA_GAMES = Object.keys(GAME_DATA_SLUGS);
 
 const gameCache = new Map();
 const pendingPromises = new Map();
+let physiologyCache = null;
+let physiologyPromise = null;
+
+export async function loadPhysiologyData() {
+  if (physiologyCache) return physiologyCache;
+  if (physiologyPromise) return physiologyPromise;
+
+  physiologyPromise = fetch('/data/monster-physiology.json')
+    .then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    })
+    .then((data) => {
+      physiologyCache = data;
+      physiologyPromise = null;
+      return data;
+    })
+    .catch((err) => {
+      physiologyPromise = null;
+      console.warn('Falha ao carregar fisiologia detalhada:', err);
+      return {};
+    });
+
+  return physiologyPromise;
+}
 
 export function hasGameDatabase(gameName) {
   return Boolean(GAME_DATA_SLUGS[gameName]);

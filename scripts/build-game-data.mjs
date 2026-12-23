@@ -83,6 +83,89 @@ function resolveMonsterId(name) {
 // Shared EN->PT dictionary populated from official Wilds & World PT-BR data
 const sharedItemPt = new Map();
 
+function normalizeIconColor(raw) {
+  const c = String(raw || '').toLowerCase().trim();
+  if (!c) return '';
+  if (c.includes('red') || c.includes('crimson') || c.includes('vermelh')) return 'red';
+  if (c.includes('green') || c.includes('emerald') || c.includes('verd')) return 'green';
+  if (c.includes('cyan') || c.includes('sky') || c.includes('light-blue') || c.includes('ice')) return 'cyan';
+  if (c.includes('blue') || c.includes('azul')) return 'blue';
+  if (c.includes('purple') || c.includes('violet') || c.includes('rox')) return 'purple';
+  if (c.includes('pink') || c.includes('rose') || c.includes('rosa')) return 'pink';
+  if (c.includes('orange') || c.includes('laranj')) return 'orange';
+  if (c.includes('yellow') || c.includes('gold') || c.includes('amarel')) return 'yellow';
+  if (c.includes('brown') || c.includes('beige') || c.includes('marrom')) return 'brown';
+  if (c.includes('gray') || c.includes('grey') || c.includes('dark') || c.includes('black')) return 'gray';
+  if (c.includes('white') || c.includes('silver')) return 'white';
+  return '';
+}
+
+function inferItemIcon(nameEn, rawKind = '', rawColor = '') {
+  const k = String(rawKind || '').toLowerCase();
+  const n = String(nameEn || '').toLowerCase();
+  let color = normalizeIconColor(rawColor);
+
+  // If rawKind has "Carapace-Red.png" format (MH4U)
+  if (!color && k.includes('-')) {
+    color = normalizeIconColor(k.split('-').pop().replace(/\.png$/, ''));
+  }
+
+  let type = 'material';
+  if (k.includes('potion') || k.includes('liquid') || k.includes('medicine') || k.includes('vial') || k.includes('drink') || /\b(potion|antidote|drink|juice|drug|serum|extract|immunizer|dash|oil|tonic)\b/.test(n)) {
+    type = 'potion';
+  } else if (k.includes('herb') || k.includes('plant') || /\b(herb|ivy|fern|leaf|grass|flower|blossom|moss|kelp)\b/.test(n)) {
+    type = 'herb';
+  } else if (k.includes('mushroom') || /\b(shroom|mushroom|toadstool|truffle)\b/.test(n)) {
+    type = 'mushroom';
+  } else if (k.includes('seed') || k.includes('berry') || k.includes('nut') || /\b(berry|seed|nut|acorn|fruit|husk)\b/.test(n)) {
+    type = 'berry';
+  } else if (k.includes('ore') || k.includes('crystal') || k.includes('stone') || k.includes('sphere') || /\b(ore|crystal|stone|machalite|dragonite|carbalite|fucium|meldspar|novacrystal|armor sphere|earth|ice crystal)\b/.test(n)) {
+    type = 'ore';
+  } else if (k.includes('gem') || k.includes('jewel') || k.includes('plate') || k.includes('mantle') || /\b(gem|ruby|plate|mantle|pallium|medulla|skymerald|jasper|dragonsphire|orb|heart|jewel|pearl)\b/.test(n)) {
+    type = 'gem';
+  } else if (k.includes('bone') || /\b(bone|skull|rib|fangbone|marrow|vertebra|spine)\b/.test(n)) {
+    type = 'bone';
+  } else if (k.includes('scale') || k.includes('shell') || k.includes('carapace') || /\b(scale|cortex|carapace|shell|shard|ridge|chine|pleura|scute|chitin|crust|plate)\b/.test(n)) {
+    type = 'scale';
+  } else if (k.includes('claw') || k.includes('fang') || k.includes('horn') || /\b(claw|talon|fang|horn|antler|tusk|spike|thorn|nail|beak|jaw|mandible)\b/.test(n)) {
+    type = 'claw';
+  } else if (k.includes('hide') || k.includes('wing') || k.includes('pelt') || /\b(hide|pelt|fur|mane|wing|webbing|fellwing|membrane|fleece|velvet|feather|plume|fin)\b/.test(n)) {
+    type = 'hide';
+  } else if (k.includes('tail') || /\b(tail|lash|flail)\b/.test(n)) {
+    type = 'tail';
+  } else if (k.includes('sac') || /\b(sac|gland|venom|fluid|broth|blood|mucus|bile|tear|amber)\b/.test(n)) {
+    type = 'sac';
+  } else if (k.includes('meat') || /\b(meat|steak|liver|jerky|ration)\b/.test(n)) {
+    type = 'meat';
+  } else if (k.includes('bug') || k.includes('insect') || /\b(bug|beetle|fly|ant|cicada|butterfly|cricket|grasshopper|locust|spider|web)\b/.test(n)) {
+    type = 'bug';
+  } else if (k.includes('fish') || /\b(fish|tuna|arowana|sushifish|whetfish|marlin|carp|catfish|crab|oyster|scalebat)\b/.test(n)) {
+    type = 'fish';
+  } else if (k.includes('ammo') || k.includes('coating') || k.includes('phial') || /\b(ammo|shot|coating|phial|arrow|pod|knife)\b/.test(n)) {
+    type = 'ammo';
+  } else if (k.includes('bomb') || k.includes('barrel') || /\b(bomb|barrel|gunpowder|powder|blast)\b/.test(n)) {
+    type = 'bomb';
+  } else if (k.includes('trap') || k.includes('net') || k.includes('tool') || /\b(trap|net|whetstone|pickaxe|binoculars|charm|talon|tranq|farcast|smoke|deodorant|cleanser)\b/.test(n)) {
+    type = 'trap';
+  } else if (k.includes('book') || k.includes('ticket') || k.includes('coin') || /\b(book|ticket|voucher|coin|print|scroll|commendation|certificate|permit|crown|egg)\b/.test(n)) {
+    type = 'ticket';
+  }
+
+  if (!color) {
+    if (type === 'herb' || /\b(potion|herb|antidote|emerald|green|rathian)\b/.test(n)) color = 'green';
+    else if (type === 'meat' || /\b(fire|flame|crimson|red|ruby|rathalos|teostra|blood|mega)\b/.test(n)) color = 'red';
+    else if (type === 'fish' || /\b(water|aqua|azure|blue|cool|cold|frost|ice)\b/.test(n)) color = 'blue';
+    else if (/\b(thunder|lightning|gold|yellow|honey|paralysis|shock|zinogre|rajang)\b/.test(n)) color = 'yellow';
+    else if (/\b(poison|purple|dragon|violet|chameleos|gore|sleep|shadow)\b/.test(n)) color = 'purple';
+    else if (type === 'bone' || type === 'claw') color = 'white';
+    else if (type === 'ore') color = 'cyan';
+    else if (type === 'bomb' || type === 'sac') color = 'orange';
+    else color = 'brown';
+  }
+
+  return { type, color };
+}
+
 // ============================================================================
 // 1) MONSTER HUNTER WILDS (wilds.mhdb.io/pt-BR + /en)
 // ============================================================================
@@ -123,6 +206,7 @@ for (const en of wItemsEn) {
     rarity: en.rarity || 1,
     carry: en.carryLimit || 0,
     value: en.value || 0,
+    icon: inferItemIcon(en.name, en.icon?.kind, en.icon?.color),
     recipes,
     locations: [],
     dropsFrom: [],
@@ -279,6 +363,7 @@ for (const r of parseCsv(mhwItemBaseTxt)) {
     rarity: parseInt(r.rarity, 10) || 1,
     carry: parseInt(r.carry_limit, 10) || 0,
     value: parseInt(r.sell_price, 10) || 0,
+    icon: inferItemIcon(r.name_en, r.icon_name, r.icon_color),
     recipes: [],
     locations: [],
     dropsFrom: [],
@@ -417,6 +502,7 @@ for (const it of riseItemsArr) {
     rarity: parseInt(it?.Rarity ?? it?.rarity, 10) || 1,
     carry: parseInt(it?.CarryLimit ?? it?.carryLimit, 10) || 0,
     value: parseInt(it?.SellPrice ?? it?.value, 10) || 0,
+    icon: inferItemIcon(name, it?.Icon || it?.Category || '', it?.IconColor || ''),
     recipes: [],
     locations: [],
     dropsFrom: [],
@@ -462,9 +548,14 @@ function extractSqliteGame(gameName, dbPath, outFileName) {
   const db = new DatabaseSync(dbPath, { readOnly: true });
 
   // Items
+  const itemCols = db
+    .prepare('PRAGMA table_info(items)')
+    .all()
+    .map((c) => c.name);
+  const hasIconColor = itemCols.includes('icon_color');
   const rawItems = db
     .prepare(
-      "SELECT _id, name, description, rarity, carry_capacity, sell FROM items WHERE name IS NOT NULL AND name != '' AND COALESCE(type, '') NOT IN ('Weapon', 'Armor', 'Palico Armor', 'Palico Weapon', 'Decoration')"
+      `SELECT _id, name, description, rarity, carry_capacity, sell, icon_name${hasIconColor ? ', icon_color' : ''} FROM items WHERE name IS NOT NULL AND name != '' AND COALESCE(type, '') NOT IN ('Weapon', 'Armor', 'Palico Armor', 'Palico Weapon', 'Decoration')`
     )
     .all();
 
@@ -483,6 +574,7 @@ function extractSqliteGame(gameName, dbPath, outFileName) {
       rarity: r.rarity || 1,
       carry: r.carry_capacity || 0,
       value: r.sell || 0,
+      icon: inferItemIcon(r.name, r.icon_name || '', hasIconColor ? r.icon_color || '' : ''),
       recipes: [],
       locations: [],
       dropsFrom: [],

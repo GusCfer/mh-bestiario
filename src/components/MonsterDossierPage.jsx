@@ -41,8 +41,10 @@ import { getRelatedMonsters } from '../utils/monsterRelations';
 import {
   hasGameDatabase,
   loadGameData,
+  loadPhysiologyData,
   formatItemLabel,
 } from '../services/gameDataService';
+import ItemIcon from './ItemIcon';
 import { UI } from '../utils/i18n';
 
 const ELEMENT_ORDER = ['fire', 'water', 'thunder', 'ice', 'dragon'];
@@ -57,6 +59,272 @@ function getStatusRating(statusMap, key) {
   if (!statusMap) return null;
   if (key === 'blast') return statusMap.blast || statusMap.blastblight || null;
   return statusMap[key] || null;
+}
+
+const EXTRACT_LABELS = {
+  red: { pt: 'Vermelho', en: 'Red', bg: '#b83227' },
+  white: { pt: 'Branco', en: 'White', bg: '#9e9585' },
+  orange: { pt: 'Laranja', en: 'Orange', bg: '#c97122' },
+  green: { pt: 'Verde', en: 'Green', bg: '#3b8c47' },
+};
+
+const PHYS_GAME_ORDER = [
+  'Monster Hunter Wilds',
+  'Monster Hunter World',
+  'Monster Hunter Generations Ultimate',
+  'Monster Hunter 4 Ultimate',
+];
+
+function KiranicoPhysiologySection({ monster, lang, t }) {
+  const isEn = lang === 'en';
+  const [physAll, setPhysAll] = useState(null);
+  const [selectedPhysGame, setSelectedPhysGame] = useState('');
+
+  useEffect(() => {
+    let alive = true;
+    loadPhysiologyData().then((data) => {
+      if (alive) setPhysAll(data || {});
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const monsterPhys = physAll?.[monster.id]?.byGame || null;
+  const availableGames = monsterPhys
+    ? PHYS_GAME_ORDER.filter((g) => Boolean(monsterPhys[g])).concat(
+        Object.keys(monsterPhys).filter((g) => !PHYS_GAME_ORDER.includes(g))
+      )
+    : [];
+
+  if (availableGames.length === 0) {
+    return <HitzonesTable monster={monster} lang={lang} t={t} />;
+  }
+
+  const activeGame = availableGames.includes(selectedPhysGame)
+    ? selectedPhysGame
+    : availableGames[0];
+  const data = monsterPhys[activeGame];
+
+  const statuses =
+    data.statuses?.length > 0
+      ? data.statuses
+      : availableGames
+          .map((g) => monsterPhys[g]?.statuses)
+          .find((s) => s && s.length > 0) || [];
+
+  return (
+    <div>
+      {data.traits && (data.traits.roar || data.traits.wind || data.traits.tremor) && (
+        <div className="journal-section">
+          <h3 className="journal-section-title">
+            <ShieldAlert size={14} />
+            {isEn ? 'Combat Traits (Roar / Wind / Tremor)' : 'Características de Combate'}
+          </h3>
+          <div className="tag-cloud">
+            {data.traits.roar && (
+              <span className="parchment-tag">
+                🗣️ {isEn ? 'Roar:' : 'Rugido:'} <strong>{data.traits.roar}</strong>
+              </span>
+            )}
+            {data.traits.wind && (
+              <span className="parchment-tag">
+                💨 {isEn ? 'Wind:' : 'Vento:'} <strong>{data.traits.wind}</strong>
+              </span>
+            )}
+            {data.traits.tremor && (
+              <span className="parchment-tag">
+                🌋 {isEn ? 'Tremor:' : 'Tremor:'} <strong>{data.traits.tremor}</strong>
+              </span>
+            )}
+          </div>
+        </div>
+      )}
+
+      {data.hitzones?.length > 0 && (
+        <div className="journal-section">
+          <h3
+            className="journal-section-title"
+            style={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: 6 }}
+          >
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <Crosshair size={14} />
+              {isEn
+                ? 'Detailed Damage by Body Part (Hitzones)'
+                : 'Dano Detalhado por Parte (Corte / Contusão / Distância / Elementos)'}
+            </span>
+            <span className="hitzone-source-badge">
+              {GAMES_META[activeGame]?.short || activeGame}
+            </span>
+          </h3>
+
+          {availableGames.length > 1 && (
+            <div className="combo-game-pills" style={{ marginBottom: 6 }}>
+              {availableGames.map((g) => (
+                <button
+                  key={g}
+                  type="button"
+                  className={`ink-chip ${g === activeGame ? 'active' : ''}`}
+                  onClick={() => setSelectedPhysGame(g)}
+                >
+                  {GAMES_META[g]?.short || g}
+                </button>
+              ))}
+            </div>
+          )}
+
+          <p className="kiranico-legend">
+            {isEn
+              ? 'Highlighted values indicate Weak Spots (Physical ≥ 45 • Elemental ≥ 20 • KO ≥ 100).'
+              : 'Valores destacados indicam Pontos Fracos (Físico ≥ 45 • Elemental ≥ 20 • KO ≥ 100).'}
+          </p>
+
+          <div className="hitzone-table-wrap">
+            <table className="hitzone-table kiranico-table">
+              <thead>
+                <tr>
+                  <th>{isEn ? 'Body Part' : 'Parte'}</th>
+                  <th title={isEn ? 'Sever / Cut' : 'Corte'}>⚔ {isEn ? 'Cut' : 'Cort.'}</th>
+                  <th title={isEn ? 'Blunt / Impact' : 'Contusão'}>🔨 {isEn ? 'Blunt' : 'Cont.'}</th>
+                  <th title={isEn ? 'Shot / Ranged' : 'Distância'}>🏹 {isEn ? 'Shot' : 'Dist.'}</th>
+                  <th title={isEn ? 'Fire' : 'Fogo'}>🔥</th>
+                  <th title={isEn ? 'Water' : 'Água'}>💧</th>
+                  <th title={isEn ? 'Thunder' : 'Raio'}>⚡</th>
+                  <th title={isEn ? 'Ice' : 'Gelo'}>❄️</th>
+                  <th title={isEn ? 'Dragon' : 'Dragão'}>🐉</th>
+                  <th title="Stun / KO">💫</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.hitzones.map((row, idx) => (
+                  <tr key={`${row.partEn}-${idx}`}>
+                    <td className="hitzone-part-name">
+                      {isEn ? row.partEn : row.partPt}
+                    </td>
+                    <td className={row.cut >= 45 ? 'hz-weak-phys' : ''}>{row.cut}</td>
+                    <td className={row.blunt >= 45 ? 'hz-weak-phys' : ''}>{row.blunt}</td>
+                    <td className={row.shot >= 45 ? 'hz-weak-phys' : ''}>{row.shot}</td>
+                    <td className={row.fire >= 20 ? 'hz-weak-elem' : row.fire === 0 ? 'hz-zero' : ''}>
+                      {row.fire}
+                    </td>
+                    <td className={row.water >= 20 ? 'hz-weak-elem' : row.water === 0 ? 'hz-zero' : ''}>
+                      {row.water}
+                    </td>
+                    <td className={row.thunder >= 20 ? 'hz-weak-elem' : row.thunder === 0 ? 'hz-zero' : ''}>
+                      {row.thunder}
+                    </td>
+                    <td className={row.ice >= 20 ? 'hz-weak-elem' : row.ice === 0 ? 'hz-zero' : ''}>
+                      {row.ice}
+                    </td>
+                    <td className={row.dragon >= 20 ? 'hz-weak-elem' : row.dragon === 0 ? 'hz-zero' : ''}>
+                      {row.dragon}
+                    </td>
+                    <td className={row.ko >= 100 ? 'hz-weak-elem' : row.ko === 0 ? 'hz-zero' : ''}>
+                      {row.ko}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {data.breaks?.length > 0 && (
+        <div className="journal-section">
+          <h3 className="journal-section-title">
+            <Sparkles size={14} />
+            {isEn
+              ? 'Part Breaks, Flinch Thresholds & Kinsect Extract'
+              : 'Quebra de Partes, Vacilo (Flinch) & Extrato de Kinseto'}
+          </h3>
+          <div className="hitzone-table-wrap">
+            <table className="hitzone-table">
+              <thead>
+                <tr>
+                  <th>{isEn ? 'Part' : 'Parte'}</th>
+                  <th>{isEn ? 'Flinch' : 'Vacilo'}</th>
+                  <th>{isEn ? 'Break' : 'Quebra'}</th>
+                  <th>{isEn ? 'Sever' : 'Corte'}</th>
+                  <th>{isEn ? 'Kinsect' : 'Extrato'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.breaks.map((b, idx) => {
+                  const ext = EXTRACT_LABELS[b.extract];
+                  return (
+                    <tr key={`${b.partEn}-${idx}`}>
+                      <td className="hitzone-part-name">
+                        {isEn ? b.partEn : b.partPt}
+                      </td>
+                      <td>{b.flinch || '—'}</td>
+                      <td>{b.wound || '—'}</td>
+                      <td className={b.sever ? 'hz-weak-phys' : ''}>
+                        {b.sever || '—'}
+                      </td>
+                      <td>
+                        {ext ? (
+                          <span
+                            className="extract-pill"
+                            style={{ background: ext.bg }}
+                          >
+                            {isEn ? ext.en : ext.pt}
+                          </span>
+                        ) : (
+                          '—'
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {statuses.length > 0 && (
+        <div className="journal-section">
+          <h3 className="journal-section-title">
+            <Flame size={14} />
+            {isEn
+              ? 'Status Tolerances (Initial / +Build / Max / Duration / Damage)'
+              : 'Tolerâncias de Status (Inicial / +Aumento / Máx / Duração / Dano)'}
+          </h3>
+          <div className="hitzone-table-wrap">
+            <table className="hitzone-table">
+              <thead>
+                <tr>
+                  <th>Status</th>
+                  <th>{isEn ? 'Init' : 'Inic.'}</th>
+                  <th>+{isEn ? 'Inc' : 'Aum.'}</th>
+                  <th>{isEn ? 'Max' : 'Máx.'}</th>
+                  <th>{isEn ? 'Dur.' : 'Dur.'}</th>
+                  <th>{isEn ? 'Dmg' : 'Dano'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {statuses.map((st, idx) => (
+                  <tr key={`${st.statusEn}-${idx}`}>
+                    <td className="hitzone-part-name">
+                      {isEn ? st.statusEn : st.statusPt}
+                    </td>
+                    <td>{st.initial}</td>
+                    <td>+{st.increase}</td>
+                    <td>{st.max}</td>
+                    <td>{st.duration ? `${st.duration}s` : '—'}</td>
+                    <td className={st.damage > 0 ? 'hz-weak-phys' : ''}>
+                      {st.damage || '—'}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+    </div>
+  );
 }
 
 function HitzonesTable({ monster, lang, t }) {
@@ -252,7 +520,7 @@ function WeaknessSection({ monster, lang, t }) {
         </div>
       )}
 
-      <HitzonesTable monster={monster} lang={lang} t={t} />
+      <KiranicoPhysiologySection monster={monster} lang={lang} t={t} />
       <HunterPrepSection monster={monster} lang={lang} t={t} />
 
       <div className="journal-section">
@@ -591,32 +859,40 @@ function GamesSection({ monster, lang, t, onOpenItem, compact = false }) {
                       </tr>
                     </thead>
                     <tbody>
-                      {filteredDrops.slice(0, 60).map((d, idx) => (
-                        <tr key={`${d.itemId}-${d.rank}-${d.method}-${idx}`}>
-                          <td>
-                            <button
-                              type="button"
-                              className="table-link-btn"
-                              onClick={() =>
-                                onOpenItem && onOpenItem(activeGame, d.itemId)
-                              }
-                              title={
-                                isEn
-                                  ? 'Open item in Compendium'
-                                  : 'Abrir item no Compêndio'
-                              }
-                            >
-                              {formatItemLabel(d.item, d.itemPt, lang)}
-                            </button>
-                          </td>
-                          <td>
-                            <span className="hz-tag">{d.rank}</span>
-                          </td>
-                          <td>{isEn ? d.method : d.methodPt || d.method}</td>
-                          <td>×{d.qty || 1}</td>
-                          <td className="hz-high">{d.chance}%</td>
-                        </tr>
-                      ))}
+                      {filteredDrops.slice(0, 60).map((d, idx) => {
+                        const itemMeta = gameData?.items?.find(
+                          (it) => it.id === d.itemId
+                        );
+                        return (
+                          <tr key={`${d.itemId}-${d.rank}-${d.method}-${idx}`}>
+                            <td>
+                              <button
+                                type="button"
+                                className="table-link-btn table-link-btn--with-icon"
+                                onClick={() =>
+                                  onOpenItem && onOpenItem(activeGame, d.itemId)
+                                }
+                                title={
+                                  isEn
+                                    ? 'Open item in Compendium'
+                                    : 'Abrir item no Compêndio'
+                                }
+                              >
+                                <ItemIcon icon={itemMeta?.icon} size={16} />
+                                <span>
+                                  {formatItemLabel(d.item, d.itemPt, lang)}
+                                </span>
+                              </button>
+                            </td>
+                            <td>
+                              <span className="hz-tag">{d.rank}</span>
+                            </td>
+                            <td>{isEn ? d.method : d.methodPt || d.method}</td>
+                            <td>×{d.qty || 1}</td>
+                            <td className="hz-high">{d.chance}%</td>
+                          </tr>
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>

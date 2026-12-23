@@ -19,8 +19,19 @@ import {
   formatItemLabel,
 } from '../services/gameDataService';
 import { GAMES_META } from '../utils/mhConstants';
+import ItemIcon from './ItemIcon';
 
 const PAGE_STEP = 120;
+
+function normalizeText(str) {
+  return String(str || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9+\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
 export default function ItemsModule({
   initialGame = 'Monster Hunter Wilds',
@@ -59,39 +70,93 @@ export default function ItemsModule({
   }, [selectedGame]);
 
   const allItems = useMemo(() => gameData?.items || [], [gameData]);
+  const itemByEnLower = useMemo(
+    () => new Map(allItems.map((i) => [i.name.toLowerCase(), i])),
+    [allItems]
+  );
 
+  // Accent-insensitive, multi-token, relevance-ranked search
   const filteredItems = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return allItems.filter((it) => {
+    const normQuery = normalizeText(search);
+    const tokens = normQuery ? normQuery.split(' ') : [];
+
+    const scored = [];
+    for (const it of allItems) {
       if (sourceFilter === 'craft' && (!it.recipes || it.recipes.length === 0)) {
-        return false;
+        continue;
       }
       if (
         sourceFilter === 'gather' &&
         (!it.locations || it.locations.length === 0)
       ) {
-        return false;
+        continue;
       }
       if (
         sourceFilter === 'drop' &&
         (!it.dropsFrom || it.dropsFrom.length === 0)
       ) {
-        return false;
+        continue;
       }
-      if (!q) return true;
-      return `${it.name} ${it.namePt || ''} ${it.desc || ''} ${it.descPt || ''}`
-        .toLowerCase()
-        .includes(q);
-    });
+
+      if (!normQuery) {
+        scored.push({ item: it, score: 0 });
+        continue;
+      }
+
+      const nameEnNorm = normalizeText(it.name);
+      const namePtNorm = normalizeText(it.namePt);
+      const descNorm = normalizeText(`${it.desc || ''} ${it.descPt || ''}`);
+      const fullHaystack = `${namePtNorm} ${nameEnNorm} ${descNorm}`;
+
+      if (!tokens.every((tok) => fullHaystack.includes(tok))) {
+        continue;
+      }
+
+      let score = 4;
+      if (namePtNorm === normQuery || nameEnNorm === normQuery) {
+        score = 0; // Exact name match first
+      } else if (
+        namePtNorm.startsWith(normQuery) ||
+        nameEnNorm.startsWith(normQuery)
+      ) {
+        score = 1; // Starts with query
+      } else if (
+        tokens.every((tok) => namePtNorm.includes(tok)) ||
+        tokens.every((tok) => nameEnNorm.includes(tok))
+      ) {
+        score = 2; // All tokens in item name
+      } else if (
+        namePtNorm.includes(normQuery) ||
+        nameEnNorm.includes(normQuery)
+      ) {
+        score = 3;
+      }
+      scored.push({ item: it, score });
+    }
+
+    if (normQuery) {
+      scored.sort(
+        (a, b) =>
+          a.score - b.score ||
+          a.item.name.length - b.item.name.length ||
+          a.item.name.localeCompare(b.item.name)
+      );
+    }
+
+    return scored.map((s) => s.item);
   }, [allItems, search, sourceFilter]);
 
   const selectedItem = useMemo(() => {
     if (selectedItemId) {
-      const exact = allItems.find((i) => i.id === selectedItemId);
-      if (exact) return exact;
+      const inFiltered = filteredItems.find((i) => i.id === selectedItemId);
+      if (inFiltered) return inFiltered;
+      if (!search.trim()) {
+        const exact = allItems.find((i) => i.id === selectedItemId);
+        if (exact) return exact;
+      }
     }
     return filteredItems[0] || allItems[0] || null;
-  }, [allItems, filteredItems, selectedItemId]);
+  }, [allItems, filteredItems, selectedItemId, search]);
 
   const handleSelectGame = (g) => {
     setSelectedGame(g);
@@ -107,10 +172,10 @@ export default function ItemsModule({
   };
 
   const handleIngredientClick = (enName) => {
-    const found = allItems.find(
-      (i) => i.name.toLowerCase() === String(enName || '').toLowerCase()
-    );
+    const found = itemByEnLower.get(String(enName || '').toLowerCase());
     if (found) {
+      setSearch('');
+      setSourceFilter('all');
       setSelectedItemId(found.id);
       onTriggerFlip('next');
     }
@@ -168,8 +233,8 @@ export default function ItemsModule({
                   className="parchment-input"
                   placeholder={
                     isEn
-                      ? 'Search item, material, or description...'
-                      : 'Buscar item em PT-BR ou inglês...'
+                      ? 'Search item (e.g. Potion, Rathalos Ruby)...'
+                      : 'Buscar item (ex: Poção, Mega, Rathalos)...'
                   }
                   value={search}
                   onChange={(e) => {
@@ -182,6 +247,7 @@ export default function ItemsModule({
                     type="button"
                     className="clear-search-btn"
                     onClick={() => setSearch('')}
+                    aria-label={isEn ? 'Clear search' : 'Limpar busca'}
                   >
                     <X size={14} />
                   </button>
@@ -241,8 +307,8 @@ export default function ItemsModule({
                         }`}
                         onClick={() => handleSelectItem(it.id)}
                       >
-                        <div className="item-rarity-badge">
-                          R{it.rarity || 1}
+                        <div className="item-icon-frame" title={`R${it.rarity || 1}`}>
+                          <ItemIcon icon={it.icon} size={24} />
                         </div>
 
                         <div style={{ minWidth: 0 }}>
@@ -250,20 +316,18 @@ export default function ItemsModule({
                             {formatItemLabel(it.name, it.namePt, lang)}
                           </div>
                           <div className="monster-row-meta">
+                            <span>R{it.rarity || 1}</span>
                             {it.recipes?.length > 0 && (
-                              <span>🔨 {isEn ? 'Craft' : 'Craft'}</span>
+                              <span>• 🔨 Craft</span>
                             )}
                             {it.locations?.length > 0 && (
                               <span>
-                                🗺️ {it.locations.length}{' '}
+                                • 🗺️ {it.locations.length}{' '}
                                 {isEn ? 'spots' : 'locais'}
                               </span>
                             )}
                             {it.dropsFrom?.length > 0 && (
-                              <span>
-                                🐉 {it.dropsFrom.length}{' '}
-                                {isEn ? 'drops' : 'drops'}
-                              </span>
+                              <span>• 🐉 {it.dropsFrom.length}</span>
                             )}
                           </div>
                         </div>
@@ -358,12 +422,12 @@ export default function ItemsModule({
               <div className="notes-scroll-area">
                 <div className="item-detail-hero">
                   <div className="item-detail-seal">
-                    R{selectedItem.rarity || 1}
+                    <ItemIcon icon={selectedItem.icon} size={36} />
                   </div>
                   <div style={{ minWidth: 0, flex: 1 }}>
                     <h1
                       className="monster-name-heading"
-                      style={{ fontSize: 'clamp(1.25rem, 2vw, 1.7rem)' }}
+                      style={{ fontSize: 'clamp(1.18rem, 2vw, 1.65rem)' }}
                     >
                       {formatItemLabel(
                         selectedItem.name,
@@ -413,30 +477,43 @@ export default function ItemsModule({
                     <div className="recipes-list">
                       {selectedItem.recipes.map((rec, idx) => (
                         <div key={idx} className="recipe-row">
-                          {rec.map((ing, i) => (
-                            <span
-                              key={`${ing.en}-${i}`}
-                              style={{
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: 6,
-                              }}
-                            >
-                              {i > 0 && <strong className="recipe-plus">+</strong>}
-                              <button
-                                type="button"
-                                className="recipe-ing-btn"
-                                onClick={() => handleIngredientClick(ing.en)}
+                          {rec.map((ing, i) => {
+                            const ingObj = itemByEnLower.get(
+                              String(ing.en || '').toLowerCase()
+                            );
+                            return (
+                              <span
+                                key={`${ing.en}-${i}`}
+                                style={{
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  gap: 6,
+                                }}
                               >
-                                {formatItemLabel(ing.en, ing.pt, lang)}
-                              </button>
-                            </span>
-                          ))}
+                                {i > 0 && (
+                                  <strong className="recipe-plus">+</strong>
+                                )}
+                                <button
+                                  type="button"
+                                  className="recipe-ing-btn"
+                                  onClick={() => handleIngredientClick(ing.en)}
+                                >
+                                  <ItemIcon icon={ingObj?.icon} size={16} />
+                                  <span>
+                                    {formatItemLabel(ing.en, ing.pt, lang)}
+                                  </span>
+                                </button>
+                              </span>
+                            );
+                          })}
                         </div>
                       ))}
                     </div>
                   ) : (
-                    <p className="journal-paragraph" style={{ fontStyle: 'italic', color: 'var(--ink-muted)' }}>
+                    <p
+                      className="journal-paragraph"
+                      style={{ fontStyle: 'italic', color: 'var(--ink-muted)' }}
+                    >
                       {isEn
                         ? 'Not craftable (obtained via monster drops, gathering, or shop).'
                         : 'Não é craftável por combinação (obtido via drop de monstro, coleta ou loja).'}
