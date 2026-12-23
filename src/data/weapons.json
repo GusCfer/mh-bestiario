@@ -122,6 +122,15 @@
           "descPt": "A base atemporal do Espadão em MHFU: prever onde a cabeça do monstro vai girar e acertar o Nível 3.",
           "descEn": "Timeless MHFU Greatsword gameplay: predict monster turn animations and land a Level 3 charge."
         }
+      ],
+      "Monster Hunter Portable 3rd": [
+        {
+          "namePt": "Saque Carregado + Tapa → Corte Forte Carregado",
+          "nameEn": "Draw Charge → Side Slap → Strong Charge",
+          "inputs": "Segurar △ → △ (Tapa) → Direcional + Segurar △",
+          "descPt": "Em MHP3rd o Tapa cancela o golpe inicial diretamente no Corte Forte Carregado de altíssimo dano.",
+          "descEn": "In MHP3rd, Side Slap chains your draw slash straight into the high-damage Strong Charged Slash."
+        }
       ]
     },
     "renderUrl": "https://static.wikia.nocookie.net/monsterhunter/images/c/ca/MHRise-Great_Sword_Render_037.png/revision/latest?cb=20220112200008",
@@ -236,6 +245,15 @@
           "inputs": "△ → △ → ○ → R → R → △ → R → △ + ○",
           "descPt": "Em MHFU não há níveis de aura, mas manter a barra cheia garante bônus de ataque e ataques R que não ricocheteiam.",
           "descEn": "In MHFU, keeping the gauge full grants an attack boost and Mind’s Eye on Spirit slashes."
+        }
+      ],
+      "Monster Hunter Portable 3rd": [
+        {
+          "namePt": "Combo Espiritual Completo (Aura Vermelha)",
+          "nameEn": "Full Spirit Roundslash Combo",
+          "inputs": "△ → △ → ○ → R → R → R → R (Roundslash)",
+          "descPt": "MHP3rd consagrou a Espada Longa de Yukumo com a mecânica de evoluir a Barra Espiritual até o Vermelho.",
+          "descEn": "MHP3rd perfected Yukumo Long Sword combat with tiered Spirit Auras up to Red."
         }
       ]
     },
@@ -352,6 +370,15 @@
           "descPt": "O golpe inicial △+○ concede super-armadura breve para iniciar combos sem ser interrompido por ataques leves.",
           "descEn": "Opening △+○ lunge grants brief super-armor to safely start your combo."
         }
+      ],
+      "Monster Hunter Portable 3rd": [
+        {
+          "namePt": "Corte Avançado + Escudo KO",
+          "nameEn": "Advancing Slash & Shield Bash KO",
+          "inputs": "△ + ○ → △ → △ → Direcional + ○ → ○ → ×",
+          "descPt": "Excelente cadência elemental com golpes de escudo para atordoar na cabeça sem perder afiação.",
+          "descEn": "Relentless elemental cadence paired with KO-capable shield bashes."
+        }
       ]
     },
     "renderUrl": "https://static.wikia.nocookie.net/monsterhunter/images/4/4c/MHRise-Sword_and_Shield_Render_036.png/revision/latest?cb=20220112224912",
@@ -466,6 +493,15 @@
           "inputs": "R → △ + ○ → × (Rolar) → △ + ○",
           "descPt": "Em MHFU, usar Mega Suco de Corrida permite manter o Modo Demônio infinito sem drenar vigor.",
           "descEn": "Pairing Mega Dash Juice with Demon Dance enables relentless infinite-stamina pressure in MHFU."
+        }
+      ],
+      "Monster Hunter Portable 3rd": [
+        {
+          "namePt": "Modo Demônio → Barra Arquidemônio (Estreia MHP3rd!)",
+          "nameEn": "Demon Mode → Archdemon Mode (MHP3rd Debut!)",
+          "inputs": "R (Demônio) → △ → △ → ○ → R (Arquidemônio) → △ + ○",
+          "descPt": "MHP3rd inaugurou o Modo Arquidemônio nas Lâminas Duplas, mantendo esquivas rápidas mesmo fora do Modo Demônio!",
+          "descEn": "MHP3rd debuted Archdemon Mode, preserving Demon Dashes and flurry attacks even after exiting Demon Mode."
         }
       ]
     },
@@ -582,6 +618,15 @@
           "descPt": "Em MHFU o Martelo domina a maioria dos monstros mantendo-os presos em ciclos de atordoamento.",
           "descEn": "MHFU Hammer excels at stun-locking monsters by timing stationary Super Pounds on head turns."
         }
+      ],
+      "Monster Hunter Portable 3rd": [
+        {
+          "namePt": "Gancho Nível 2 + Super Pound Nível 3",
+          "nameEn": "Lv2 Uppercut & Lv3 Super Pound",
+          "inputs": "R (Nv 2) para KO rápido / R parado (Nv 3) / △ → △ → △ (Golf Swing)",
+          "descPt": "Um dos reis absolutos de MHP3rd para travar Zinogre, Tigrex e Nargacuga em ciclos de KO.",
+          "descEn": "Dominant KO powerhouse in MHP3rd for stun-locking Zinogre, Tigrex, and Nargacuga."
+        }
       ]
     },
     "renderUrl": "https://static.wikia.nocookie.net/monsterhunter/images/2/2b/MHRise-Hammer_Render_032.png/revision/latest?cb=20210428200837",
@@ -689,6 +734,15 @@
           "inputs": "R (Entrar em Recital) → △ / ○ / △ + ○ → R (Sair)",
           "descPt": "Em MHFU, o berrante entra no modo recital para tocar sequências musicais dedicadas.",
           "descEn": "In MHFU, enter Recital stance to play dedicated note sequences for team buffs."
+        }
+      ],
+      "Monster Hunter Portable 3rd": [
+        {
+          "namePt": "Notas em Combate + Performance + Bis (Rework MHP3rd!)",
+          "nameEn": "Combat Notes + Recital + Encore (MHP3rd Rework!)",
+          "inputs": "△ / ○ / △ + ○ (Gerar notas) → R (Tocar) → R (Bis)",
+          "descPt": "MHP3rd reformulou completamente o Berrante, permitindo gerar notas atacando normalmente e tocar o Bis com R!",
+          "descEn": "MHP3rd completely reworked Hunting Horn so attacks generate notes seamlessly into Recital & Encore."
         }
       ]
     },
@@ -798,6 +852,15 @@
           "descPt": "O clássico ritmo de 3 estocadas seguidas de passo de esquiva para resetar o combo.",
           "descEn": "Classic 3-poke cadence reset with a crisp backhop or sidestep."
         }
+      ],
+      "Monster Hunter Portable 3rd": [
+        {
+          "namePt": "3 Estocadas + Contra-Ataque (Counter Thrust)",
+          "nameEn": "3-Poke + Counter Thrust",
+          "inputs": "○ → ○ → ○ → R + ○ (Contra-estocada) → ○",
+          "descPt": "Defesa sólida com contra-estocadas rápidas que mantêm pressão constante em qualquer luta terrestre.",
+          "descEn": "Rock-solid guard and crisp counter-thrusts maintaining 100% offensive uptime."
+        }
       ]
     },
     "renderUrl": "https://static.wikia.nocookie.net/monsterhunter/images/7/79/MHRise-Lance_Render_043.png/revision/latest?cb=20220110185947",
@@ -906,6 +969,15 @@
           "descPt": "Excelente em MHFU contra monstros de carapaça dura como Gravios e Basarios.",
           "descEn": "Shines in MHFU against heavily armored monsters like Gravios and Basarios."
         }
+      ],
+      "Monster Hunter Portable 3rd": [
+        {
+          "namePt": "Estocada → Slam → Descarga Total (Full Burst — Estreia MHP3rd!)",
+          "nameEn": "Overhead Slam → Full Burst (MHP3rd Debut!)",
+          "inputs": "△ → △ → △ (Slam) → ○ (Full Burst) → R + ○ (Recarga Rápida)",
+          "descPt": "MHP3rd estreou a Recarga Rápida e o Full Burst, elevando a Lançarma a um novo patamar explosivo.",
+          "descEn": "MHP3rd debuted Quick Reload and Full Burst, transforming Gunlance’s explosive rhythm."
+        }
       ]
     },
     "renderUrl": "https://static.wikia.nocookie.net/monsterhunter/images/4/42/MHRise-Gunlance_Render_008.png/revision/latest?cb=20210326133625",
@@ -1004,6 +1076,15 @@
           "inputs": "R (Espada) → X → A → X → A → X + A (repetir X)",
           "descPt": "Arma estreante da 3ª geração; brilha com o Frasco de Poder em lutas terrestres e aquáticas.",
           "descEn": "3rd-gen debut weapon; Power Phial Sword slashes shine on both land and underwater."
+        }
+      ],
+      "Monster Hunter Portable 3rd": [
+        {
+          "namePt": "Corte Vertical Espada + Descarga Elemental",
+          "nameEn": "Sword Slash Loop → Elemental Discharge",
+          "inputs": "R (Espada) → △ → ○ → △ → ○ → △ + ○ (repetir △)",
+          "descPt": "Brilha em MHP3rd com frascos de Poder e cortes contínuos de alto alcance sem ricochetear.",
+          "descEn": "Shines in MHP3rd with Power Phials and Mind’s Eye Sword combos."
         }
       ]
     },
@@ -1279,6 +1360,15 @@
           "descPt": "Excelente controle de distância em MHFU com recargas rápidas e mobilidade superior ao Fuzilarco Pesado.",
           "descEn": "Superior mobility and quick reloads for safe elemental kiting in MHFU."
         }
+      ],
+      "Monster Hunter Portable 3rd": [
+        {
+          "namePt": "Tiro Rápido Elemental + Passo Lateral",
+          "nameEn": "Elemental Rapid Fire + Sidestep",
+          "inputs": "R (Mira) → ○ (Rajada) → × (Passo lateral) → △ (Recarregar)",
+          "descPt": "Alta mobilidade para derreter fraquezas elementais de Amatsu, Alatreon e Zinogre.",
+          "descEn": "High mobility Rapid Fire elemental volleys ideal against Amatsu, Alatreon, and Zinogre."
+        }
       ]
     },
     "renderUrl": "https://static.wikia.nocookie.net/monsterhunter/images/7/7a/MHRise-Light_Bowgun_Render_029.png/revision/latest?cb=20240210000556",
@@ -1387,6 +1477,15 @@
           "descPt": "Devastador em MHFU contra monstros gigantes como Lao-Shan Lung, Shen Gaoren e Plesioth.",
           "descEn": "Devastating in MHFU against colossal targets like Lao-Shan Lung, Shen Gaoren, and Plesioth."
         }
+      ],
+      "Monster Hunter Portable 3rd": [
+        {
+          "namePt": "Tiro Agachado (Siege Mode — Estreia MHP3rd!)",
+          "nameEn": "Crouching Fire / Siege Mode (MHP3rd Debut!)",
+          "inputs": "△ + ○ (Agachar) → Segurar ○ (rajada contínua) → × (Rolar)",
+          "descPt": "MHP3rd estreou o Modo Cerco (Crouching Fire), permitindo descarregar pentes massivos de Pierce/Normal!",
+          "descEn": "MHP3rd debuted Crouching Fire (Siege Mode) for massive Pierce and Normal volleys."
+        }
       ]
     },
     "renderUrl": "https://static.wikia.nocookie.net/monsterhunter/images/1/1f/MHRise-Heavy_Bowgun_Render_029.png/revision/latest?cb=20210428201224",
@@ -1494,6 +1593,15 @@
           "inputs": "Equipar Revestimento Poder → Segurar R (Nv 3) → Soltar → ×",
           "descPt": "Combate cadenciado clássico de MHFU mantendo distância crítica com flechas Rapid, Pierce ou Scatter.",
           "descEn": "Classic MHFU hit-and-run sniping matching Rapid, Pierce, or Scatter bows to each monster."
+        }
+      ],
+      "Monster Hunter Portable 3rd": [
+        {
+          "namePt": "Tiro Carregado + Tiro em Arco (Arc Shot — Estreia MHP3rd!)",
+          "nameEn": "Level 3 Charge & Arc Shot (MHP3rd Debut!)",
+          "inputs": "Segurar R (Nv 3) → Soltar | R + ○ (Chuva de Flechas KO)",
+          "descPt": "MHP3rd introduziu o Tiro em Arco (Arc Shot), permitindo causar exaustão e atordoamento à distância.",
+          "descEn": "MHP3rd introduced Arc Shot, raining pellets from above for ranged Exhaust and KO."
         }
       ]
     },

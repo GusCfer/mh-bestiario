@@ -4,6 +4,7 @@ export const GAME_DATA_SLUGS = {
   'Monster Hunter Rise': 'rise',
   'Monster Hunter Generations Ultimate': 'mhgu',
   'Monster Hunter 4 Ultimate': 'mh4u',
+  'Monster Hunter Portable 3rd': 'mhp3rd',
 };
 
 export const SUPPORTED_DATA_GAMES = Object.keys(GAME_DATA_SLUGS);

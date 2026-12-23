@@ -263,6 +263,50 @@ for (let i = 1; i <= 4; i++) {
 
 const VALID_ELEMENTS = ['fire', 'water', 'thunder', 'ice', 'dragon'];
 
+// All 40 canonical large monsters of Monster Hunter Portable 3rd
+const MHP3RD_MONSTERS = new Set([
+  'great jaggi',
+  'great baggi',
+  'great wroggi',
+  'arzuros',
+  'lagombi',
+  'volvidon',
+  'bulldrome',
+  'qurupeco',
+  'crimson qurupeco',
+  'royal ludroth',
+  'purple ludroth',
+  'barroth',
+  'jade barroth',
+  'rathian',
+  'gold rathian',
+  'rathalos',
+  'silver rathalos',
+  'gigginox',
+  'baleful gigginox',
+  'barioth',
+  'sand barioth',
+  'nargacuga',
+  'green nargacuga',
+  'tigrex',
+  'brute tigrex',
+  'diablos',
+  'black diablos',
+  'uragaan',
+  'steel uragaan',
+  'agnaktor',
+  'glacial agnaktor',
+  'duramboros',
+  'nibelsnarf',
+  'zinogre',
+  'deviljho',
+  'jhen mohran',
+  'akantor',
+  'ukanlos',
+  'amatsu',
+  'alatreon',
+]);
+
 const finalCatalog = rawMonsters.map((m) => {
   const loc = ptMap[m.id] || {};
   const key = m.name.toLowerCase();
@@ -333,6 +377,19 @@ const finalCatalog = rawMonsters.map((m) => {
   const loreEn = m.enLore || summaryEn;
   const tipsEn = wilds?.tips || '';
 
+  const gamesList = [...(m.games || [])];
+  if (
+    MHP3RD_MONSTERS.has(key) &&
+    !gamesList.includes('Monster Hunter Portable 3rd')
+  ) {
+    const mh3uIdx = gamesList.indexOf('Monster Hunter 3 Ultimate');
+    if (mh3uIdx >= 0) {
+      gamesList.splice(mh3uIdx + 1, 0, 'Monster Hunter Portable 3rd');
+    } else {
+      gamesList.push('Monster Hunter Portable 3rd');
+    }
+  }
+
   return {
     id: m.id,
     name: m.name,
@@ -346,7 +403,7 @@ const finalCatalog = rawMonsters.map((m) => {
     resistances: m.resistances || [],
     hitzones,
     danger: m.danger,
-    games: m.games || [],
+    games: gamesList,
     habitatsPt:
       Array.isArray(loc.habitats) && loc.habitats.length > 0
         ? loc.habitats

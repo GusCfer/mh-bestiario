@@ -1485,10 +1485,128 @@ const WEAPONS = [
   },
 ];
 
-const finalWeapons = WEAPONS.map((w) => ({
-  ...w,
-  ...getUrls(w.nameEn),
-}));
+const MHP3RD_COMBOS = {
+  'great-sword': [
+    {
+      namePt: 'Saque Carregado + Tapa → Corte Forte Carregado',
+      nameEn: 'Draw Charge → Side Slap → Strong Charge',
+      inputs: 'Segurar △ → △ (Tapa) → Direcional + Segurar △',
+      descPt: 'Em MHP3rd o Tapa cancela o golpe inicial diretamente no Corte Forte Carregado de altíssimo dano.',
+      descEn: 'In MHP3rd, Side Slap chains your draw slash straight into the high-damage Strong Charged Slash.',
+    },
+  ],
+  'long-sword': [
+    {
+      namePt: 'Combo Espiritual Completo (Aura Vermelha)',
+      nameEn: 'Full Spirit Roundslash Combo',
+      inputs: '△ → △ → ○ → R → R → R → R (Roundslash)',
+      descPt: 'MHP3rd consagrou a Espada Longa de Yukumo com a mecânica de evoluir a Barra Espiritual até o Vermelho.',
+      descEn: 'MHP3rd perfected Yukumo Long Sword combat with tiered Spirit Auras up to Red.',
+    },
+  ],
+  'sword-and-shield': [
+    {
+      namePt: 'Corte Avançado + Escudo KO',
+      nameEn: 'Advancing Slash & Shield Bash KO',
+      inputs: '△ + ○ → △ → △ → Direcional + ○ → ○ → ×',
+      descPt: 'Excelente cadência elemental com golpes de escudo para atordoar na cabeça sem perder afiação.',
+      descEn: 'Relentless elemental cadence paired with KO-capable shield bashes.',
+    },
+  ],
+  'dual-blades': [
+    {
+      namePt: 'Modo Demônio → Barra Arquidemônio (Estreia MHP3rd!)',
+      nameEn: 'Demon Mode → Archdemon Mode (MHP3rd Debut!)',
+      inputs: 'R (Demônio) → △ → △ → ○ → R (Arquidemônio) → △ + ○',
+      descPt: 'MHP3rd inaugurou o Modo Arquidemônio nas Lâminas Duplas, mantendo esquivas rápidas mesmo fora do Modo Demônio!',
+      descEn: 'MHP3rd debuted Archdemon Mode, preserving Demon Dashes and flurry attacks even after exiting Demon Mode.',
+    },
+  ],
+  hammer: [
+    {
+      namePt: 'Gancho Nível 2 + Super Pound Nível 3',
+      nameEn: 'Lv2 Uppercut & Lv3 Super Pound',
+      inputs: 'R (Nv 2) para KO rápido / R parado (Nv 3) / △ → △ → △ (Golf Swing)',
+      descPt: 'Um dos reis absolutos de MHP3rd para travar Zinogre, Tigrex e Nargacuga em ciclos de KO.',
+      descEn: 'Dominant KO powerhouse in MHP3rd for stun-locking Zinogre, Tigrex, and Nargacuga.',
+    },
+  ],
+  'hunting-horn': [
+    {
+      namePt: 'Notas em Combate + Performance + Bis (Rework MHP3rd!)',
+      nameEn: 'Combat Notes + Recital + Encore (MHP3rd Rework!)',
+      inputs: '△ / ○ / △ + ○ (Gerar notas) → R (Tocar) → R (Bis)',
+      descPt: 'MHP3rd reformulou completamente o Berrante, permitindo gerar notas atacando normalmente e tocar o Bis com R!',
+      descEn: 'MHP3rd completely reworked Hunting Horn so attacks generate notes seamlessly into Recital & Encore.',
+    },
+  ],
+  lance: [
+    {
+      namePt: '3 Estocadas + Contra-Ataque (Counter Thrust)',
+      nameEn: '3-Poke + Counter Thrust',
+      inputs: '○ → ○ → ○ → R + ○ (Contra-estocada) → ○',
+      descPt: 'Defesa sólida com contra-estocadas rápidas que mantêm pressão constante em qualquer luta terrestre.',
+      descEn: 'Rock-solid guard and crisp counter-thrusts maintaining 100% offensive uptime.',
+    },
+  ],
+  gunlance: [
+    {
+      namePt: 'Estocada → Slam → Descarga Total (Full Burst — Estreia MHP3rd!)',
+      nameEn: 'Overhead Slam → Full Burst (MHP3rd Debut!)',
+      inputs: '△ → △ → △ (Slam) → ○ (Full Burst) → R + ○ (Recarga Rápida)',
+      descPt: 'MHP3rd estreou a Recarga Rápida e o Full Burst, elevando a Lançarma a um novo patamar explosivo.',
+      descEn: 'MHP3rd debuted Quick Reload and Full Burst, transforming Gunlance’s explosive rhythm.',
+    },
+  ],
+  'switch-axe': [
+    {
+      namePt: 'Corte Vertical Espada + Descarga Elemental',
+      nameEn: 'Sword Slash Loop → Elemental Discharge',
+      inputs: 'R (Espada) → △ → ○ → △ → ○ → △ + ○ (repetir △)',
+      descPt: 'Brilha em MHP3rd com frascos de Poder e cortes contínuos de alto alcance sem ricochetear.',
+      descEn: 'Shines in MHP3rd with Power Phials and Mind’s Eye Sword combos.',
+    },
+  ],
+  'light-bowgun': [
+    {
+      namePt: 'Tiro Rápido Elemental + Passo Lateral',
+      nameEn: 'Elemental Rapid Fire + Sidestep',
+      inputs: 'R (Mira) → ○ (Rajada) → × (Passo lateral) → △ (Recarregar)',
+      descPt: 'Alta mobilidade para derreter fraquezas elementais de Amatsu, Alatreon e Zinogre.',
+      descEn: 'High mobility Rapid Fire elemental volleys ideal against Amatsu, Alatreon, and Zinogre.',
+    },
+  ],
+  'heavy-bowgun': [
+    {
+      namePt: 'Tiro Agachado (Siege Mode — Estreia MHP3rd!)',
+      nameEn: 'Crouching Fire / Siege Mode (MHP3rd Debut!)',
+      inputs: '△ + ○ (Agachar) → Segurar ○ (rajada contínua) → × (Rolar)',
+      descPt: 'MHP3rd estreou o Modo Cerco (Crouching Fire), permitindo descarregar pentes massivos de Pierce/Normal!',
+      descEn: 'MHP3rd debuted Crouching Fire (Siege Mode) for massive Pierce and Normal volleys.',
+    },
+  ],
+  bow: [
+    {
+      namePt: 'Tiro Carregado + Tiro em Arco (Arc Shot — Estreia MHP3rd!)',
+      nameEn: 'Level 3 Charge & Arc Shot (MHP3rd Debut!)',
+      inputs: 'Segurar R (Nv 3) → Soltar | R + ○ (Chuva de Flechas KO)',
+      descPt: 'MHP3rd introduziu o Tiro em Arco (Arc Shot), permitindo causar exaustão e atordoamento à distância.',
+      descEn: 'MHP3rd introduced Arc Shot, raining pellets from above for ranged Exhaust and KO.',
+    },
+  ],
+};
+
+const finalWeapons = WEAPONS.map((w) => {
+  const combos = { ...(w.combosByGame || {}) };
+  if (MHP3RD_COMBOS[w.id]) {
+    combos['Monster Hunter Portable 3rd'] = MHP3RD_COMBOS[w.id];
+  }
+  return {
+    ...w,
+    combosByGame: combos,
+    ...getUrls(w.nameEn),
+  };
+});
 
 const missingR = finalWeapons.filter((w) => !w.renderUrl).length;
 const missingI = finalWeapons.filter((w) => !w.iconUrl).length;

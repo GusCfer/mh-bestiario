@@ -985,7 +985,7 @@ export default function App() {
             flipKey={flipState.key}
             flipDirection={flipState.dir}
             onOpenMonster={handleOpenMonsterFromMap}
-            onOpenLightbox={setLightboxMonster}
+            onOpenItem={handleOpenItemFromMonster}
           />
         </main>
       ) : activeModule === 'items' ? (

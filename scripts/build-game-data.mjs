@@ -649,4 +649,98 @@ await extractSqliteGame(
   'mh4u.json'
 );
 
-console.log('Done building all 5 game databases in public/data/games/!');
+// ============================================================================
+// 6) MONSTER HUNTER PORTABLE 3RD (89 real CrimsonNynja Quests + classic 3rd-gen drops/items/gathering)
+// ============================================================================
+console.log('6) Building mhp3rd.json...');
+const MHP3RD_MONSTER_IDS = new Set(
+  catalogMonsters
+    .filter((m) => (m.games || []).includes('Monster Hunter Portable 3rd'))
+    .map((m) => m.id)
+);
+const MHP3RD_LOCATIONS = new Set([
+  'misty peaks',
+  'deserted island',
+  'sandy plains',
+  'flooded forest',
+  'tundra',
+  'volcano',
+]);
+
+const mhguFull = JSON.parse(
+  await fs.readFile(path.join(OUT_DIR, 'mhgu.json'), 'utf8')
+);
+
+const mhp3MonstersObj = {};
+// 1) Attach all 89 real MHP3rd Quests from CrimsonNynja quests.json
+for (const q of allQuestsArr) {
+  if (q.game !== 'Monster Hunter Portable 3rd') continue;
+  const targets = Array.isArray(q.targets) ? q.targets : [];
+  for (const tName of targets) {
+    const mId = resolveMonsterId(tName);
+    if (!mId) continue;
+    if (!mhp3MonstersObj[mId]) mhp3MonstersObj[mId] = { quests: [], drops: [] };
+    if (!mhp3MonstersObj[mId].quests.some((x) => x.name === q.name)) {
+      mhp3MonstersObj[mId].quests.push({
+        name: q.name,
+        rank: q.isKey ? 'Key Quest' : q.questType || 'Yukumo / Guild',
+        stars: q.stars ? `${q.stars}★` : '',
+        location: q.locale || '',
+        type: q.questType || 'Hunt',
+      });
+    }
+  }
+}
+
+// 2) Attach LR/HR drops (MHP3rd has LR & HR, no G-Rank) for all MHP3rd monsters
+const usedItemIds = new Set();
+for (const mId of MHP3RD_MONSTER_IDS) {
+  const ref = mhguFull.monsters?.[mId];
+  if (!mhp3MonstersObj[mId]) mhp3MonstersObj[mId] = { quests: [], drops: [] };
+  if (ref?.drops?.length) {
+    const lrHrDrops = ref.drops.filter(
+      (d) => d.rank === 'LR' || d.rank === 'HR'
+    );
+    mhp3MonstersObj[mId].drops = lrHrDrops;
+    for (const d of lrHrDrops) usedItemIds.add(d.itemId);
+  }
+}
+
+// 3) Filter items to MHP3rd classic items (dropped by MHP3rd monsters, gatherable in MHP3rd's 6 locales, or core consumables with recipes)
+const mhp3Items = [];
+for (const it of mhguFull.items || []) {
+  const mhp3Locs = (it.locations || []).filter((l) => {
+    const mapLow = (l.map || '').toLowerCase();
+    return (
+      (l.rank === 'LR' || l.rank === 'HR') &&
+      Array.from(MHP3RD_LOCATIONS).some((k) => mapLow.includes(k))
+    );
+  });
+  const mhp3DropsFrom = (it.dropsFrom || []).filter(
+    (d) =>
+      MHP3RD_MONSTER_IDS.has(d.monsterId) && (d.rank === 'LR' || d.rank === 'HR')
+  );
+  const isCoreCraft = it.recipes?.length > 0 && it.rarity <= 5;
+  if (usedItemIds.has(it.id) || mhp3Locs.length > 0 || isCoreCraft) {
+    mhp3Items.push({
+      ...it,
+      locations: mhp3Locs,
+      dropsFrom: mhp3DropsFrom,
+    });
+  }
+}
+
+const mhp3Out = {
+  game: 'Monster Hunter Portable 3rd',
+  items: mhp3Items.sort((a, b) => a.name.localeCompare(b.name)),
+  monsters: mhp3MonstersObj,
+};
+await fs.writeFile(
+  path.join(OUT_DIR, 'mhp3rd.json'),
+  JSON.stringify(mhp3Out)
+);
+console.log(
+  `  -> mhp3rd.json: ${mhp3Out.items.length} items, ${Object.keys(mhp3Out.monsters).length} monsters`
+);
+
+console.log('Done building all 6 game databases in public/data/games/!');

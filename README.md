@@ -21,9 +21,9 @@
 **Anotações do Caçador** é uma aplicação web progressiva (**PWA**) construída em **React + Vite + Firebase** com estética artesanal de **livro antigo de couro e pergaminho**, organizada em **4 Tomos selecionáveis na tela inicial**:
 
 1. **📖 Tomo I — Bestiário de Monstros**: **253 monstros grandes** da série principal (de *MHFU* até *MH Wilds*) com renders oficiais, fraquezas, hitzones, kit de preparação, **quests e tabelas de drops com porcentagem (%) por jogo**, ecologia/lore, parentes/variantes, coroas, duelo em 2 páginas e Cartão da Guilda exportável em PNG.
-2. **⚔️ Tomo II — Arsenal de Armas & Combos**: **todas as 14 armas oficiais** com renders e ícones oficiais, barras de atributos, mecânicas essenciais e **combos específicos por jogo** (*MHFU*, *MH3U*, *MH4U*, *MHGU*, *MH World/Iceborne*, *MH Rise/Sunbreak* e *MH Wilds*).
-3. **🗺️ Tomo III — Atlas de Mapas Interativos**: **40 mapas oficiais** distribuídos pelos 7 títulos principais com **zoom suave (`100%`–`400%`), arrastar/pan, pinça no celular, camadas subterrâneas** (*MH Rise*), acampamentos (*MH Wilds*) e atalhos diretos para os monstros de cada região.
-4. **🎒 Tomo IV — Compêndio de Itens & Craft**: **7.256 itens** com carregamento sob demanda para **MH Wilds, MH World/Iceborne, MH Rise, MHGU e MH4U**, exibindo **receitas de craft clicáveis**, **locais de coleta por mapa/área (%)** e **monstros que dropam cada item (%)**.
+2. **⚔️ Tomo II — Arsenal de Armas & Combos**: **todas as 14 armas oficiais** com renders e ícones oficiais, barras de atributos, mecânicas essenciais e **combos específicos por jogo** (*MHFU*, *MHP3rd*, *MH3U*, *MH4U*, *MHGU*, *MH World/Iceborne*, *MH Rise/Sunbreak* e *MH Wilds*).
+3. **🗺️ Tomo III — Atlas de Mapas Interativos**: **45 mapas aéreos reais** distribuídos pelos **8 títulos principais** com **zoom suave (`100%`–`500%`), duplo clique, arrastar/pan, tela cheia interativa, múltiplas camadas/andares**, **itens coletáveis filtráveis por área** e atalhos diretos para os monstros de cada região.
+4. **🎒 Tomo IV — Compêndio de Itens & Craft**: **7.647 itens** com carregamento sob demanda para **MH Wilds, MH World/Iceborne, MH Rise, MHGU, MH4U e MHP3rd**, exibindo **receitas de craft clicáveis**, **locais de coleta por mapa/área (%)** e **monstros que dropam cada item (%)**.
 
 - **Bilíngue (PT-BR / EN)**: alternável em **Opções → Idioma**, mantendo no modo PT-BR o nome em inglês entre parênteses para espécies e itens de caçada.
 
@@ -59,6 +59,7 @@ O catálogo cobre os **253 monstros grandes** presentes nos 7 títulos de refer�
 | Título | Geração | Ano |
 | :--- | :--- | :---: |
 | **Monster Hunter Freedom Unite** *(Gerações 1–2)* | 1ª–2ª Geração | 2008 |
+| **Monster Hunter Portable 3rd** *(Yukumo)* | 3ª Geração | 2010 |
 | **Monster Hunter 3 Ultimate** | 3ª Geração | 2011 |
 | **Monster Hunter 4 Ultimate** | 4ª Geração | 2014 |
 | **Monster Hunter Generations Ultimate** | 4ª Geração | 2017 |

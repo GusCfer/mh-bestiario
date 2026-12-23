@@ -4,7 +4,6 @@ import {
   Map as MapIcon,
   Package,
   ChevronRight,
-  Sparkles,
 } from 'lucide-react';
 
 export default function GrimoireHub({
@@ -20,57 +19,51 @@ export default function GrimoireHub({
   const volumes = [
     {
       id: 'monsters',
-      badge: isEn ? 'Volume I' : 'Tomo I',
-      title: isEn ? 'Monster Bestiary' : 'Bestiário de Monstros',
-      subtitle: isEn
-        ? `${monsterCount} Large Monsters • ${huntedCount} Hunted`
-        : `${monsterCount} Monstros Grandes • ${huntedCount} Caçados`,
+      num: 'I',
+      title: isEn ? 'Monster Bestiary' : 'Monstros',
+      stat: isEn
+        ? `${monsterCount} monsters • ${huntedCount} hunted`
+        : `${monsterCount} monstros • ${huntedCount} caçados`,
       desc: isEn
-        ? 'Weaknesses, hitzones, ecology, drop rates (%) & quests per game, crowns, variants, and duels.'
-        : 'Fraquezas, hitzones, ecologia, drops (%) e quests por jogo, coroas, variantes e duelos.',
-      cta: isEn ? 'Open Bestiary' : 'Abrir Bestiário',
+        ? 'Weaknesses, hitzones, drops (%), quests & lore'
+        : 'Fraquezas, hitzones, drops (%), quests e lore',
       accent: 'crimson',
       Icon: BookOpen,
     },
     {
       id: 'weapons',
-      badge: isEn ? 'Volume II' : 'Tomo II',
-      title: isEn ? 'Guild Armory & Combos' : 'Arsenal de Armas & Combos',
-      subtitle: isEn
-        ? `${weaponCount} Weapon Classes • 7 Games`
-        : `${weaponCount} Classes de Armas • 7 Jogos`,
+      num: 'II',
+      title: isEn ? 'Weapons & Combos' : 'Armas & Combos',
+      stat: isEn
+        ? `${weaponCount} weapons • 8 games`
+        : `${weaponCount} armas • 8 jogos`,
       desc: isEn
-        ? 'Official renders, combat stats, core mechanics, and combo guides from MHFU to MH Wilds.'
-        : 'Renders oficiais, atributos, mecânicas e guias de combos de MHFU até MH Wilds.',
-      cta: isEn ? 'Open Armory' : 'Abrir Arsenal',
+        ? 'Official renders, stats & combo guides per game'
+        : 'Renders oficiais, atributos e combos por jogo',
       accent: 'bronze',
       Icon: Swords,
     },
     {
       id: 'maps',
-      badge: isEn ? 'Volume III' : 'Tomo III',
-      title: isEn ? 'Hunting Grounds Atlas' : 'Atlas de Mapas de Caça',
-      subtitle: isEn
-        ? `${mapCount} Official Maps • Zoom & Pan`
-        : `${mapCount} Mapas Oficiais • Zoom & Pan`,
+      num: 'III',
+      title: isEn ? 'Hunting Maps' : 'Atlas de Mapas',
+      stat: isEn
+        ? `${mapCount} real maps • 8 games`
+        : `${mapCount} mapas reais • 8 jogos`,
       desc: isEn
-        ? 'Interactive zoomable maps by game, underground layers, camps, and local monsters.'
-        : 'Mapas interativos com zoom por jogo, camadas subterrâneas, acampamentos e fauna local.',
-      cta: isEn ? 'Open Atlas' : 'Abrir Atlas',
+        ? 'Interactive zoom, floors, area items & monsters'
+        : 'Zoom interativo, andares, itens por área e fauna',
       accent: 'emerald',
       Icon: MapIcon,
     },
     {
       id: 'items',
-      badge: isEn ? 'Volume IV' : 'Tomo IV',
-      title: isEn ? 'Item & Craft Compendium' : 'Compêndio de Itens & Craft',
-      subtitle: isEn
-        ? '7,200+ Items • 5 Full Game DBs'
-        : '7.200+ Itens • 5 Bases de Jogos',
+      num: 'IV',
+      title: isEn ? 'Items & Craft' : 'Itens & Craft',
+      stat: isEn ? '7,600+ items • 6 DBs' : '7.600+ itens • 6 jogos',
       desc: isEn
-        ? 'Crafting recipes, gathering locations by map, and monster drop rates (%) across Wilds, World, Rise, MHGU & MH4U.'
-        : 'Receitas de craft, locais de coleta por mapa e drops (%) em Wilds, World, Rise, MHGU e MH4U.',
-      cta: isEn ? 'Open Items' : 'Abrir Itens',
+        ? 'Crafting recipes, gathering spots & monster drops'
+        : 'Receitas de craft, coleta nos mapas e drops (%)',
       accent: 'indigo',
       Icon: Package,
     },
@@ -79,52 +72,43 @@ export default function GrimoireHub({
   return (
     <main
       className="hub-stage"
-      aria-label={isEn ? 'Select Grimoire Module' : 'Seleção de Módulo do Grimório'}
+      aria-label={isEn ? 'Select Grimoire Tome' : 'Seleção de Tomo do Grimório'}
     >
       <div className="hub-hero-header">
-        <span className="hub-kicker">
-          <Sparkles size={13} />
-          {isEn
-            ? 'Research Commission • Hunters Guild Archives'
-            : 'Comissão de Pesquisa • Arquivos da Guilda dos Caçadores'}
-        </span>
         <h2 className="hub-heading">
-          {isEn ? 'Choose Your Guild Tome' : 'Escolha o Tomo do Grimório'}
+          {isEn ? 'Guild Grimoire' : 'Grimório da Guilda'}
         </h2>
         <p className="hub-subtext">
           {isEn
-            ? 'Consult monsters with drop rates & quests, master weapon combos, explore maps, or search items & crafting.'
-            : 'Consulte monstros com drops e quests, domine combos de armas, explore mapas ou pesquise itens e receitas.'}
+            ? 'Choose a tome to begin'
+            : 'Selecione um tomo para consultar'}
         </p>
       </div>
 
-      <div className="hub-volumes-grid hub-volumes-grid--four">
-        {volumes.map(({ id, badge, title, subtitle, desc, cta, accent, Icon }) => (
+      <div className="hub-compact-grid">
+        {volumes.map(({ id, num, title, stat, desc, accent, Icon }) => (
           <button
             key={id}
             type="button"
-            className={`hub-volume-card hub-volume-card--${accent}`}
+            className={`hub-tome-tile hub-tome-tile--${accent}`}
             onClick={() => onSelectModule(id)}
           >
-            <div className="hub-volume-inner">
-              <div className="hub-volume-top">
-                <span className="hub-volume-badge">{badge}</span>
-                <div className="hub-volume-icon-ring" aria-hidden="true">
-                  <Icon size={28} />
-                </div>
-              </div>
-
-              <div className="hub-volume-body">
-                <h3 className="hub-volume-title">{title}</h3>
-                <p className="hub-volume-sub">{subtitle}</p>
-                <p className="hub-volume-desc">{desc}</p>
-              </div>
-
-              <div className="hub-volume-cta">
-                <span>{cta}</span>
-                <ChevronRight size={15} />
-              </div>
+            <div className="hub-tile-icon" aria-hidden="true">
+              <Icon size={24} />
             </div>
+
+            <div className="hub-tile-content">
+              <div className="hub-tile-toprow">
+                <span className="hub-tile-num">
+                  {isEn ? `Vol. ${num}` : `Tomo ${num}`}
+                </span>
+                <span className="hub-tile-stat">{stat}</span>
+              </div>
+              <h3 className="hub-tile-title">{title}</h3>
+              <p className="hub-tile-desc">{desc}</p>
+            </div>
+
+            <ChevronRight size={18} className="hub-tile-arrow" />
           </button>
         ))}
       </div>

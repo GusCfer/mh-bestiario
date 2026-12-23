@@ -7,14 +7,25 @@
     "climatePt": "Savana / Tempestade de Areia",
     "climateEn": "Savanna / Sandtide",
     "zones": 17,
-    "isZoneMap": false,
-    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/8/8f/MHWilds-Windward_Plains_Screenshot_001.png/revision/latest/scale-to-width-down/1400?cb=20250408170222",
-    "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/8/8f/MHWilds-Windward_Plains_Screenshot_001.png/revision/latest?cb=20250408170222",
-    "width": 1908,
-    "height": 926,
-    "subLayerUrl": "",
-    "descPt": "Vasta savana de dunas, pastagens e formações rochosas fulgurantes varridas periodicamente pela Maré de Areia e relâmpagos do Predador Alfa Rey Dau.",
-    "descEn": "Vast desert savanna of dunes, grasslands, and fulgurite spires swept periodically by the Sandtide and lightning storms of apex predator Rey Dau.",
+    "isZoneMap": true,
+    "imageUrl": "https://static0.fextralifeimages.com/file/monsterhunterwilds/4/4e/Windward-plains1-camps-location-icon-mhwilds-wiki-guide.png",
+    "originalImageUrl": "https://static0.fextralifeimages.com/file/monsterhunterwilds/4/4e/Windward-plains1-camps-location-icon-mhwilds-wiki-guide.png",
+    "layers": [
+      {
+        "labelPt": "Superfície",
+        "labelEn": "Surface",
+        "url": "https://static0.fextralifeimages.com/file/monsterhunterwilds/4/4e/Windward-plains1-camps-location-icon-mhwilds-wiki-guide.png",
+        "originalUrl": "https://static0.fextralifeimages.com/file/monsterhunterwilds/4/4e/Windward-plains1-camps-location-icon-mhwilds-wiki-guide.png"
+      },
+      {
+        "labelPt": "Subsolo / Cavernas",
+        "labelEn": "Underground",
+        "url": "https://static0.fextralifeimages.com/file/monsterhunterwilds/d/d5/Windward-plains2-camps-location-icon-mhwilds-wiki-guide.png",
+        "originalUrl": "https://static0.fextralifeimages.com/file/monsterhunterwilds/d/d5/Windward-plains2-camps-location-icon-mhwilds-wiki-guide.png"
+      }
+    ],
+    "descPt": "Vasta savana de dunas, pastagens e formações rochosas fulgurantes varridas periodicamente pela Maré de Areia e relâmpagos de Rey Dau.",
+    "descEn": "Vast desert savanna of dunes, grasslands, and fulgurite spires swept periodically by the Sandtide and lightning storms of Rey Dau.",
     "camps": [
       {
         "namePt": "Área 3: Sul",
@@ -63,7 +74,22 @@
         "nameEn": "Area 10: Southeast",
         "zone": 10,
         "risk": "dangerous"
+      },
+      {
+        "namePt": "Área 13: Oásis",
+        "nameEn": "Area 13: Oasis",
+        "zone": 13,
+        "risk": "dangerous"
+      },
+      {
+        "namePt": "Área 13: Oásis",
+        "nameEn": "Area 13: Oasis",
+        "zone": 13,
+        "risk": "dangerous"
       }
+    ],
+    "gatherMapMatch": [
+      "windward plains"
     ],
     "monsterIds": [
       "arkveld",
@@ -85,14 +111,25 @@
     "climatePt": "Floresta Tropical / Tormenta",
     "climateEn": "Rainforest / Downpour",
     "zones": 19,
-    "isZoneMap": false,
-    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/b/be/MHWilds-Scarlet_Forest_Screenshot_001.png/revision/latest/scale-to-width-down/1400?cb=20240820193942",
-    "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/b/be/MHWilds-Scarlet_Forest_Screenshot_001.png/revision/latest?cb=20240820193942",
-    "width": 1908,
-    "height": 839,
-    "subLayerUrl": "",
+    "isZoneMap": true,
+    "imageUrl": "https://static0.fextralifeimages.com/file/monsterhunterwilds/c/cc/Scarlet-forest-cliff1-camps-location-icon-mhwilds-wiki-guide.png",
+    "originalImageUrl": "https://static0.fextralifeimages.com/file/monsterhunterwilds/c/cc/Scarlet-forest-cliff1-camps-location-icon-mhwilds-wiki-guide.png",
+    "layers": [
+      {
+        "labelPt": "Nível 1 (Rios)",
+        "labelEn": "Layer 1 (Rivers)",
+        "url": "https://static0.fextralifeimages.com/file/monsterhunterwilds/c/cc/Scarlet-forest-cliff1-camps-location-icon-mhwilds-wiki-guide.png",
+        "originalUrl": "https://static0.fextralifeimages.com/file/monsterhunterwilds/c/cc/Scarlet-forest-cliff1-camps-location-icon-mhwilds-wiki-guide.png"
+      },
+      {
+        "labelPt": "Nível 2 (Copa / Penhascos)",
+        "labelEn": "Layer 2 (Canopy)",
+        "url": "https://static0.fextralifeimages.com/file/monsterhunterwilds/8/83/Scarlet-forest-cliff2-camps-location-icon-mhwilds-wiki-guide.png",
+        "originalUrl": "https://static0.fextralifeimages.com/file/monsterhunterwilds/8/83/Scarlet-forest-cliff2-camps-location-icon-mhwilds-wiki-guide.png"
+      }
+    ],
     "descPt": "Selva densa cortada por rios avermelhados e ruínas antigas submersas; durante o Aguaceiro, ondas torrenciais anunciam a chegada de Uth Duna.",
-    "descEn": "Dense rainforest carved by crimson rivers and sunken ruins; during the Downpour, torrential floods herald the apex Leviathan Uth Duna.",
+    "descEn": "Dense rainforest carved by crimson rivers and sunken ruins; during the Downpour, torrential floods herald Uth Duna.",
     "camps": [
       {
         "namePt": "Área 6: Rochas Floridas",
@@ -141,7 +178,22 @@
         "nameEn": "Area 16: Hidden Waterfall",
         "zone": 16,
         "risk": "safe"
+      },
+      {
+        "namePt": "Área 16: Cachoeira Oculta",
+        "nameEn": "Area 16: Hidden Waterfall",
+        "zone": 16,
+        "risk": "safe"
+      },
+      {
+        "namePt": "Área 17: Margem do Grande Lago",
+        "nameEn": "Area 17: Great Lake Shore",
+        "zone": 17,
+        "risk": "insecure"
       }
+    ],
+    "gatherMapMatch": [
+      "scarlet forest"
     ],
     "monsterIds": [
       "arkveld",
@@ -164,12 +216,29 @@
     "climatePt": "Vulcânico / Óleo Incandescente",
     "climateEn": "Volcanic / Firespring",
     "zones": 18,
-    "isZoneMap": false,
-    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/8/87/MHWilds-Oilwell_Basin_Screenshot_001.png/revision/latest/scale-to-width-down/1400?cb=20241023142430",
-    "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/8/87/MHWilds-Oilwell_Basin_Screenshot_001.png/revision/latest?cb=20241023142430",
-    "width": 1908,
-    "height": 839,
-    "subLayerUrl": "",
+    "isZoneMap": true,
+    "imageUrl": "https://static0.fextralifeimages.com/file/monsterhunterwilds/a/a0/Oilwell-basin1-camps-location-icon-mhwilds-wiki-guide.png",
+    "originalImageUrl": "https://static0.fextralifeimages.com/file/monsterhunterwilds/a/a0/Oilwell-basin1-camps-location-icon-mhwilds-wiki-guide.png",
+    "layers": [
+      {
+        "labelPt": "Camada Superior",
+        "labelEn": "Upper Stratum",
+        "url": "https://static0.fextralifeimages.com/file/monsterhunterwilds/a/a0/Oilwell-basin1-camps-location-icon-mhwilds-wiki-guide.png",
+        "originalUrl": "https://static0.fextralifeimages.com/file/monsterhunterwilds/a/a0/Oilwell-basin1-camps-location-icon-mhwilds-wiki-guide.png"
+      },
+      {
+        "labelPt": "Camada Média",
+        "labelEn": "Middle Stratum",
+        "url": "https://static0.fextralifeimages.com/file/monsterhunterwilds/7/7d/Oilwell-basin2-camps-location-icon-mhwilds-wiki-guide.png",
+        "originalUrl": "https://static0.fextralifeimages.com/file/monsterhunterwilds/7/7d/Oilwell-basin2-camps-location-icon-mhwilds-wiki-guide.png"
+      },
+      {
+        "labelPt": "Camada Inferior",
+        "labelEn": "Lower Stratum",
+        "url": "https://static0.fextralifeimages.com/file/monsterhunterwilds/a/a4/Oilwell-basin3-camps-location-icon-mhwilds-wiki-guide.png",
+        "originalUrl": "https://static0.fextralifeimages.com/file/monsterhunterwilds/a/a4/Oilwell-basin3-camps-location-icon-mhwilds-wiki-guide.png"
+      }
+    ],
     "descPt": "Região subterrânea de nascentes de petróleo negro e forjas ancestrais de Azuz que entram em combustão intensa durante o Fogo Nascente, domínio de Nu Udra.",
     "descEn": "Subterranean basin of black oil springs and ancient Azuz forges that ignite furiously during the Firespring, domain of Nu Udra.",
     "camps": [
@@ -222,6 +291,9 @@
         "risk": "dangerous"
       }
     ],
+    "gatherMapMatch": [
+      "oilwell basin"
+    ],
     "monsterIds": [
       "ajarakan",
       "arkveld",
@@ -243,14 +315,31 @@
     "climatePt": "Glacial / Nevasca",
     "climateEn": "Glacial / Frostwinds",
     "zones": 20,
-    "isZoneMap": false,
-    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/d/d1/MHWilds-Iceshard_Cliffs_Screenshot_001.png/revision/latest/scale-to-width-down/1400?cb=20250408165623",
-    "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/d/d1/MHWilds-Iceshard_Cliffs_Screenshot_001.png/revision/latest?cb=20250408165623",
-    "width": 1451,
-    "height": 816,
-    "subLayerUrl": "",
+    "isZoneMap": true,
+    "imageUrl": "https://static0.fextralifeimages.com/file/monsterhunterwilds/8/88/Iceshard-cliff1-camps-location-icon-mhwilds-wiki-guide.png",
+    "originalImageUrl": "https://static0.fextralifeimages.com/file/monsterhunterwilds/8/88/Iceshard-cliff1-camps-location-icon-mhwilds-wiki-guide.png",
+    "layers": [
+      {
+        "labelPt": "Nível 1",
+        "labelEn": "Layer 1",
+        "url": "https://static0.fextralifeimages.com/file/monsterhunterwilds/8/88/Iceshard-cliff1-camps-location-icon-mhwilds-wiki-guide.png",
+        "originalUrl": "https://static0.fextralifeimages.com/file/monsterhunterwilds/8/88/Iceshard-cliff1-camps-location-icon-mhwilds-wiki-guide.png"
+      },
+      {
+        "labelPt": "Nível 2",
+        "labelEn": "Layer 2",
+        "url": "https://static0.fextralifeimages.com/file/monsterhunterwilds/9/9f/Iceshard-cliff2-camps-location-icon-mhwilds-wiki-guide.png",
+        "originalUrl": "https://static0.fextralifeimages.com/file/monsterhunterwilds/9/9f/Iceshard-cliff2-camps-location-icon-mhwilds-wiki-guide.png"
+      },
+      {
+        "labelPt": "Nível 3",
+        "labelEn": "Layer 3",
+        "url": "https://static0.fextralifeimages.com/file/monsterhunterwilds/b/b2/Iceshard-cliff3-camps-location-icon-mhwilds-wiki-guide.png",
+        "originalUrl": "https://static0.fextralifeimages.com/file/monsterhunterwilds/b/b2/Iceshard-cliff3-camps-location-icon-mhwilds-wiki-guide.png"
+      }
+    ],
     "descPt": "Desfiladeiros verticais de gelo suspenso e estruturas antigas flutuantes assoladas por nevascas cortantes, território do colossal Jin Dahaad.",
-    "descEn": "Vertical frozen cliffs and floating ancient ruins lashed by freezing blizzards, territory of the colossal Leviathan Jin Dahaad.",
+    "descEn": "Vertical frozen cliffs and floating ancient ruins lashed by freezing blizzards, territory of Jin Dahaad.",
     "camps": [
       {
         "namePt": "Área 1: Costa Gelada",
@@ -295,6 +384,9 @@
         "risk": "safe"
       }
     ],
+    "gatherMapMatch": [
+      "iceshard cliffs"
+    ],
     "monsterIds": [
       "arkveld",
       "blangonga",
@@ -315,14 +407,31 @@
     "climatePt": "Ruínas Ancestrais / Energia Dracônica",
     "climateEn": "Ancient Ruins / Wyvern Milk",
     "zones": 15,
-    "isZoneMap": false,
-    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/e/ea/MHWilds-Ruins_of_Wyveria_Screenshot_001.png/revision/latest/scale-to-width-down/1400?cb=20250408165844",
-    "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/e/ea/MHWilds-Ruins_of_Wyveria_Screenshot_001.png/revision/latest?cb=20250408165844",
-    "width": 1690,
-    "height": 900,
-    "subLayerUrl": "",
+    "isZoneMap": true,
+    "imageUrl": "https://static0.fextralifeimages.com/file/monsterhunterwilds/5/5c/Ruins-of-wyveria1-camps-location-icon-mhwilds-wiki-guide.png",
+    "originalImageUrl": "https://static0.fextralifeimages.com/file/monsterhunterwilds/5/5c/Ruins-of-wyveria1-camps-location-icon-mhwilds-wiki-guide.png",
+    "layers": [
+      {
+        "labelPt": "Camada Superior",
+        "labelEn": "Upper Ruins",
+        "url": "https://static0.fextralifeimages.com/file/monsterhunterwilds/5/5c/Ruins-of-wyveria1-camps-location-icon-mhwilds-wiki-guide.png",
+        "originalUrl": "https://static0.fextralifeimages.com/file/monsterhunterwilds/5/5c/Ruins-of-wyveria1-camps-location-icon-mhwilds-wiki-guide.png"
+      },
+      {
+        "labelPt": "Camada Média",
+        "labelEn": "Mid Ruins",
+        "url": "https://static0.fextralifeimages.com/file/monsterhunterwilds/7/7e/Ruins-of-wyveria2b-camps-location-icon-mhwilds-wiki-guide.png",
+        "originalUrl": "https://static0.fextralifeimages.com/file/monsterhunterwilds/7/7e/Ruins-of-wyveria2b-camps-location-icon-mhwilds-wiki-guide.png"
+      },
+      {
+        "labelPt": "Camada Profunda",
+        "labelEn": "Lower Ruins",
+        "url": "https://static0.fextralifeimages.com/file/monsterhunterwilds/4/40/Ruins-of-wyveria3-camps-location-icon-mhwilds-wiki-guide.png",
+        "originalUrl": "https://static0.fextralifeimages.com/file/monsterhunterwilds/4/40/Ruins-of-wyveria3-camps-location-icon-mhwilds-wiki-guide.png"
+      }
+    ],
     "descPt": "Capital subterrânea da civilização antiga de Serperia, banhada por canais de Leite de Serpe onde despertam os Guardiões artificiais e Zoh Shia.",
-    "descEn": "Subterranean capital of the ancient Wyveria civilization, channeled with glowing Wyvern Milk where artificial Guardians and Zoh Shia awaken.",
+    "descEn": "Subterranean capital of ancient Wyveria channeled with glowing Wyvern Milk where artificial Guardians and Zoh Shia awaken.",
     "camps": [
       {
         "namePt": "Área 2: Estruturas em Ruínas",
@@ -367,6 +476,9 @@
         "risk": "safe"
       }
     ],
+    "gatherMapMatch": [
+      "ruins of wyveria"
+    ],
     "monsterIds": [
       "ajarakan",
       "arkveld",
@@ -399,12 +511,20 @@
     "isZoneMap": true,
     "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/0/06/MHRise-Shrine_Ruins_Map.png/revision/latest?cb=20210110204730",
     "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/0/06/MHRise-Shrine_Ruins_Map.png/revision/latest?cb=20210110204730",
-    "width": 540,
-    "height": 947,
-    "subLayerUrl": "",
-    "descPt": "Santuário montanhoso abandonado cercado por bambuzais, cachoeiras e penhascos ideais para escalada com Cabinseto, próximo à Aldeia Kamura.",
+    "layers": [
+      {
+        "labelPt": "Mapa Principal",
+        "labelEn": "Main Map",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/0/06/MHRise-Shrine_Ruins_Map.png/revision/latest?cb=20210110204730",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/0/06/MHRise-Shrine_Ruins_Map.png/revision/latest?cb=20210110204730"
+      }
+    ],
+    "descPt": "Santuário montanhoso abandonado cercado por bambuzais, cachoeiras e penhascos ideais para escalada com Cabinseto.",
     "descEn": "Abandoned mountain shrine surrounded by bamboo groves, waterfalls, and Wirebug-friendly cliffs near Kamura Village.",
     "camps": [],
+    "gatherMapMatch": [
+      "shrine ruins"
+    ],
     "monsterIds": [
       "garangolm",
       "great-izuchi",
@@ -433,12 +553,26 @@
     "isZoneMap": true,
     "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/a/ae/MHRise-Frost_Islands_Map.png/revision/latest?cb=20210326132734",
     "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/a/ae/MHRise-Frost_Islands_Map.png/revision/latest?cb=20210326132734",
-    "width": 745,
-    "height": 926,
-    "subLayerUrl": "https://static.wikia.nocookie.net/monsterhunter/images/1/17/MHRise-Frost_Islands_Underground_Map.png/revision/latest?cb=20210326132705",
+    "layers": [
+      {
+        "labelPt": "Superfície",
+        "labelEn": "Surface",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/a/ae/MHRise-Frost_Islands_Map.png/revision/latest?cb=20210326132734",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/a/ae/MHRise-Frost_Islands_Map.png/revision/latest?cb=20210326132734"
+      },
+      {
+        "labelPt": "Subsolo",
+        "labelEn": "Subfloor",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/1/17/MHRise-Frost_Islands_Underground_Map.png/revision/latest?cb=20210326132705",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/1/17/MHRise-Frost_Islands_Underground_Map.png/revision/latest?cb=20210326132705"
+      }
+    ],
     "descPt": "Arquipélago gélido marcado por navios naufragados, ossadas colossais de dragões e cavernas subterrâneas congeladas.",
     "descEn": "Frozen archipelago featuring shipwrecks, colossal dragon skeletons, and subterranean ice caverns.",
     "camps": [],
+    "gatherMapMatch": [
+      "frost islands"
+    ],
     "monsterIds": [
       "aknosom",
       "apex-mizutsune",
@@ -457,12 +591,26 @@
     "isZoneMap": true,
     "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/9/9c/MHRise-Flooded_Forest_Map.png/revision/latest?cb=20210326132504",
     "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/9/9c/MHRise-Flooded_Forest_Map.png/revision/latest?cb=20210326132504",
-    "width": 844,
-    "height": 786,
-    "subLayerUrl": "https://static.wikia.nocookie.net/monsterhunter/images/2/22/MHRise-Flooded_Forest_Underground_Map.png/revision/latest?cb=20210326132505",
+    "layers": [
+      {
+        "labelPt": "Superfície",
+        "labelEn": "Surface",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/9/9c/MHRise-Flooded_Forest_Map.png/revision/latest?cb=20210326132504",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/9/9c/MHRise-Flooded_Forest_Map.png/revision/latest?cb=20210326132504"
+      },
+      {
+        "labelPt": "Subsolo",
+        "labelEn": "Subfloor",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/2/22/MHRise-Flooded_Forest_Underground_Map.png/revision/latest?cb=20210326132505",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/2/22/MHRise-Flooded_Forest_Underground_Map.png/revision/latest?cb=20210326132505"
+      }
+    ],
     "descPt": "Selva alagada dominada por uma pirâmide antiga no centro do mapa, lar de Leviatãs, Anfíbios e predadores aquáticos.",
     "descEn": "Waterlogged jungle crowned by a towering ancient pyramid at its center, home to Leviathans and aquatic predators.",
     "camps": [],
+    "gatherMapMatch": [
+      "flooded forest"
+    ],
     "monsterIds": [
       "aknosom",
       "almudron",
@@ -493,12 +641,26 @@
     "isZoneMap": true,
     "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/b/bd/MHRise-Sandy_Plains_Map.png/revision/latest?cb=20210326132706",
     "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/b/bd/MHRise-Sandy_Plains_Map.png/revision/latest?cb=20210326132706",
-    "width": 637,
-    "height": 840,
-    "subLayerUrl": "",
+    "layers": [
+      {
+        "labelPt": "Superfície",
+        "labelEn": "Surface",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/b/bd/MHRise-Sandy_Plains_Map.png/revision/latest?cb=20210326132706",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/b/bd/MHRise-Sandy_Plains_Map.png/revision/latest?cb=20210326132706"
+      },
+      {
+        "labelPt": "Subsolo",
+        "labelEn": "Subfloor",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/9/9f/MHRise-Sandy_Plains_Underground_Map.png/revision/latest?cb=20210326132707",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/9/9f/MHRise-Sandy_Plains_Underground_Map.png/revision/latest?cb=20210326132707"
+      }
+    ],
     "descPt": "Deserto escaldante de cânions profundos na superfície conectado a uma extensa rede de cavernas subterrâneas e oásis.",
     "descEn": "Scorching desert of deep surface canyons linked to an expansive subterranean cavern network and oasis.",
     "camps": [],
+    "gatherMapMatch": [
+      "sandy plains"
+    ],
     "monsterIds": [
       "almudron",
       "apex-diablos",
@@ -526,12 +688,26 @@
     "isZoneMap": true,
     "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/9/95/MHRise-Lava_Caverns_Map.png/revision/latest?cb=20210326132704",
     "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/9/95/MHRise-Lava_Caverns_Map.png/revision/latest?cb=20210326132704",
-    "width": 680,
-    "height": 916,
-    "subLayerUrl": "https://static.wikia.nocookie.net/monsterhunter/images/b/bf/MHRise-Lava_Caverns_Underground_Map.png/revision/latest?cb=20210326132705",
+    "layers": [
+      {
+        "labelPt": "Superfície",
+        "labelEn": "Surface",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/9/95/MHRise-Lava_Caverns_Map.png/revision/latest?cb=20210326132704",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/9/95/MHRise-Lava_Caverns_Map.png/revision/latest?cb=20210326132704"
+      },
+      {
+        "labelPt": "Subsolo",
+        "labelEn": "Subfloor",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/b/bf/MHRise-Lava_Caverns_Underground_Map.png/revision/latest?cb=20210326132705",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/b/bf/MHRise-Lava_Caverns_Underground_Map.png/revision/latest?cb=20210326132705"
+      }
+    ],
     "descPt": "Complexo vulcânico de dois andares que mistura câmaras de magma fervente com grutas inundadas por água fria.",
     "descEn": "Two-tiered volcanic complex blending molten magma chambers with cool water-filled underground caverns.",
     "camps": [],
+    "gatherMapMatch": [
+      "lava caverns"
+    ],
     "monsterIds": [
       "apex-rathalos",
       "basarios",
@@ -561,14 +737,28 @@
     "climateEn": "Mixed: Castle, Forest & Snow",
     "zones": 13,
     "isZoneMap": true,
-    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/d/d1/MHRS_Citadel.png/revision/latest?cb=20220321043145",
-    "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/d/d1/MHRS_Citadel.png/revision/latest?cb=20220321043145",
-    "width": 1208,
-    "height": 680,
-    "subLayerUrl": "",
+    "imageUrl": "https://static0.fextralifeimages.com/file/monsterhunterrise/1/1b/Citadel-map-1-mhr-wiki-guide.png",
+    "originalImageUrl": "https://static0.fextralifeimages.com/file/monsterhunterrise/1/1b/Citadel-map-1-mhr-wiki-guide.png",
+    "layers": [
+      {
+        "labelPt": "Andar Principal",
+        "labelEn": "Main Layer",
+        "url": "https://static0.fextralifeimages.com/file/monsterhunterrise/1/1b/Citadel-map-1-mhr-wiki-guide.png",
+        "originalUrl": "https://static0.fextralifeimages.com/file/monsterhunterrise/1/1b/Citadel-map-1-mhr-wiki-guide.png"
+      },
+      {
+        "labelPt": "Subsolo / Ruínas",
+        "labelEn": "Subfloor",
+        "url": "https://static0.fextralifeimages.com/file/monsterhunterrise/e/e6/Citadel-map-2-mhr-wiki-guide.png",
+        "originalUrl": "https://static0.fextralifeimages.com/file/monsterhunterrise/e/e6/Citadel-map-2-mhr-wiki-guide.png"
+      }
+    ],
     "descPt": "Castelo em ruínas cercado por florestas sombrias, pântanos e picos nevados no Reino, território dos Três Senhores em Sunbreak.",
     "descEn": "Ruined castle surrounded by shadowed forests, swamps, and snowy peaks in the Kingdom, domain of the Three Lords in Sunbreak.",
     "camps": [],
+    "gatherMapMatch": [
+      "citadel"
+    ],
     "monsterIds": [
       "astalos",
       "aurora-somnacanth",
@@ -599,14 +789,34 @@
     "climateEn": "Multi-Tiered Rainforest",
     "zones": 17,
     "isZoneMap": true,
-    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/2/2b/Ancient_Forest.png/revision/latest/scale-to-width-down/1400?cb=20240815200706",
-    "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/2/2b/Ancient_Forest.png/revision/latest?cb=20240815200706",
-    "width": 1899,
-    "height": 1280,
-    "subLayerUrl": "",
+    "imageUrl": "https://static0.fextralifeimages.com/file/monsterhunterworld/1/1b/Ancient-Forest-lvl1-small.png",
+    "originalImageUrl": "https://static0.fextralifeimages.com/file/monsterhunterworld/1/1b/Ancient-Forest-lvl1-small.png",
+    "layers": [
+      {
+        "labelPt": "Nível 1 (Solo)",
+        "labelEn": "Level 1 (Ground)",
+        "url": "https://static0.fextralifeimages.com/file/monsterhunterworld/1/1b/Ancient-Forest-lvl1-small.png",
+        "originalUrl": "https://static0.fextralifeimages.com/file/monsterhunterworld/1/1b/Ancient-Forest-lvl1-small.png"
+      },
+      {
+        "labelPt": "Nível 2 (Médio)",
+        "labelEn": "Level 2 (Mid)",
+        "url": "https://static0.fextralifeimages.com/file/monsterhunterworld/3/3b/Ancient-forest-lvl2-small.png",
+        "originalUrl": "https://static0.fextralifeimages.com/file/monsterhunterworld/3/3b/Ancient-forest-lvl2-small.png"
+      },
+      {
+        "labelPt": "Nível 3 (Copa)",
+        "labelEn": "Level 3 (Canopy)",
+        "url": "https://static0.fextralifeimages.com/file/monsterhunterworld/2/24/Ancient-forest-lvl3-small.png",
+        "originalUrl": "https://static0.fextralifeimages.com/file/monsterhunterworld/2/24/Ancient-forest-lvl3-small.png"
+      }
+    ],
     "descPt": "Ecossistema vertical construído em torno de uma árvore colossal, indo da costa litorânea até o ninho dos Rathalos no topo da copa.",
     "descEn": "Vertical ecosystem built around a colossal ancient tree, stretching from coastal beaches to the Rathalos nest atop the canopy.",
     "camps": [],
+    "gatherMapMatch": [
+      "ancient forest"
+    ],
     "monsterIds": [
       "ancient-leshen",
       "anjanath",
@@ -637,14 +847,28 @@
     "climateEn": "Desert, Canyon & Marsh",
     "zones": 15,
     "isZoneMap": true,
-    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/4/4b/Wildspire_Wastes.jpg/revision/latest/scale-to-width-down/1400?cb=20180308105306",
-    "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/4/4b/Wildspire_Wastes.jpg/revision/latest?cb=20180308105306",
-    "width": 1920,
-    "height": 1080,
-    "subLayerUrl": "",
+    "imageUrl": "https://static0.fextralifeimages.com/file/monsterhunterworld/e/e4/Wildspire-waste-lvl1-small.png",
+    "originalImageUrl": "https://static0.fextralifeimages.com/file/monsterhunterworld/e/e4/Wildspire-waste-lvl1-small.png",
+    "layers": [
+      {
+        "labelPt": "Nível 1 (Superfície)",
+        "labelEn": "Level 1 (Surface)",
+        "url": "https://static0.fextralifeimages.com/file/monsterhunterworld/e/e4/Wildspire-waste-lvl1-small.png",
+        "originalUrl": "https://static0.fextralifeimages.com/file/monsterhunterworld/e/e4/Wildspire-waste-lvl1-small.png"
+      },
+      {
+        "labelPt": "Nível 2 (Cavernas)",
+        "labelEn": "Level 2 (Caverns)",
+        "url": "https://static0.fextralifeimages.com/file/monsterhunterworld/9/9a/Wildspire-Waste-lvl2-small.png",
+        "originalUrl": "https://static0.fextralifeimages.com/file/monsterhunterworld/9/9a/Wildspire-Waste-lvl2-small.png"
+      }
+    ],
     "descPt": "Território de contrastes entre dunas douradas, cupinzeiros gigantes, cavernas de Diablos e pântanos enlameados.",
     "descEn": "Land of contrasts spanning golden dunes, giant spire mounds, Diablos caverns, and muddy marshlands.",
     "camps": [],
+    "gatherMapMatch": [
+      "wildspire waste"
+    ],
     "monsterIds": [
       "anjanath",
       "barroth",
@@ -669,14 +893,28 @@
     "climateEn": "Aerial Coral Mountains",
     "zones": 15,
     "isZoneMap": true,
-    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/e/ec/Coral_Highlands.jpg/revision/latest?cb=20180308104557",
-    "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/e/ec/Coral_Highlands.jpg/revision/latest?cb=20180308104557",
-    "width": 1200,
-    "height": 500,
-    "subLayerUrl": "",
+    "imageUrl": "https://static0.fextralifeimages.com/file/monsterhunterworld/1/11/Coral-highlands-lvl1-small.png",
+    "originalImageUrl": "https://static0.fextralifeimages.com/file/monsterhunterworld/1/11/Coral-highlands-lvl1-small.png",
+    "layers": [
+      {
+        "labelPt": "Nível 1 (Base)",
+        "labelEn": "Level 1 (Lower)",
+        "url": "https://static0.fextralifeimages.com/file/monsterhunterworld/1/11/Coral-highlands-lvl1-small.png",
+        "originalUrl": "https://static0.fextralifeimages.com/file/monsterhunterworld/1/11/Coral-highlands-lvl1-small.png"
+      },
+      {
+        "labelPt": "Nível 2 (Cume)",
+        "labelEn": "Level 2 (Upper)",
+        "url": "https://static0.fextralifeimages.com/file/monsterhunterworld/6/66/Coral-highlands-lvl2-small.png",
+        "originalUrl": "https://static0.fextralifeimages.com/file/monsterhunterworld/6/66/Coral-highlands-lvl2-small.png"
+      }
+    ],
     "descPt": "Cordilheira surreal coberta por recifes terrestres que simulam o fundo do oceano nas nuvens, lar de Legiana, Paolumu e Kirin.",
     "descEn": "Surreal mountain range covered in terrestrial coral reefs mimicking an ocean floor in the clouds, home to Legiana, Paolumu, and Kirin.",
     "camps": [],
+    "gatherMapMatch": [
+      "coral highlands"
+    ],
     "monsterIds": [
       "bazelgeuse",
       "deviljho",
@@ -699,14 +937,34 @@
     "climateEn": "Effluvial Boneyard",
     "zones": 16,
     "isZoneMap": true,
-    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/6/64/Rotten_Vale.png/revision/latest/scale-to-width-down/1400?cb=20180308104942",
-    "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/6/64/Rotten_Vale.png/revision/latest?cb=20180308104942",
-    "width": 1920,
-    "height": 1080,
-    "subLayerUrl": "",
+    "imageUrl": "https://static0.fextralifeimages.com/file/monsterhunterworld/7/79/Rotten-vale-lvl1-small.png",
+    "originalImageUrl": "https://static0.fextralifeimages.com/file/monsterhunterworld/7/79/Rotten-vale-lvl1-small.png",
+    "layers": [
+      {
+        "labelPt": "Nível 1 (Superior)",
+        "labelEn": "Level 1 (Upper)",
+        "url": "https://static0.fextralifeimages.com/file/monsterhunterworld/7/79/Rotten-vale-lvl1-small.png",
+        "originalUrl": "https://static0.fextralifeimages.com/file/monsterhunterworld/7/79/Rotten-vale-lvl1-small.png"
+      },
+      {
+        "labelPt": "Nível 2 (Médio)",
+        "labelEn": "Level 2 (Mid)",
+        "url": "https://static0.fextralifeimages.com/file/monsterhunterworld/d/dc/Rotten-vale-lvl2-small.png",
+        "originalUrl": "https://static0.fextralifeimages.com/file/monsterhunterworld/d/dc/Rotten-vale-lvl2-small.png"
+      },
+      {
+        "labelPt": "Nível 3 (Abismo)",
+        "labelEn": "Level 3 (Lower)",
+        "url": "https://static0.fextralifeimages.com/file/monsterhunterworld/5/57/Rotten-vale-lvl3-small.png",
+        "originalUrl": "https://static0.fextralifeimages.com/file/monsterhunterworld/5/57/Rotten-vale-lvl3-small.png"
+      }
+    ],
     "descPt": "Cemitério de monstros sob o Planalto de Coral envolto em névoa tóxica de Eflúvio e piscinas ácidas, domínio de Vaal Hazak e Odogaron.",
     "descEn": "Monster graveyard beneath the Coral Highlands shrouded in toxic Effluvium and acid pools, domain of Vaal Hazak and Odogaron.",
     "camps": [],
+    "gatherMapMatch": [
+      "rotten vale"
+    ],
     "monsterIds": [
       "acidic-glavenus",
       "bazelgeuse",
@@ -731,14 +989,28 @@
     "climateEn": "Crystal Caverns & Magma",
     "zones": 16,
     "isZoneMap": true,
-    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/d/d4/MHW-Elder%27s_Recess_Map_001.png/revision/latest/scale-to-width-down/1400?cb=20200525210600",
+    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/d/d4/MHW-Elder%27s_Recess_Map_001.png/revision/latest/scale-to-width-down/1600?cb=20200525210600",
     "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/d/d4/MHW-Elder%27s_Recess_Map_001.png/revision/latest?cb=20200525210600",
-    "width": 2424,
-    "height": 2364,
-    "subLayerUrl": "",
+    "layers": [
+      {
+        "labelPt": "Nível 1 (Principal)",
+        "labelEn": "Level 1 (Main)",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/d/d4/MHW-Elder%27s_Recess_Map_001.png/revision/latest/scale-to-width-down/1600?cb=20200525210600",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/d/d4/MHW-Elder%27s_Recess_Map_001.png/revision/latest?cb=20200525210600"
+      },
+      {
+        "labelPt": "Nível 2 (Subterrâneo)",
+        "labelEn": "Level 2 (Lower)",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/c/ca/MHW-Elder%27s_Recess_Map_002.png/revision/latest/scale-to-width-down/1600?cb=20200525210612",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/c/ca/MHW-Elder%27s_Recess_Map_002.png/revision/latest?cb=20200525210612"
+      }
+    ],
     "descPt": "Região vulcânica repleta de bioenergia cristalizada onde Dragões Anciões se reúnem durante a Travessia dos Anciões.",
     "descEn": "Volcanic region rich in crystallized bioenergy where Elder Dragons converge during the Elder Crossing.",
     "camps": [],
+    "gatherMapMatch": [
+      "elder's recess"
+    ],
     "monsterIds": [
       "azure-rathalos",
       "bazelgeuse",
@@ -764,55 +1036,31 @@
     "climatePt": "Tundra Glacial & Fontes Termais",
     "climateEn": "Glacial Tundra & Hot Springs",
     "zones": 17,
-    "isZoneMap": false,
-    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/0/00/MHWI-Hoarfrost_Reach_Artwork_001.jpg/revision/latest/scale-to-width-down/1400?cb=20190510040847",
-    "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/0/00/MHWI-Hoarfrost_Reach_Artwork_001.jpg/revision/latest?cb=20190510040847",
-    "width": 1500,
-    "height": 1073,
-    "subLayerUrl": "",
+    "isZoneMap": true,
+    "imageUrl": "https://static0.fextralifeimages.com/file/monsterhunterworld/0/03/Hoarfrostmap_layer1.png",
+    "originalImageUrl": "https://static0.fextralifeimages.com/file/monsterhunterworld/0/03/Hoarfrostmap_layer1.png",
+    "layers": [
+      {
+        "labelPt": "Nível 1 (Superfície)",
+        "labelEn": "Level 1 (Surface)",
+        "url": "https://static0.fextralifeimages.com/file/monsterhunterworld/0/03/Hoarfrostmap_layer1.png",
+        "originalUrl": "https://static0.fextralifeimages.com/file/monsterhunterworld/0/03/Hoarfrostmap_layer1.png"
+      },
+      {
+        "labelPt": "Nível 2 (Cume / Cavernas)",
+        "labelEn": "Level 2 (Peaks / Caves)",
+        "url": "https://static0.fextralifeimages.com/file/monsterhunterworld/8/87/Hoarfrostmap_layer2.png",
+        "originalUrl": "https://static0.fextralifeimages.com/file/monsterhunterworld/8/87/Hoarfrostmap_layer2.png"
+      }
+    ],
     "descPt": "Continente congelado descoberto em Iceborne, com neve profunda, cavernas glaciais, fontes termais relaxantes e picos de Velkhana.",
     "descEn": "Frozen hinterland discovered in Iceborne, featuring deep snow, glacial caves, hot springs, and Velkhana’s icy peaks.",
     "camps": [],
+    "gatherMapMatch": [
+      "hoarfrost reach"
+    ],
     "monsterIds": [
       "viper-tobi-kadachi"
-    ]
-  },
-  {
-    "id": "world-guiding-lands",
-    "game": "Monster Hunter World",
-    "namePt": "Terras Guias (Iceborne)",
-    "nameEn": "Guiding Lands (Iceborne)",
-    "climatePt": "Todos os Biomas Unificados",
-    "climateEn": "All Biomes Unified",
-    "zones": 17,
-    "isZoneMap": true,
-    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/5/59/Guiding-lands-mhwi.jpg/revision/latest/scale-to-width-down/1400?cb=20191010132431",
-    "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/5/59/Guiding-lands-mhwi.jpg/revision/latest?cb=20191010132431",
-    "width": 1920,
-    "height": 1080,
-    "subLayerUrl": "",
-    "descPt": "Ilha misteriosa do endgame de Iceborne que combina seis ecossistemas distintos (Floresta, Ermo, Coral, Vale, Vulcão e Tundra) em um único mapa contínuo.",
-    "descEn": "Mysterious Iceborne endgame island combining six distinct ecosystems (Forest, Wildspire, Coral, Rotted, Volcanic, and Tundra) into one seamless map.",
-    "camps": [],
-    "monsterIds": [
-      "acidic-glavenus",
-      "blackveil-vaal-hazak",
-      "brachydios",
-      "brute-tigrex",
-      "coral-pukei-pukei",
-      "ebony-odogaron",
-      "fulgur-anjanath",
-      "gold-rathian",
-      "great-girros",
-      "great-jagras",
-      "jyuratodus",
-      "kirin",
-      "namielle",
-      "nightshade-paolumu",
-      "raging-brachydios",
-      "rajang",
-      "ruiner-nergigante",
-      "savage-deviljho"
     ]
   },
   {
@@ -826,12 +1074,20 @@
     "isZoneMap": true,
     "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/0/07/MHGen-Jurassic_Frontier_Map.png/revision/latest?cb=20161222024815",
     "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/0/07/MHGen-Jurassic_Frontier_Map.png/revision/latest?cb=20161222024815",
-    "width": 1280,
-    "height": 1280,
-    "subLayerUrl": "",
+    "layers": [
+      {
+        "labelPt": "Mapa de Áreas",
+        "labelEn": "Zone Map",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/0/07/MHGen-Jurassic_Frontier_Map.png/revision/latest?cb=20161222024815",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/0/07/MHGen-Jurassic_Frontier_Map.png/revision/latest?cb=20161222024815"
+      }
+    ],
     "descPt": "Território selvagem de vegetação pré-histórica perto de Bherna, palco do primeiro encontro com Glavenus e Great Maccao.",
     "descEn": "Wild territory of prehistoric flora near Bherna Village, site of the first encounters with Glavenus and Great Maccao.",
     "camps": [],
+    "gatherMapMatch": [
+      "jurassic frontier"
+    ],
     "monsterIds": [
       "glavenus",
       "great-maccao",
@@ -851,12 +1107,20 @@
     "isZoneMap": true,
     "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/8/88/MHGen-Verdant_Hills_Map.png/revision/latest?cb=20161222025409",
     "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/8/88/MHGen-Verdant_Hills_Map.png/revision/latest?cb=20161222025409",
-    "width": 1280,
-    "height": 1280,
-    "subLayerUrl": "",
+    "layers": [
+      {
+        "labelPt": "Mapa de Áreas",
+        "labelEn": "Zone Map",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/8/88/MHGen-Verdant_Hills_Map.png/revision/latest?cb=20161222025409",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/8/88/MHGen-Verdant_Hills_Map.png/revision/latest?cb=20161222025409"
+      }
+    ],
     "descPt": "Releitura do mapa mais icônico de Monster Hunter 1, com campinas abertas, trilhas na floresta e o ninho de Rathalos no penhasco.",
     "descEn": "Revival of Monster Hunter 1’s most iconic hunting ground, featuring open meadows, forest trails, and the cliffside Rathalos nest.",
     "camps": [],
+    "gatherMapMatch": [
+      "verdant hills"
+    ],
     "monsterIds": [
       "dreadking-rathalos",
       "dreadqueen-rathian",
@@ -878,12 +1142,20 @@
     "isZoneMap": true,
     "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/7/70/MHGen-Arctic_Ridge_Map.png/revision/latest?cb=20161222025408",
     "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/7/70/MHGen-Arctic_Ridge_Map.png/revision/latest?cb=20161222025408",
-    "width": 1280,
-    "height": 1280,
-    "subLayerUrl": "",
+    "layers": [
+      {
+        "labelPt": "Mapa de Áreas",
+        "labelEn": "Zone Map",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/7/70/MHGen-Arctic_Ridge_Map.png/revision/latest?cb=20161222025408",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/7/70/MHGen-Arctic_Ridge_Map.png/revision/latest?cb=20161222025408"
+      }
+    ],
     "descPt": "Picos nevados próximos à Vila Pokke onde caçadores escalam geleiras para enfrentar Tigrex, Gammoth e Khezu.",
     "descEn": "Snowy peaks near Pokke Village where hunters climb glaciers to confront Tigrex, Gammoth, and Khezu.",
     "camps": [],
+    "gatherMapMatch": [
+      "arctic ridge"
+    ],
     "monsterIds": [
       "blangonga",
       "bulldrome",
@@ -909,12 +1181,20 @@
     "isZoneMap": true,
     "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/8/89/MHGen-Misty_Peaks_Map.png/revision/latest?cb=20161222025409",
     "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/8/89/MHGen-Misty_Peaks_Map.png/revision/latest?cb=20161222025409",
-    "width": 1280,
-    "height": 1280,
-    "subLayerUrl": "",
+    "layers": [
+      {
+        "labelPt": "Mapa de Áreas",
+        "labelEn": "Zone Map",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/8/89/MHGen-Misty_Peaks_Map.png/revision/latest?cb=20161222025409",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/8/89/MHGen-Misty_Peaks_Map.png/revision/latest?cb=20161222025409"
+      }
+    ],
     "descPt": "Santuário sereno de cachoeiras e névoa próximo a Yukumo, lar clássico de Zinogre, Mizutsune e Arzuros.",
     "descEn": "Serene sanctuary of misty waterfalls near Yukumo Village, classic home of Zinogre, Mizutsune, and Arzuros.",
     "camps": [],
+    "gatherMapMatch": [
+      "misty peaks"
+    ],
     "monsterIds": [
       "bulldrome",
       "duramboros",
@@ -940,12 +1220,20 @@
     "isZoneMap": true,
     "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/7/7d/MHGU-Ruined_Pinnacle_Map.png/revision/latest?cb=20170318012754",
     "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/7/7d/MHGU-Ruined_Pinnacle_Map.png/revision/latest?cb=20170318012754",
-    "width": 1280,
-    "height": 1280,
-    "subLayerUrl": "",
+    "layers": [
+      {
+        "labelPt": "Mapa de Áreas",
+        "labelEn": "Zone Map",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/7/7d/MHGU-Ruined_Pinnacle_Map.png/revision/latest?cb=20170318012754",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/7/7d/MHGU-Ruined_Pinnacle_Map.png/revision/latest?cb=20170318012754"
+      }
+    ],
     "descPt": "Ruínas nas nuvens acima do limite das árvores, território principal do lendário Dragão Ancião Valstrax.",
-    "descEn": "Cloud-piercing ruins above the treeline, signature territory of the rocket-powered Elder Dragon Valstrax.",
+    "descEn": "Cloud-piercing ruins above the treeline, signature territory of Valstrax.",
     "camps": [],
+    "gatherMapMatch": [
+      "ruined pinnacle"
+    ],
     "monsterIds": []
   },
   {
@@ -957,14 +1245,22 @@
     "climateEn": "Cliffside Steppe & Plateaus",
     "zones": 10,
     "isZoneMap": true,
-    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/4/4f/MH4U-Ancestral_Steppe_Map.png/revision/latest/scale-to-width-down/1400?cb=20150914153232",
+    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/4/4f/MH4U-Ancestral_Steppe_Map.png/revision/latest/scale-to-width-down/1600?cb=20150914153232",
     "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/4/4f/MH4U-Ancestral_Steppe_Map.png/revision/latest?cb=20150914153232",
-    "width": 2000,
-    "height": 2000,
-    "subLayerUrl": "",
+    "layers": [
+      {
+        "labelPt": "Mapa de Áreas",
+        "labelEn": "Zone Map",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/4/4f/MH4U-Ancestral_Steppe_Map.png/revision/latest/scale-to-width-down/1600?cb=20150914153232",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/4/4f/MH4U-Ancestral_Steppe_Map.png/revision/latest?cb=20150914153232"
+      }
+    ],
     "descPt": "Mapa que inaugurou o combate vertical e montarias em MH4, repleto de degraus naturais, cipós escaláveis e ninhos no alto.",
     "descEn": "The map that introduced verticality and mounting in MH4, packed with natural ledges, climbable vines, and highland nests.",
     "camps": [],
+    "gatherMapMatch": [
+      "ancestral steppe"
+    ],
     "monsterIds": [
       "great-jaggi",
       "kecha-wacha",
@@ -983,14 +1279,22 @@
     "climateEn": "Deep Caverns & Webs",
     "zones": 9,
     "isZoneMap": true,
-    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/2/27/MH4U-Sunken_Hollow_Map.png/revision/latest/scale-to-width-down/1400?cb=20150914155720",
+    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/2/27/MH4U-Sunken_Hollow_Map.png/revision/latest/scale-to-width-down/1600?cb=20150914155720",
     "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/2/27/MH4U-Sunken_Hollow_Map.png/revision/latest?cb=20150914155720",
-    "width": 2000,
-    "height": 2000,
-    "subLayerUrl": "",
+    "layers": [
+      {
+        "labelPt": "Mapa de Áreas",
+        "labelEn": "Zone Map",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/2/27/MH4U-Sunken_Hollow_Map.png/revision/latest/scale-to-width-down/1600?cb=20150914155720",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/2/27/MH4U-Sunken_Hollow_Map.png/revision/latest?cb=20150914155720"
+      }
+    ],
     "descPt": "Rede de grutas subterrâneas cobertas por teias suspensas de Nerscylla, fontes minerais e túneis de Tetsucabra.",
     "descEn": "Subterranean cavern network draped in suspended Nerscylla webs, mineral springs, and Tetsucabra tunnels.",
     "camps": [],
+    "gatherMapMatch": [
+      "sunken hollow"
+    ],
     "monsterIds": []
   },
   {
@@ -1002,14 +1306,22 @@
     "climateEn": "Humid Jungle & Giant Bones",
     "zones": 9,
     "isZoneMap": true,
-    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/7/70/MH4U-Primal_Forest_Map.png/revision/latest/scale-to-width-down/1400?cb=20150914153502",
+    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/7/70/MH4U-Primal_Forest_Map.png/revision/latest/scale-to-width-down/1600?cb=20150914153502",
     "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/7/70/MH4U-Primal_Forest_Map.png/revision/latest?cb=20150914153502",
-    "width": 2000,
-    "height": 2000,
-    "subLayerUrl": "",
+    "layers": [
+      {
+        "labelPt": "Mapa de Áreas",
+        "labelEn": "Zone Map",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/7/70/MH4U-Primal_Forest_Map.png/revision/latest/scale-to-width-down/1600?cb=20150914153502",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/7/70/MH4U-Primal_Forest_Map.png/revision/latest?cb=20150914153502"
+      }
+    ],
     "descPt": "Selva densa formada sobre o esqueleto colossal de uma criatura pré-histórica, repleta de pântanos e árvores gigantes.",
     "descEn": "Dense jungle grown around the colossal skeleton of a prehistoric beast, filled with swamps and towering trees.",
     "camps": [],
+    "gatherMapMatch": [
+      "primal forest"
+    ],
     "monsterIds": []
   },
   {
@@ -1021,14 +1333,22 @@
     "climateEn": "Arctic Sea & Glaciers",
     "zones": 9,
     "isZoneMap": true,
-    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/6/61/MH4U-Frozen_Seaway_Map.png/revision/latest/scale-to-width-down/1400?cb=20150914160305",
+    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/6/61/MH4U-Frozen_Seaway_Map.png/revision/latest/scale-to-width-down/1600?cb=20150914160305",
     "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/6/61/MH4U-Frozen_Seaway_Map.png/revision/latest?cb=20150914160305",
-    "width": 2000,
-    "height": 2000,
-    "subLayerUrl": "",
+    "layers": [
+      {
+        "labelPt": "Mapa de Áreas",
+        "labelEn": "Zone Map",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/6/61/MH4U-Frozen_Seaway_Map.png/revision/latest/scale-to-width-down/1600?cb=20150914160305",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/6/61/MH4U-Frozen_Seaway_Map.png/revision/latest?cb=20150914160305"
+      }
+    ],
     "descPt": "Rota marítima tomada por icebergs colossais e grutas de gelo translúcido habitadas por Zamtrios, Tigrex e Kushala Daora.",
     "descEn": "Maritime passage choked by towering icebergs and translucent ice caves inhabited by Zamtrios, Tigrex, and Kushala Daora.",
     "camps": [],
+    "gatherMapMatch": [
+      "frozen seaway"
+    ],
     "monsterIds": [
       "khezu"
     ]
@@ -1042,14 +1362,22 @@
     "climateEn": "Sacred Mountain & Winds",
     "zones": 10,
     "isZoneMap": true,
-    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/b/b6/MH4U-Heaven%27s_Mount_Map.png/revision/latest/scale-to-width-down/1400?cb=20150914162421",
+    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/b/b6/MH4U-Heaven%27s_Mount_Map.png/revision/latest/scale-to-width-down/1600?cb=20150914162421",
     "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/b/b6/MH4U-Heaven%27s_Mount_Map.png/revision/latest?cb=20150914162421",
-    "width": 2000,
-    "height": 2000,
-    "subLayerUrl": "",
+    "layers": [
+      {
+        "labelPt": "Mapa de Áreas",
+        "labelEn": "Zone Map",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/b/b6/MH4U-Heaven%27s_Mount_Map.png/revision/latest/scale-to-width-down/1600?cb=20150914162421",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/b/b6/MH4U-Heaven%27s_Mount_Map.png/revision/latest?cb=20150914162421"
+      }
+    ],
     "descPt": "Montanha mística que cerca o Santuário de Shagaru Magala, com pontes naturais, ravinas e ventos dourados.",
     "descEn": "Mystic mountain surrounding Shagaru Magala’s Sanctuary, featuring natural bridges, ravines, and golden winds.",
     "camps": [],
+    "gatherMapMatch": [
+      "heaven's mount"
+    ],
     "monsterIds": [
       "oroshi-kirin"
     ]
@@ -1063,14 +1391,22 @@
     "climateEn": "Magma Cavern",
     "zones": 9,
     "isZoneMap": true,
-    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/8/8a/MH4U-Volcanic_Hollow_Map.png/revision/latest/scale-to-width-down/1400?cb=20150914161217",
+    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/8/8a/MH4U-Volcanic_Hollow_Map.png/revision/latest/scale-to-width-down/1600?cb=20150914161217",
     "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/8/8a/MH4U-Volcanic_Hollow_Map.png/revision/latest?cb=20150914161217",
-    "width": 2000,
-    "height": 2000,
-    "subLayerUrl": "",
+    "layers": [
+      {
+        "labelPt": "Mapa de Áreas",
+        "labelEn": "Zone Map",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/8/8a/MH4U-Volcanic_Hollow_Map.png/revision/latest/scale-to-width-down/1600?cb=20150914161217",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/8/8a/MH4U-Volcanic_Hollow_Map.png/revision/latest?cb=20150914161217"
+      }
+    ],
     "descPt": "Versão ativa e incandescente da Cavidade Submersa, tomada por rios de lava e rochas incandescentes onde vivem Brachydios e Teostra.",
     "descEn": "Active, molten transformation of Sunken Hollow flooded with lava rivers where Brachydios and Teostra dwell.",
     "camps": [],
+    "gatherMapMatch": [
+      "volcanic hollow"
+    ],
     "monsterIds": []
   },
   {
@@ -1082,14 +1418,22 @@
     "climateEn": "Coastal Island & Reefs",
     "zones": 12,
     "isZoneMap": true,
-    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/1/19/MHP3-Deserted_Island_Map.png/revision/latest/scale-to-width-down/1400?cb=20150920004733",
+    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/1/19/MHP3-Deserted_Island_Map.png/revision/latest?cb=20150920004733",
     "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/1/19/MHP3-Deserted_Island_Map.png/revision/latest?cb=20150920004733",
-    "width": 1500,
-    "height": 1520,
-    "subLayerUrl": "",
+    "layers": [
+      {
+        "labelPt": "Mapa de Áreas",
+        "labelEn": "Zone Map",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/1/19/MHP3-Deserted_Island_Map.png/revision/latest?cb=20150920004733",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/1/19/MHP3-Deserted_Island_Map.png/revision/latest?cb=20150920004733"
+      }
+    ],
     "descPt": "Ilha paradisíaca vizinha à Vila Moga, famosa pelas batalhas costeiras e aquáticas contra Lagiacrus e Royal Ludroth.",
     "descEn": "Idyllic island bordering Moga Village, famous for coastal and underwater hunts against Lagiacrus and Royal Ludroth.",
     "camps": [],
+    "gatherMapMatch": [
+      "deserted island"
+    ],
     "monsterIds": [
       "arzuros",
       "crimson-qurupeco",
@@ -1112,14 +1456,22 @@
     "climateEn": "Desert & Mud Flats",
     "zones": 11,
     "isZoneMap": true,
-    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/2/24/MHP3-Sandy_Plains_Day_Map.png/revision/latest/scale-to-width-down/1400?cb=20150920030326",
+    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/2/24/MHP3-Sandy_Plains_Day_Map.png/revision/latest?cb=20150920030326",
     "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/2/24/MHP3-Sandy_Plains_Day_Map.png/revision/latest?cb=20150920030326",
-    "width": 1570,
-    "height": 1540,
-    "subLayerUrl": "",
+    "layers": [
+      {
+        "labelPt": "Mapa de Áreas",
+        "labelEn": "Zone Map",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/2/24/MHP3-Sandy_Plains_Day_Map.png/revision/latest?cb=20150920030326",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/2/24/MHP3-Sandy_Plains_Day_Map.png/revision/latest?cb=20150920030326"
+      }
+    ],
     "descPt": "Deserto árido de MH3/3U com banhos de lama de Barroth, dunas amplas e cavernas escuras no extremo norte.",
     "descEn": "Arid desert of MH3/3U featuring Barroth mud flats, wide dunes, and pitch-black northern caves.",
     "camps": [],
+    "gatherMapMatch": [
+      "sandy plains"
+    ],
     "monsterIds": [
       "barroth",
       "black-diablos",
@@ -1141,14 +1493,22 @@
     "climateEn": "Submerged Forest & Rivers",
     "zones": 10,
     "isZoneMap": true,
-    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/f/f2/MHP3-Flooded_Forest_Map.png/revision/latest/scale-to-width-down/1400?cb=20150920013023",
+    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/f/f2/MHP3-Flooded_Forest_Map.png/revision/latest?cb=20150920013023",
     "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/f/f2/MHP3-Flooded_Forest_Map.png/revision/latest?cb=20150920013023",
-    "width": 1580,
-    "height": 1550,
-    "subLayerUrl": "",
+    "layers": [
+      {
+        "labelPt": "Mapa de Áreas",
+        "labelEn": "Zone Map",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/f/f2/MHP3-Flooded_Forest_Map.png/revision/latest?cb=20150920013023",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/f/f2/MHP3-Flooded_Forest_Map.png/revision/latest?cb=20150920013023"
+      }
+    ],
     "descPt": "Floresta tropical alagada repleta de rios fundos onde Gobul, Royal Ludroth e Plesioth emboscam caçadores.",
     "descEn": "Submerged tropical forest crisscrossed by deep rivers where Gobul, Royal Ludroth, and Plesioth ambush hunters.",
     "camps": [],
+    "gatherMapMatch": [
+      "flooded forest"
+    ],
     "monsterIds": [
       "arzuros",
       "crimson-qurupeco",
@@ -1168,20 +1528,28 @@
   {
     "id": "mh3u-tundra",
     "game": "Monster Hunter 3 Ultimate",
-    "namePt": "Tundra",
-    "nameEn": "Tundra",
+    "namePt": "Tundra (3U)",
+    "nameEn": "Tundra (3U)",
     "climatePt": "Tundra Gelada & Cavernas Escuras",
     "climateEn": "Frozen Tundra & Dark Caves",
     "zones": 9,
     "isZoneMap": true,
-    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/0/01/MH3-Tundra_Map.png/revision/latest/scale-to-width-down/1400?cb=20151123205930",
+    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/0/01/MH3-Tundra_Map.png/revision/latest/scale-to-width-down/1600?cb=20151123205930",
     "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/0/01/MH3-Tundra_Map.png/revision/latest?cb=20151123205930",
-    "width": 1845,
-    "height": 1725,
-    "subLayerUrl": "",
+    "layers": [
+      {
+        "labelPt": "Mapa de Áreas",
+        "labelEn": "Zone Map",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/0/01/MH3-Tundra_Map.png/revision/latest/scale-to-width-down/1600?cb=20151123205930",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/0/01/MH3-Tundra_Map.png/revision/latest?cb=20151123205930"
+      }
+    ],
     "descPt": "Planícies nevadas e cavernas gélidas habitadas por Barioth, Gigginox e Deviljho, exigindo Bebida Quente constante.",
-    "descEn": "Snowy plains and freezing caves inhabited by Barioth, Gigginox, and Deviljho, demanding Hot Drinks throughout the hunt.",
+    "descEn": "Snowy plains and freezing caves inhabited by Barioth, Gigginox, and Deviljho.",
     "camps": [],
+    "gatherMapMatch": [
+      "tundra"
+    ],
     "monsterIds": [
       "baleful-gigginox",
       "barioth",
@@ -1205,15 +1573,241 @@
     "isZoneMap": true,
     "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/4/4e/MHGen-Volcano_Map.png/revision/latest?cb=20161222025410",
     "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/4/4e/MHGen-Volcano_Map.png/revision/latest?cb=20161222025410",
-    "width": 1280,
-    "height": 1280,
-    "subLayerUrl": "",
+    "layers": [
+      {
+        "labelPt": "Mapa de Áreas",
+        "labelEn": "Zone Map",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/4/4e/MHGen-Volcano_Map.png/revision/latest?cb=20161222025410",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/4/4e/MHGen-Volcano_Map.png/revision/latest?cb=20161222025410"
+      }
+    ],
     "descPt": "Encostas vulcânicas escaldantes e câmaras de lava lar de Agnaktor, Uragaan e Brachydios.",
     "descEn": "Scorching volcanic slopes and lava chambers home to Agnaktor, Uragaan, and Brachydios.",
     "camps": [],
+    "gatherMapMatch": [
+      "volcano"
+    ],
     "monsterIds": [
       "agnaktor",
       "brachydios",
+      "crimson-qurupeco",
+      "steel-uragaan",
+      "uragaan",
+      "volvidon"
+    ]
+  },
+  {
+    "id": "mhp3rd-misty-peaks",
+    "game": "Monster Hunter Portable 3rd",
+    "namePt": "Picos Nebulosos (Yukumo)",
+    "nameEn": "Misty Peaks (Yukumo)",
+    "climatePt": "Montanha Oriental & Cachoeiras",
+    "climateEn": "Eastern Mountain & Waterfalls",
+    "zones": 9,
+    "isZoneMap": true,
+    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/8/89/MHGen-Misty_Peaks_Map.png/revision/latest?cb=20161222025409",
+    "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/8/89/MHGen-Misty_Peaks_Map.png/revision/latest?cb=20161222025409",
+    "layers": [
+      {
+        "labelPt": "Mapa de Áreas",
+        "labelEn": "Zone Map",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/8/89/MHGen-Misty_Peaks_Map.png/revision/latest?cb=20161222025409",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/8/89/MHGen-Misty_Peaks_Map.png/revision/latest?cb=20161222025409"
+      }
+    ],
+    "descPt": "Mapa assinatura de Monster Hunter Portable 3rd próximo à Vila Yukumo, lar de estreia do Zinogre, Arzuros, Duramboros e Nargacuga.",
+    "descEn": "Signature hunting ground of Monster Hunter Portable 3rd near Yukumo Village, debut home of Zinogre, Arzuros, Duramboros, and Nargacuga.",
+    "camps": [],
+    "gatherMapMatch": [
+      "misty peaks"
+    ],
+    "monsterIds": [
+      "bulldrome",
+      "duramboros",
+      "nargacuga",
+      "purple-ludroth"
+    ]
+  },
+  {
+    "id": "mhp3rd-deserted-island",
+    "game": "Monster Hunter Portable 3rd",
+    "namePt": "Ilha Deserta (MHP3rd)",
+    "nameEn": "Deserted Island (MHP3rd)",
+    "climatePt": "Ilha Costeira & Colinas",
+    "climateEn": "Coastal Island & Hills",
+    "zones": 10,
+    "isZoneMap": true,
+    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/1/19/MHP3-Deserted_Island_Map.png/revision/latest?cb=20150920004733",
+    "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/1/19/MHP3-Deserted_Island_Map.png/revision/latest?cb=20150920004733",
+    "layers": [
+      {
+        "labelPt": "Mapa de Áreas",
+        "labelEn": "Zone Map",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/1/19/MHP3-Deserted_Island_Map.png/revision/latest?cb=20150920004733",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/1/19/MHP3-Deserted_Island_Map.png/revision/latest?cb=20150920004733"
+      }
+    ],
+    "descPt": "Versão terrestre de MHP3rd sem as zonas submersas de Tri, conectando praias, selva e cavernas onde vivem Rathalos, Rathian e Qurupeco.",
+    "descEn": "Land-focused MHP3rd version of Deserted Island connecting beaches, jungle, and caves inhabited by Rathalos, Rathian, and Qurupeco.",
+    "camps": [],
+    "gatherMapMatch": [
+      "deserted island"
+    ],
+    "monsterIds": [
+      "arzuros",
+      "crimson-qurupeco",
+      "duramboros",
+      "great-jaggi",
+      "green-nargacuga",
+      "qurupeco",
+      "royal-ludroth"
+    ]
+  },
+  {
+    "id": "mhp3rd-sandy-plains",
+    "game": "Monster Hunter Portable 3rd",
+    "namePt": "Planícies Arenosas (MHP3rd)",
+    "nameEn": "Sandy Plains (MHP3rd)",
+    "climatePt": "Deserto Dia & Noite",
+    "climateEn": "Day & Night Desert",
+    "zones": 11,
+    "isZoneMap": true,
+    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/2/24/MHP3-Sandy_Plains_Day_Map.png/revision/latest?cb=20150920030326",
+    "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/2/24/MHP3-Sandy_Plains_Day_Map.png/revision/latest?cb=20150920030326",
+    "layers": [
+      {
+        "labelPt": "Dia",
+        "labelEn": "Day",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/2/24/MHP3-Sandy_Plains_Day_Map.png/revision/latest?cb=20150920030326",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/2/24/MHP3-Sandy_Plains_Day_Map.png/revision/latest?cb=20150920030326"
+      },
+      {
+        "labelPt": "Noite",
+        "labelEn": "Night",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/a/ae/MHP3-Sandy_Plains_Night_Map.png/revision/latest?cb=20150920030404",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/a/ae/MHP3-Sandy_Plains_Night_Map.png/revision/latest?cb=20150920030404"
+      }
+    ],
+    "descPt": "Deserto clássico de MHP3rd onde caçadores rastreiam Barroth, Nibelsnarf, Diablos, Tigrex e Sand Barioth.",
+    "descEn": "Classic MHP3rd desert where hunters track Barroth, Nibelsnarf, Diablos, Tigrex, and Sand Barioth.",
+    "camps": [],
+    "gatherMapMatch": [
+      "sandy plains"
+    ],
+    "monsterIds": [
+      "barroth",
+      "black-diablos",
+      "diablos",
+      "great-jaggi",
+      "nibelsnarf",
+      "qurupeco",
+      "sand-barioth",
+      "tigrex",
+      "volvidon"
+    ]
+  },
+  {
+    "id": "mhp3rd-flooded-forest",
+    "game": "Monster Hunter Portable 3rd",
+    "namePt": "Floresta Inundada (MHP3rd)",
+    "nameEn": "Flooded Forest (MHP3rd)",
+    "climatePt": "Selva Alagada & Rios Rasos",
+    "climateEn": "Flooded Jungle & Shallow Rivers",
+    "zones": 10,
+    "isZoneMap": true,
+    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/f/f2/MHP3-Flooded_Forest_Map.png/revision/latest?cb=20150920013023",
+    "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/f/f2/MHP3-Flooded_Forest_Map.png/revision/latest?cb=20150920013023",
+    "layers": [
+      {
+        "labelPt": "Mapa de Áreas",
+        "labelEn": "Zone Map",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/f/f2/MHP3-Flooded_Forest_Map.png/revision/latest?cb=20150920013023",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/f/f2/MHP3-Flooded_Forest_Map.png/revision/latest?cb=20150920013023"
+      }
+    ],
+    "descPt": "Selva tropical adaptada ao combate terrestre em MHP3rd, território de Royal Ludroth, Purple Ludroth, Great Wroggi e Green Nargacuga.",
+    "descEn": "Tropical wetland adapted for land combat in MHP3rd, territory of Royal Ludroth, Purple Ludroth, Great Wroggi, and Green Nargacuga.",
+    "camps": [],
+    "gatherMapMatch": [
+      "flooded forest"
+    ],
+    "monsterIds": [
+      "arzuros",
+      "crimson-qurupeco",
+      "duramboros",
+      "great-wroggi",
+      "green-nargacuga",
+      "nargacuga",
+      "purple-ludroth",
+      "qurupeco",
+      "royal-ludroth"
+    ]
+  },
+  {
+    "id": "mhp3rd-tundra",
+    "game": "Monster Hunter Portable 3rd",
+    "namePt": "Tundra (MHP3rd)",
+    "nameEn": "Tundra (MHP3rd)",
+    "climatePt": "Tundra Glacial & Grutas",
+    "climateEn": "Glacial Tundra & Caverns",
+    "zones": 9,
+    "isZoneMap": true,
+    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/0/01/MH3-Tundra_Map.png/revision/latest/scale-to-width-down/1600?cb=20151123205930",
+    "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/0/01/MH3-Tundra_Map.png/revision/latest?cb=20151123205930",
+    "layers": [
+      {
+        "labelPt": "Mapa de Áreas",
+        "labelEn": "Zone Map",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/0/01/MH3-Tundra_Map.png/revision/latest/scale-to-width-down/1600?cb=20151123205930",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/0/01/MH3-Tundra_Map.png/revision/latest?cb=20151123205930"
+      }
+    ],
+    "descPt": "Região congelada de MHP3rd lar de Lagombi, Barioth, Jade Barroth, Gigginox, Baleful Gigginox e Glacial Agnaktor.",
+    "descEn": "Frozen MHP3rd region home to Lagombi, Barioth, Jade Barroth, Gigginox, Baleful Gigginox, and Glacial Agnaktor.",
+    "camps": [],
+    "gatherMapMatch": [
+      "tundra"
+    ],
+    "monsterIds": [
+      "baleful-gigginox",
+      "barioth",
+      "gigginox",
+      "glacial-agnaktor",
+      "great-baggi",
+      "jade-barroth",
+      "lagombi",
+      "sand-barioth",
+      "tigrex"
+    ]
+  },
+  {
+    "id": "mhp3rd-volcano",
+    "game": "Monster Hunter Portable 3rd",
+    "namePt": "Vulcão (MHP3rd)",
+    "nameEn": "Volcano (MHP3rd)",
+    "climatePt": "Vulcão Ativo",
+    "climateEn": "Active Volcano",
+    "zones": 10,
+    "isZoneMap": true,
+    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/4/4e/MHGen-Volcano_Map.png/revision/latest?cb=20161222025410",
+    "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/4/4e/MHGen-Volcano_Map.png/revision/latest?cb=20161222025410",
+    "layers": [
+      {
+        "labelPt": "Mapa de Áreas",
+        "labelEn": "Zone Map",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/4/4e/MHGen-Volcano_Map.png/revision/latest?cb=20161222025410",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/4/4e/MHGen-Volcano_Map.png/revision/latest?cb=20161222025410"
+      }
+    ],
+    "descPt": "Vulcão de alta temperatura de MHP3rd onde residem Volvidon, Uragaan, Steel Uragaan, Agnaktor e Brute Tigrex.",
+    "descEn": "High-heat MHP3rd volcano inhabited by Volvidon, Uragaan, Steel Uragaan, Agnaktor, and Brute Tigrex.",
+    "camps": [],
+    "gatherMapMatch": [
+      "volcano"
+    ],
+    "monsterIds": [
+      "agnaktor",
+      "brute-tigrex",
       "crimson-qurupeco",
       "steel-uragaan",
       "uragaan",
@@ -1229,14 +1823,22 @@
     "climateEn": "Alpine Glacial Mountain",
     "zones": 8,
     "isZoneMap": true,
-    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/f/f8/MH2-Snowy_Mountains_Map.png/revision/latest/scale-to-width-down/1400?cb=20150919000312",
+    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/f/f8/MH2-Snowy_Mountains_Map.png/revision/latest/scale-to-width-down/1600?cb=20150919000312",
     "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/f/f8/MH2-Snowy_Mountains_Map.png/revision/latest?cb=20150919000312",
-    "width": 2010,
-    "height": 2180,
-    "subLayerUrl": "",
-    "descPt": "Icônica montanha de MHFU próxima à Vila Pokke, onde todo caçador veterano enfrentou seu primeiro Blangonga, Khezu e Tigrex.",
+    "layers": [
+      {
+        "labelPt": "Mapa de Áreas",
+        "labelEn": "Zone Map",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/f/f8/MH2-Snowy_Mountains_Map.png/revision/latest/scale-to-width-down/1600?cb=20150919000312",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/f/f8/MH2-Snowy_Mountains_Map.png/revision/latest?cb=20150919000312"
+      }
+    ],
+    "descPt": "Icônica montanha de MHFU próxima à Vila Pokke, onde todo caçador veterano enfrentou Blangonga, Khezu e Tigrex.",
     "descEn": "Iconic MHFU mountain near Pokke Village where veteran hunters first clashed with Blangonga, Khezu, and Tigrex.",
     "camps": [],
+    "gatherMapMatch": [
+      "snowy mountains"
+    ],
     "monsterIds": [
       "blangonga",
       "bulldrome",
@@ -1253,14 +1855,22 @@
     "climateEn": "Classic Temperate Forest",
     "zones": 12,
     "isZoneMap": true,
-    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/0/05/MH1-Forest_and_Hills_Map.png/revision/latest/scale-to-width-down/1400?cb=20150919183631",
+    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/0/05/MH1-Forest_and_Hills_Map.png/revision/latest/scale-to-width-down/1600?cb=20150919183631",
     "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/0/05/MH1-Forest_and_Hills_Map.png/revision/latest?cb=20150919183631",
-    "width": 1890,
-    "height": 2060,
-    "subLayerUrl": "",
+    "layers": [
+      {
+        "labelPt": "Mapa de Áreas",
+        "labelEn": "Zone Map",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/0/05/MH1-Forest_and_Hills_Map.png/revision/latest/scale-to-width-down/1600?cb=20150919183631",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/0/05/MH1-Forest_and_Hills_Map.png/revision/latest?cb=20150919183631"
+      }
+    ],
     "descPt": "O berço da franquia Monster Hunter: campinas verdes, floresta densa e o lendário penhasco de Rathalos e Rathian.",
     "descEn": "The birthplace of Monster Hunter: green meadows, dense forest, and the legendary cliffside of Rathalos and Rathian.",
     "camps": [],
+    "gatherMapMatch": [
+      "forest and hills"
+    ],
     "monsterIds": []
   },
   {
@@ -1272,14 +1882,28 @@
     "climateEn": "Tropical Beach & Rainy Jungle",
     "zones": 10,
     "isZoneMap": true,
-    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/d/da/MH2-Jungle_Day_Map.png/revision/latest/scale-to-width-down/1400?cb=20150919000312",
+    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/d/da/MH2-Jungle_Day_Map.png/revision/latest/scale-to-width-down/1600?cb=20150919000312",
     "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/d/da/MH2-Jungle_Day_Map.png/revision/latest?cb=20150919000312",
-    "width": 2230,
-    "height": 2340,
-    "subLayerUrl": "",
+    "layers": [
+      {
+        "labelPt": "Dia",
+        "labelEn": "Day",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/d/da/MH2-Jungle_Day_Map.png/revision/latest/scale-to-width-down/1600?cb=20150919000312",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/d/da/MH2-Jungle_Day_Map.png/revision/latest?cb=20150919000312"
+      },
+      {
+        "labelPt": "Noite",
+        "labelEn": "Night",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/7/76/MH2-Jungle_Night_Map.png/revision/latest/scale-to-width-down/1600?cb=20150919000312",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/7/76/MH2-Jungle_Night_Map.png/revision/latest?cb=20150919000312"
+      }
+    ],
     "descPt": "Litoral tropical cercado por mata fechada e cavernas úmidas, lar de Daimyo Hermitaur, Plesioth e Congalala.",
     "descEn": "Tropical shoreline bordered by dense rainforest and humid caves, home to Daimyo Hermitaur, Plesioth, and Congalala.",
     "camps": [],
+    "gatherMapMatch": [
+      "jungle"
+    ],
     "monsterIds": [
       "blue-yian-kut-ku",
       "congalala",
@@ -1305,14 +1929,22 @@
     "climateEn": "Classic Day/Night Desert",
     "zones": 10,
     "isZoneMap": true,
-    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/7/7e/MH2-Desert_Day_Map.png/revision/latest/scale-to-width-down/1400?cb=20150919000311",
+    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/7/7e/MH2-Desert_Day_Map.png/revision/latest/scale-to-width-down/1600?cb=20150919000311",
     "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/7/7e/MH2-Desert_Day_Map.png/revision/latest?cb=20150919000311",
-    "width": 2320,
-    "height": 2170,
-    "subLayerUrl": "",
+    "layers": [
+      {
+        "labelPt": "Mapa de Áreas",
+        "labelEn": "Zone Map",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/7/7e/MH2-Desert_Day_Map.png/revision/latest/scale-to-width-down/1600?cb=20150919000311",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/7/7e/MH2-Desert_Day_Map.png/revision/latest?cb=20150919000311"
+      }
+    ],
     "descPt": "Vasto deserto de areia escaldante durante o dia e frio congelante à noite, território de Diablos, Monoblos e Cephadrome.",
     "descEn": "Vast desert scorching by day and freezing by night, territory of Diablos, Monoblos, and Cephadrome.",
     "camps": [],
+    "gatherMapMatch": [
+      "desert"
+    ],
     "monsterIds": [
       "black-diablos",
       "cephadrome",
@@ -1340,14 +1972,22 @@
     "climateEn": "Misty Bog & Caves",
     "zones": 9,
     "isZoneMap": true,
-    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/0/09/MH2-Swamp_Map.png/revision/latest/scale-to-width-down/1400?cb=20150919000313",
+    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/0/09/MH2-Swamp_Map.png/revision/latest/scale-to-width-down/1600?cb=20150919000313",
     "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/0/09/MH2-Swamp_Map.png/revision/latest?cb=20150919000313",
-    "width": 2110,
-    "height": 2180,
-    "subLayerUrl": "",
+    "layers": [
+      {
+        "labelPt": "Mapa de Áreas",
+        "labelEn": "Zone Map",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/0/09/MH2-Swamp_Map.png/revision/latest/scale-to-width-down/1600?cb=20150919000313",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/0/09/MH2-Swamp_Map.png/revision/latest?cb=20150919000313"
+      }
+    ],
     "descPt": "Pântano sombrio de névoa espessa e cavernas subterrâneas habitadas por Gypceros, Shogun Ceanataur, Gravios e Chameleos.",
     "descEn": "Fog-shrouded bog and subterranean caverns inhabited by Gypceros, Shogun Ceanataur, Gravios, and Chameleos.",
     "camps": [],
+    "gatherMapMatch": [
+      "swamp"
+    ],
     "monsterIds": [
       "bulldrome",
       "chameleos",
@@ -1370,14 +2010,22 @@
     "climateEn": "Classic Basalt Volcano",
     "zones": 8,
     "isZoneMap": true,
-    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/f/fd/MH2-Volcano_Night_Map.png/revision/latest/scale-to-width-down/1400?cb=20150919000416",
+    "imageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/f/fd/MH2-Volcano_Night_Map.png/revision/latest/scale-to-width-down/1600?cb=20150919000416",
     "originalImageUrl": "https://static.wikia.nocookie.net/monsterhunter/images/f/fd/MH2-Volcano_Night_Map.png/revision/latest?cb=20150919000416",
-    "width": 2240,
-    "height": 2350,
-    "subLayerUrl": "",
+    "layers": [
+      {
+        "labelPt": "Mapa de Áreas",
+        "labelEn": "Zone Map",
+        "url": "https://static.wikia.nocookie.net/monsterhunter/images/f/fd/MH2-Volcano_Night_Map.png/revision/latest/scale-to-width-down/1600?cb=20150919000416",
+        "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/f/fd/MH2-Volcano_Night_Map.png/revision/latest?cb=20150919000416"
+      }
+    ],
     "descPt": "Terreno vulcânico extremo de fluxos de lava onde caçadores desafiam Gravios, Rajang, Teostra e Shogun Ceanataur.",
     "descEn": "Extreme volcanic terrain of molten lava flows where hunters challenge Gravios, Rajang, Teostra, and Shogun Ceanataur.",
     "camps": [],
+    "gatherMapMatch": [
+      "volcano"
+    ],
     "monsterIds": [
       "black-gravios",
       "crimson-fatalis",

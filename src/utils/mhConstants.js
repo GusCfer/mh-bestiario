@@ -161,6 +161,13 @@ export const GAMES_META = {
     year: 2011,
     color: '#1f5c73',
   },
+  'Monster Hunter Portable 3rd': {
+    short: 'MHP3rd',
+    gen: '3ª Geração',
+    genEn: '3rd Generation',
+    year: 2010,
+    color: '#a3481b',
+  },
   'Monster Hunter Freedom Unite': {
     short: 'MHFU (Gen 1–2)',
     gen: '1ª–2ª Geração',
