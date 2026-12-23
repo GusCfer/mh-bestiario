@@ -2938,6 +2938,349 @@ body,
   color: #472a15;
 }
 
+.item-drop-method-cell {
+  font-weight: 600;
+  color: #6b2615;
+  font-size: 0.8rem;
+}
+
+.item-break-tip-box {
+  padding: 9px 11px;
+  margin-bottom: 9px;
+  border-radius: 6px;
+  border: 1.5px solid rgba(158, 42, 43, 0.55);
+  background: linear-gradient(135deg, rgba(158, 42, 43, 0.13), rgba(201, 157, 73, 0.2));
+}
+
+.item-break-tip-title {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #7c1c1e;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.item-break-tip-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.item-break-tip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: #2b1609;
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: rgba(255, 250, 238, 0.72);
+}
+
+.item-break-tip-action {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.item-break-tip-pct {
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  color: #8b1e24;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   ANATOMICAL MONSTER WEAKNESS DIAGRAM (HUNTER'S FIELD SKETCH)
+   ========================================================================== */
+.anatomy-diagram-section {
+  margin-bottom: 14px;
+}
+
+.anatomy-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 7px;
+}
+
+.anatomy-mode-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.anatomy-mode-btn {
+  border: 1px solid rgba(110, 74, 38, 0.45);
+  background: rgba(250, 241, 220, 0.85);
+  color: #3a2210;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.anatomy-mode-btn:hover {
+  border-color: var(--crimson-seal);
+  background: rgba(255, 249, 235, 1);
+}
+
+.anatomy-mode-btn.active {
+  background: var(--crimson-seal);
+  border-color: var(--crimson-seal);
+  color: #fdf6e3;
+  box-shadow: 0 1px 4px rgba(127, 29, 29, 0.35);
+}
+
+.anatomy-canvas-card {
+  border: 1.5px solid rgba(110, 74, 38, 0.48);
+  border-radius: 8px;
+  background: radial-gradient(circle at 50% 42%, rgba(255, 249, 234, 0.92), rgba(235, 217, 178, 0.78));
+  padding: 8px 10px 10px;
+  box-shadow: inset 0 0 18px rgba(92, 58, 24, 0.14);
+}
+
+.anatomy-svg {
+  width: 100%;
+  max-height: 215px;
+  display: block;
+  overflow: visible;
+  user-select: none;
+}
+
+.anatomy-grid line {
+  stroke: rgba(110, 74, 38, 0.18);
+  stroke-width: 1;
+}
+
+.anatomy-ground {
+  fill: rgba(94, 62, 30, 0.13);
+}
+
+.anatomy-body {
+  fill: rgba(98, 66, 36, 0.34);
+  stroke: #4c2e16;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.anatomy-wing-front {
+  fill: rgba(126, 86, 46, 0.3);
+  stroke: #4c2e16;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.anatomy-wing-back {
+  fill: rgba(88, 58, 30, 0.2);
+  stroke: rgba(76, 46, 22, 0.72);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.anatomy-rib {
+  stroke: rgba(76, 46, 22, 0.45);
+  stroke-width: 1.2;
+  fill: none;
+}
+
+.anatomy-limb {
+  fill: rgba(84, 54, 28, 0.4);
+  stroke: #4c2e16;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.anatomy-limb-back {
+  fill: rgba(84, 54, 28, 0.24);
+  stroke: rgba(76, 46, 22, 0.7);
+  stroke-width: 1.5;
+}
+
+.anatomy-accent {
+  fill: #6e4522;
+  stroke: #3c220e;
+  stroke-width: 1.4;
+}
+
+.anatomy-hotspot {
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.15s ease;
+}
+
+.anatomy-hotspot-pulse {
+  fill: rgba(196, 45, 45, 0.22);
+  stroke: rgba(196, 45, 45, 0.5);
+  stroke-width: 1.2;
+}
+
+.anatomy-hotspot--weak .anatomy-hotspot-circle {
+  fill: #b92626;
+  stroke: #fde68a;
+  stroke-width: 2.2;
+}
+
+.anatomy-hotspot--mid .anatomy-hotspot-circle {
+  fill: #c87b1e;
+  stroke: #fef3c7;
+  stroke-width: 1.8;
+}
+
+.anatomy-hotspot--hard .anatomy-hotspot-circle {
+  fill: #5c4b3a;
+  stroke: #e7dac0;
+  stroke-width: 1.6;
+}
+
+.anatomy-hotspot.selected .anatomy-hotspot-circle {
+  stroke: #fff7d6;
+  stroke-width: 3;
+  filter: drop-shadow(0 0 5px rgba(185, 38, 38, 0.65));
+}
+
+.anatomy-hotspot-val {
+  fill: #fffaf0;
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 800;
+}
+
+.anatomy-mini-icon {
+  font-size: 9.5px;
+}
+
+.anatomy-label-bg {
+  fill: rgba(34, 18, 9, 0.84);
+  stroke: rgba(201, 157, 73, 0.65);
+  stroke-width: 0.7;
+}
+
+.anatomy-label-text {
+  fill: #f9eccb;
+  font-family: var(--font-display);
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.anatomy-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(110, 74, 38, 0.3);
+  font-size: 0.72rem;
+  color: #4f3119;
+}
+
+.anatomy-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.anatomy-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.anatomy-dot--weak {
+  background: #b92626;
+  box-shadow: 0 0 0 2px rgba(185, 38, 38, 0.25);
+}
+
+.anatomy-dot--mid {
+  background: #c87b1e;
+}
+
+.anatomy-dot--hard {
+  background: #5c4b3a;
+}
+
+.anatomy-inspector {
+  margin-top: 8px;
+  padding: 7px 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(143, 98, 31, 0.42);
+  background: rgba(255, 250, 238, 0.84);
+}
+
+.anatomy-inspector-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 5px;
+  font-size: 0.84rem;
+  color: #2b160a;
+}
+
+.anatomy-inspector-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.anatomy-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 99px;
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.anatomy-badge--wex {
+  background: rgba(185, 38, 38, 0.16);
+  color: #8b1e24;
+  border: 1px solid rgba(185, 38, 38, 0.4);
+}
+
+.anatomy-badge--sever {
+  background: rgba(180, 83, 9, 0.16);
+  color: #8a3d08;
+  border: 1px solid rgba(180, 83, 9, 0.4);
+}
+
+.anatomy-badge--break {
+  background: rgba(59, 108, 168, 0.14);
+  color: #214a7a;
+  border: 1px solid rgba(59, 108, 168, 0.35);
+}
+
+.anatomy-inspector-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 0.78rem;
+  color: #3f2614;
+}
+
+.anatomy-inspector-stats .stat-hot {
+  color: #9e1c22;
+}
+
+.anatomy-inspector-stats .stat-elem {
+  color: #1e5a8a;
+}
+
 .recipe-ing-btn {
   display: inline-flex;
   align-items: center;

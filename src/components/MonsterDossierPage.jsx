@@ -45,6 +45,7 @@ import {
   formatItemLabel,
 } from '../services/gameDataService';
 import ItemIcon from './ItemIcon';
+import MonsterWeaknessDiagram from './MonsterWeaknessDiagram';
 import { UI } from '../utils/i18n';
 
 const ELEMENT_ORDER = ['fire', 'water', 'thunder', 'ice', 'dragon'];
@@ -98,7 +99,12 @@ function KiranicoPhysiologySection({ monster, lang, t }) {
     : [];
 
   if (availableGames.length === 0) {
-    return <HitzonesTable monster={monster} lang={lang} t={t} />;
+    return (
+      <>
+        <MonsterWeaknessDiagram monster={monster} lang={lang} />
+        <HitzonesTable monster={monster} lang={lang} t={t} />
+      </>
+    );
   }
 
   const activeGame = availableGames.includes(selectedPhysGame)
@@ -115,6 +121,13 @@ function KiranicoPhysiologySection({ monster, lang, t }) {
 
   return (
     <div>
+      <MonsterWeaknessDiagram
+        monster={monster}
+        hitzones={data.hitzones || []}
+        breaks={data.breaks || []}
+        lang={lang}
+      />
+
       {data.traits && (data.traits.roar || data.traits.wind || data.traits.tremor) && (
         <div className="journal-section">
           <h3 className="journal-section-title">

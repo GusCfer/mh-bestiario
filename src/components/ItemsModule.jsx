@@ -550,6 +550,7 @@ export default function ItemsModule({
                             chance: l.c,
                           }));
                       const dropSummary = activeSourceEntry?.d || [];
+                      const breakTips = activeSourceEntry?.b || [];
                       const shopPrice = activeSourceEntry?.s || 0;
                       const isCraftableInGame = isSameAsActiveGame
                         ? (selectedItem.recipes || []).length > 0
@@ -558,11 +559,42 @@ export default function ItemsModule({
                       const hasAnySource =
                         gatherRows.length > 0 ||
                         dropSummary.length > 0 ||
+                        breakTips.length > 0 ||
                         shopPrice > 0 ||
                         isCraftableInGame;
 
                       return (
                         <>
+                          {breakTips.length > 0 && (
+                            <div className="item-break-tip-box">
+                              <div className="item-break-tip-title">
+                                💥{' '}
+                                {isEn
+                                  ? 'Part to Break / Cut for Highest Chance:'
+                                  : 'Parte para Quebrar / Cortar (Maior Chance):'}
+                              </div>
+                              <div className="item-break-tip-list">
+                                {breakTips.map((bt, idx) => (
+                                  <div key={`${bt.id}-${idx}`} className="item-break-tip-row">
+                                    <span className="item-break-tip-action">
+                                      🎯 <strong>{isEn ? bt.mEn : bt.mPt}</strong>{' '}
+                                      {isEn ? 'on' : 'em'}{' '}
+                                      <button
+                                        type="button"
+                                        className="table-link-btn"
+                                        onClick={() => onOpenMonster(bt.id)}
+                                      >
+                                        {bt.n}
+                                      </button>{' '}
+                                      <span className="hz-tag">{bt.r}</span>
+                                    </span>
+                                    <strong className="item-break-tip-pct">{bt.c}%</strong>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+
                           {shopPrice > 0 && (
                             <div className="item-shop-banner">
                               <span>
@@ -620,14 +652,14 @@ export default function ItemsModule({
                                 🐉{' '}
                                 {isEn
                                   ? `Monster Drops & Hunting Maps (${GAMES_META[activeSourceGame]?.short})`
-                                  : `Monstros & Mapas onde Dropa (${GAMES_META[activeSourceGame]?.short})`}
+                                  : `Monstros, Parte & Mapas onde Dropa (${GAMES_META[activeSourceGame]?.short})`}
                               </div>
                               <div className="hitzone-table-wrap">
                                 <table className="hitzone-table">
                                   <thead>
                                     <tr>
                                       <th>{isEn ? 'Monster' : 'Monstro'}</th>
-                                      <th>Rank</th>
+                                      <th>{isEn ? 'Part / Method' : 'Parte / Método'}</th>
                                       <th>{isEn ? 'Maps' : 'Mapas'}</th>
                                       <th>%</th>
                                     </tr>
@@ -642,10 +674,13 @@ export default function ItemsModule({
                                             onClick={() => onOpenMonster(dr.id)}
                                           >
                                             {dr.n}
-                                          </button>
-                                        </td>
-                                        <td>
+                                          </button>{' '}
                                           <span className="hz-tag">{dr.r}</span>
+                                        </td>
+                                        <td className="item-drop-method-cell">
+                                          {isEn
+                                            ? dr.mEn || 'Reward'
+                                            : dr.mPt || dr.mEn || 'Recompensa'}
                                         </td>
                                         <td className="item-source-maps-cell">
                                           {dr.maps?.length

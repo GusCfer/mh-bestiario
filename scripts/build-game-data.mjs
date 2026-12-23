@@ -457,15 +457,94 @@ for (const en of wItemsEn) {
   });
 }
 
-const WILDS_COND_PT = {
-  'target-reward': 'Recompensa do Alvo',
-  carve: 'Esfolar (Carve)',
-  'carve-severed': 'Esfolar Cauda',
-  'broken-part': 'Quebra de Parte',
-  wound: 'Ferida Destruída',
-  'wound-destroyed': 'Ferida Destruída',
-  capture: 'Captura',
+const PART_NAMES_PT = {
+  head: 'Cabeça',
+  horn: 'Chifre',
+  horns: 'Chifres',
+  'both horns': 'Ambos os Chifres',
+  tail: 'Cauda',
+  wing: 'Asa',
+  wings: 'Asas',
+  'left-wing-blade': 'Lâmina da Asa Esq.',
+  'right-wing-blade': 'Lâmina da Asa Dir.',
+  'left-wing-arm-hide': 'Asa/Braço Esq.',
+  'right-wing-arm-hide': 'Asa/Braço Dir.',
+  back: 'Costas',
+  chest: 'Peito',
+  belly: 'Barriga',
+  body: 'Corpo',
+  claw: 'Garra',
+  claws: 'Garras',
+  'left claw': 'Garra Esq.',
+  'right claw': 'Garra Dir.',
+  leg: 'Pata',
+  legs: 'Patas',
+  'front leg': 'Pata Dianteira',
+  'left-front-leg': 'Pata Diant. Esq.',
+  'right-front-leg': 'Pata Diant. Dir.',
+  'left-leg': 'Pata Esq.',
+  'right-leg': 'Pata Dir.',
+  'back leg': 'Pata Traseira',
+  forelegs: 'Patas Dianteiras',
+  forearms: 'Braços',
+  hindlegs: 'Patas Traseiras',
+  ear: 'Orelha',
+  ears: 'Orelhas',
+  jaw: 'Mandíbula',
+  fin: 'Barbatana',
+  shell: 'Casco',
+  crest: 'Crista',
+  crown: 'Coroa',
+  face: 'Rosto',
+  nose: 'Focinho',
+  'tail-hair': 'Pelo da Cauda',
 };
+
+function translatePartNamePt(rawPart) {
+  const low = String(rawPart || '').trim().toLowerCase();
+  if (!low) return 'Parte';
+  if (PART_NAMES_PT[low]) return PART_NAMES_PT[low];
+  for (const [k, v] of Object.entries(PART_NAMES_PT)) {
+    if (low.includes(k)) return v;
+  }
+  return rawPart.replace(/[-_]/g, ' ');
+}
+
+function formatDropMethodPt(methodEn) {
+  const m = String(methodEn || '').trim();
+  const low = m.toLowerCase();
+  if (!m) return 'Recompensa';
+
+  // Wilds format: "broken-part (head)"
+  const wildsBroken = m.match(/^broken-part\s*\(([^)]+)\)$/i);
+  if (wildsBroken) {
+    return `Quebrar ${translatePartNamePt(wildsBroken[1])}`;
+  }
+  if (low === 'carve-severed' || low === 'tail carve' || low === 'carve-rotten-severed') {
+    return 'Cortar e Esfolar Cauda';
+  }
+  if (low === 'wound-destroyed' || low === 'wound') {
+    return 'Destruir Ferida';
+  }
+  if (low === 'target-reward') return 'Recompensa do Alvo';
+  if (low === 'carve' || low === 'body carve') return 'Esfolar Corpo';
+  if (low === 'carve / capture') return 'Esfolar / Captura';
+  if (low === 'capture' || low.startsWith('capture ')) return 'Captura';
+  if (low.includes('back mining') || low.includes('mining back')) return 'Minerar nas Costas';
+
+  // World/MHGU/MH4U format: "Break Head", "Wound Wings", "Break Horns"
+  const brk = m.match(/^(?:break|wound)\s+(.+)$/i);
+  if (brk) {
+    return `Quebrar ${translatePartNamePt(brk[1])}`;
+  }
+  return m;
+}
+
+function isPartBreakMethod(methodEn) {
+  return /\b(break|broken-part|wound|tail carve|carve-severed|sever)\b/i.test(
+    String(methodEn || '')
+  );
+}
 
 const wildsMonstersObj = {};
 const wMonPtById = new Map(wMonPt.map((m) => [m.id, m]));
@@ -486,7 +565,7 @@ for (const mEn of wMonEn) {
       const methodEn = cond.part
         ? `${cond.kind} (${cond.part})`
         : cond.kind || 'Reward';
-      const methodPt = WILDS_COND_PT[cond.kind] || methodEn;
+      const methodPt = formatDropMethodPt(methodEn);
       const entry = {
         item: itemNameEn,
         itemPt: itemNamePt,
@@ -820,6 +899,7 @@ for (const rew of parseCsv(mhwRewardsTxt)) {
     itemId: itemObj?.id || slugify(rew.item_en),
     rank: rew.rank || 'HR',
     method: rew.condition_en || 'Reward',
+    methodPt: formatDropMethodPt(rew.condition_en || 'Reward'),
     qty: parseInt(rew.stack, 10) || 1,
     chance: parseInt(rew.percentage, 10) || 0,
   };
@@ -830,6 +910,7 @@ for (const rew of parseCsv(mhwRewardsTxt)) {
       monsterName: rew.base_name_en,
       rank: entry.rank,
       method: entry.method,
+      methodPt: entry.methodPt,
       chance: entry.chance,
     });
   }
@@ -1087,17 +1168,53 @@ for (const it of riseItemsList) {
       )
         ? 'HR'
         : 'LR/HR';
-      const chance = /gem|ruby|orb|mantle|pallium/i.test(it.name)
-        ? 3
-        : /plate/i.test(it.name)
-          ? 7
-          : 25;
+      const isTail = /\b(tail|lash|flail)\b/i.test(it.name);
+      const isHorn = /\b(horn|antler|crest|crown|skull|beak|jaw|head|ear)\b/i.test(it.name);
+      const isWing = /\b(wing|fellwing|webbing|plume|feather|fin)\b/i.test(it.name);
+      const isClaw = /\b(claw|talon|fang|nail|arm|paw)\b/i.test(it.name);
+      const isBack = /\b(back|shell|ridge|spine|chine|plate|medulla)\b/i.test(it.name);
+      const isRare = /\b(gem|ruby|orb|mantle|pallium)\b/i.test(it.name);
+      const methodEn = isTail
+        ? 'Tail Carve'
+        : isHorn
+          ? 'Break Head / Horns'
+          : isWing
+            ? 'Break Wings'
+            : isClaw
+              ? 'Break Claws / Forelegs'
+              : isBack
+                ? 'Break Back'
+                : isRare
+                  ? 'Break Head / Sever Tail'
+                  : 'Carve / Target Reward';
+      const methodPt = isTail
+        ? 'Cortar e Esfolar Cauda'
+        : isHorn
+          ? 'Quebrar Cabeça / Chifres'
+          : isWing
+            ? 'Quebrar Asas'
+            : isClaw
+              ? 'Quebrar Garras / Patas'
+              : isBack
+                ? 'Quebrar Costas'
+                : isRare
+                  ? 'Quebrar Cabeça / Cortar Cauda'
+                  : 'Esfolar / Recompensa';
+      const chance = isRare
+        ? 4
+        : isTail
+          ? 70
+          : isHorn || isWing || isClaw
+            ? 65
+            : /plate/i.test(it.name)
+              ? 8
+              : 25;
       it.dropsFrom.push({
         monsterId: mon.id,
         monsterName: mon.name,
         rank,
-        method: 'Carve / Target Reward',
-        methodPt: 'Esfolar / Recompensa',
+        method: methodEn,
+        methodPt,
         chance,
       });
       if (!riseMonstersObj[mon.id]) riseMonstersObj[mon.id] = { quests: [], drops: [] };
@@ -1106,8 +1223,8 @@ for (const it of riseItemsList) {
         itemPt: it.namePt,
         itemId: it.id,
         rank,
-        method: 'Carve / Target Reward',
-        methodPt: 'Esfolar / Recompensa',
+        method: methodEn,
+        methodPt,
         qty: 1,
         chance,
       });
@@ -1253,6 +1370,7 @@ function extractSqliteGame(gameName, dbPath, outFileName) {
       itemId: item.id,
       rank: rw.rank || 'LR',
       method: rw.condition || 'Reward',
+      methodPt: formatDropMethodPt(rw.condition || 'Reward'),
       qty: rw.stack_size || 1,
       chance: rw.percentage || 0,
     });
@@ -1262,6 +1380,7 @@ function extractSqliteGame(gameName, dbPath, outFileName) {
         monsterName: mon.name,
         rank: rw.rank || 'LR',
         method: rw.condition || 'Reward',
+        methodPt: formatDropMethodPt(rw.condition || 'Reward'),
         chance: rw.percentage || 0,
       });
     }
@@ -1496,10 +1615,26 @@ for (const fname of allGameFiles) {
       c: l.chance || 0,
     }));
 
-    // Deduplicate monsters by monsterId, keeping highest drop %
+    // Deduplicate monsters by monsterId, keeping highest-chance drop AND best part-break method!
     const monBest = new Map();
+    const breakTips = [];
     for (const d of it.dropsFrom || []) {
+      const mEn = d.method || 'Reward';
+      const mPt = d.methodPt || formatDropMethodPt(mEn);
+      const isBrk = isPartBreakMethod(mEn);
+      if (isBrk) {
+        breakTips.push({
+          id: d.monsterId,
+          n: d.monsterName,
+          r: d.rank,
+          mEn,
+          mPt,
+          c: d.chance || 0,
+        });
+      }
+
       const prev = monBest.get(d.monsterId);
+      const betterBreak = isBrk && (!prev?.isBrk || (d.chance || 0) > (prev?.bc || 0));
       if (!prev || (d.chance || 0) > (prev.c || 0)) {
         const qMaps = monLocsInGame.get(d.monsterId) || [];
         const atlasMaps = mapsByGameMonster.get(`${gName}::${d.monsterId}`) || [];
@@ -1514,13 +1649,53 @@ for (const fname of allGameFiles) {
           n: d.monsterName,
           r: d.rank,
           c: d.chance || 0,
+          mEn,
+          mPt,
+          isBrk,
+          bc: isBrk ? d.chance || 0 : prev?.bc || 0,
           maps: maps.slice(0, 3),
         });
+      } else if (betterBreak) {
+        prev.isBrk = true;
+        prev.bc = d.chance || 0;
+        if ((d.chance || 0) >= (prev.c || 0) * 0.7) {
+          prev.mEn = mEn;
+          prev.mPt = mPt;
+          prev.c = d.chance || 0;
+        }
       }
     }
     const monsters = Array.from(monBest.values())
       .sort((a, b) => b.c - a.c)
-      .slice(0, 5);
+      .slice(0, 5)
+      .map(({ id, n, r, c, mEn, mPt, maps }) => ({
+        id,
+        n,
+        r,
+        c,
+        mEn,
+        mPt,
+        maps,
+      }));
+
+    // Top unique part-break recommendation(s) for this item in this game
+    breakTips.sort((a, b) => b.c - a.c);
+    const seenBreakKeys = new Set();
+    const bestBreaks = [];
+    for (const bt of breakTips) {
+      const k = `${bt.id}::${bt.mPt}`;
+      if (seenBreakKeys.has(k)) continue;
+      seenBreakKeys.add(k);
+      bestBreaks.push({
+        id: bt.id,
+        n: bt.n,
+        r: bt.r,
+        mEn: bt.mEn,
+        mPt: bt.mPt,
+        c: bt.c,
+      });
+      if (bestBreaks.length >= 3) break;
+    }
 
     const isShopItem =
       it.buy > 0 &&
@@ -1533,6 +1708,7 @@ for (const fname of allGameFiles) {
     crossGameIndex[slug][gName] = {
       ...(gather.length ? { g: gather } : {}),
       ...(monsters.length ? { d: monsters } : {}),
+      ...(bestBreaks.length ? { b: bestBreaks } : {}),
       ...(shop ? { s: shop } : {}),
       ...(craft ? { c: 1 } : {}),
     };
