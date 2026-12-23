@@ -715,10 +715,16 @@ function GamesSection({ monster, lang, t, onOpenItem, compact = false }) {
           {games.map((game) => {
             const meta = GAMES_META[game];
             const genLabel = isEn ? meta?.genEn : meta?.gen;
+            const gStars = monster.starsByGame?.[game];
             return (
               <div key={game} className="game-entry-card">
                 <div>
-                  <div className="game-entry-title">{meta?.short || game}</div>
+                  <div className="game-entry-title">
+                    {meta?.short || game}
+                    {gStars ? (
+                      <span className="game-star-inline"> • {gStars}★</span>
+                    ) : null}
+                  </div>
                   <div className="game-entry-sub">
                     {game} {genLabel ? `• ${genLabel}` : ''}
                   </div>
@@ -764,7 +770,7 @@ function GamesSection({ monster, lang, t, onOpenItem, compact = false }) {
         {games.map((game) => {
           const meta = GAMES_META[game];
           const isSelected = game === activeGame;
-          const hasData = hasGameDatabase(game);
+          const gStars = monster.starsByGame?.[game];
           return (
             <button
               key={game}
@@ -776,11 +782,26 @@ function GamesSection({ monster, lang, t, onOpenItem, compact = false }) {
               }}
             >
               <span>{meta?.short || game}</span>
-              {hasData && <span style={{ opacity: 0.78 }}>• DB</span>}
+              {gStars ? (
+                <strong style={{ marginLeft: 2 }}>• {gStars}★</strong>
+              ) : null}
             </button>
           );
         })}
       </div>
+
+      {monster.starsByGame?.[activeGame] && (
+        <div className="game-star-banner">
+          <span>
+            {isEn
+              ? `Threat Rating in ${GAMES_META[activeGame]?.short || activeGame}:`
+              : `Nível em ${GAMES_META[activeGame]?.short || activeGame}:`}
+          </span>
+          <strong className="game-star-banner-val">
+            {monster.starsByGame[activeGame]}★
+          </strong>
+        </div>
+      )}
 
       {!supported ? (
         <div className="hunter-tip-box">

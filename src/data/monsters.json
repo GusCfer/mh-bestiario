@@ -59,6 +59,9 @@
       ]
     },
     "danger": 6,
+    "starsByGame": {
+      "Monster Hunter 3 Ultimate": 6
+    },
     "games": [
       "Monster Hunter 3 Ultimate"
     ],
@@ -134,7 +137,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 8,
+    "starsByGame": {
+      "Monster Hunter World": 8
+    },
     "games": [
       "Monster Hunter World"
     ],
@@ -215,6 +221,11 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 5,
+      "Monster Hunter 3 Ultimate": 5,
+      "Monster Hunter Portable 3rd": 5
+    },
     "games": [
       "Monster Hunter Generations Ultimate",
       "Monster Hunter 3 Ultimate",
@@ -286,6 +297,9 @@
       ]
     },
     "danger": 8,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 8
+    },
     "games": [
       "Monster Hunter Generations Ultimate"
     ],
@@ -380,7 +394,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 5,
+    "starsByGame": {
+      "Monster Hunter Wilds": 5
+    },
     "games": [
       "Monster Hunter Wilds"
     ],
@@ -470,6 +487,12 @@
       ]
     },
     "danger": 7,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 7,
+      "Monster Hunter 4 Ultimate": 6,
+      "Monster Hunter Freedom Unite": 7,
+      "Monster Hunter Portable 3rd": 7
+    },
     "games": [
       "Monster Hunter Generations Ultimate",
       "Monster Hunter 4 Ultimate",
@@ -544,6 +567,9 @@
       ]
     },
     "danger": 2,
+    "starsByGame": {
+      "Monster Hunter Rise": 2
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -635,6 +661,12 @@
       ]
     },
     "danger": 8,
+    "starsByGame": {
+      "Monster Hunter World": 9,
+      "Monster Hunter Generations Ultimate": 8,
+      "Monster Hunter 3 Ultimate": 6,
+      "Monster Hunter Portable 3rd": 8
+    },
     "games": [
       "Monster Hunter World",
       "Monster Hunter Generations Ultimate",
@@ -718,6 +750,9 @@
       ]
     },
     "danger": 7,
+    "starsByGame": {
+      "Monster Hunter Rise": 7
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -798,6 +833,11 @@
       ]
     },
     "danger": 10,
+    "starsByGame": {
+      "Monster Hunter Rise": 10,
+      "Monster Hunter Generations Ultimate": 8,
+      "Monster Hunter Portable 3rd": 10
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter Generations Ultimate",
@@ -877,7 +917,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 9,
+    "starsByGame": {
+      "Monster Hunter World": 9
+    },
     "games": [
       "Monster Hunter World"
     ],
@@ -968,6 +1011,10 @@
       ]
     },
     "danger": 6,
+    "starsByGame": {
+      "Monster Hunter Rise": 6,
+      "Monster Hunter World": 4
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter World"
@@ -1039,6 +1086,9 @@
       ]
     },
     "danger": 8,
+    "starsByGame": {
+      "Monster Hunter Rise": 8
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -1116,6 +1166,9 @@
       ]
     },
     "danger": 10,
+    "starsByGame": {
+      "Monster Hunter Rise": 10
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -1196,6 +1249,9 @@
       ]
     },
     "danger": 9,
+    "starsByGame": {
+      "Monster Hunter Rise": 9
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -1278,6 +1334,9 @@
       ]
     },
     "danger": 9,
+    "starsByGame": {
+      "Monster Hunter Rise": 9
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -1359,6 +1418,9 @@
       ]
     },
     "danger": 8,
+    "starsByGame": {
+      "Monster Hunter Rise": 8
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -1441,6 +1503,9 @@
       ]
     },
     "danger": 10,
+    "starsByGame": {
+      "Monster Hunter Rise": 10
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -1534,7 +1599,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 8,
+    "starsByGame": {
+      "Monster Hunter Wilds": 8
+    },
     "games": [
       "Monster Hunter Wilds"
     ],
@@ -1612,6 +1680,12 @@
       ]
     },
     "danger": 3,
+    "starsByGame": {
+      "Monster Hunter Rise": 1,
+      "Monster Hunter Generations Ultimate": 3,
+      "Monster Hunter 3 Ultimate": 3,
+      "Monster Hunter Portable 3rd": 3
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter Generations Ultimate",
@@ -1687,6 +1761,9 @@
       ]
     },
     "danger": 3,
+    "starsByGame": {
+      "Monster Hunter 4 Ultimate": 3
+    },
     "games": [
       "Monster Hunter 4 Ultimate"
     ],
@@ -1763,7 +1840,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 7,
+    "starsByGame": {
+      "Monster Hunter Freedom Unite": 7
+    },
     "games": [
       "Monster Hunter Freedom Unite"
     ],
@@ -1845,6 +1925,10 @@
       ]
     },
     "danger": 7,
+    "starsByGame": {
+      "Monster Hunter Rise": 7,
+      "Monster Hunter Generations Ultimate": 5
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter Generations Ultimate"
@@ -1926,6 +2010,9 @@
       ]
     },
     "danger": 6,
+    "starsByGame": {
+      "Monster Hunter Rise": 6
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -2017,6 +2104,12 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter World": 7,
+      "Monster Hunter 4 Ultimate": 5,
+      "Monster Hunter 3 Ultimate": 4,
+      "Monster Hunter Freedom Unite": 5
+    },
     "games": [
       "Monster Hunter World",
       "Monster Hunter 4 Ultimate",
@@ -2117,7 +2210,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 5,
+    "starsByGame": {
+      "Monster Hunter Wilds": 4
+    },
     "games": [
       "Monster Hunter Wilds"
     ],
@@ -2202,6 +2298,10 @@
       ]
     },
     "danger": 4,
+    "starsByGame": {
+      "Monster Hunter 3 Ultimate": 4,
+      "Monster Hunter Portable 3rd": 4
+    },
     "games": [
       "Monster Hunter 3 Ultimate",
       "Monster Hunter Portable 3rd"
@@ -2276,7 +2376,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 8,
+    "starsByGame": {
+      "Monster Hunter World": 8
+    },
     "games": [
       "Monster Hunter World"
     ],
@@ -2358,6 +2461,13 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter Rise": 5,
+      "Monster Hunter World": 8,
+      "Monster Hunter Generations Ultimate": 5,
+      "Monster Hunter 3 Ultimate": 5,
+      "Monster Hunter Portable 3rd": 5
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter World",
@@ -2453,6 +2563,13 @@
       ]
     },
     "danger": 4,
+    "starsByGame": {
+      "Monster Hunter Rise": 3,
+      "Monster Hunter World": 3,
+      "Monster Hunter Generations Ultimate": 4,
+      "Monster Hunter 3 Ultimate": 4,
+      "Monster Hunter Portable 3rd": 4
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter World",
@@ -2541,6 +2658,12 @@
       ]
     },
     "danger": 4,
+    "starsByGame": {
+      "Monster Hunter Rise": 3,
+      "Monster Hunter Generations Ultimate": 4,
+      "Monster Hunter 4 Ultimate": 4,
+      "Monster Hunter Freedom Unite": 4
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter Generations Ultimate",
@@ -2634,6 +2757,10 @@
       ]
     },
     "danger": 8,
+    "starsByGame": {
+      "Monster Hunter Rise": 8,
+      "Monster Hunter World": 7
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter World"
@@ -2733,7 +2860,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 9,
+    "starsByGame": {
+      "Monster Hunter World": 9
+    },
     "games": [
       "Monster Hunter World"
     ],
@@ -2813,7 +2943,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 8,
+    "starsByGame": {
+      "Monster Hunter World": 8
+    },
     "games": [
       "Monster Hunter World"
     ],
@@ -2881,6 +3014,9 @@
       ]
     },
     "danger": 3,
+    "starsByGame": {
+      "Monster Hunter 4 Ultimate": 3
+    },
     "games": [
       "Monster Hunter 4 Ultimate"
     ],
@@ -2951,6 +3087,9 @@
       ]
     },
     "danger": 4,
+    "starsByGame": {
+      "Monster Hunter Rise": 4
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -3039,6 +3178,13 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter World": 7,
+      "Monster Hunter 4 Ultimate": 5,
+      "Monster Hunter 3 Ultimate": 5,
+      "Monster Hunter Portable 3rd": 5,
+      "Monster Hunter Freedom Unite": 5
+    },
     "games": [
       "Monster Hunter World",
       "Monster Hunter 4 Ultimate",
@@ -3125,6 +3271,10 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter 4 Ultimate": 5,
+      "Monster Hunter Freedom Unite": 5
+    },
     "games": [
       "Monster Hunter 4 Ultimate",
       "Monster Hunter Freedom Unite"
@@ -3202,7 +3352,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 9,
+    "starsByGame": {
+      "Monster Hunter World": 9
+    },
     "games": [
       "Monster Hunter World"
     ],
@@ -3301,6 +3454,11 @@
       ]
     },
     "danger": 4,
+    "starsByGame": {
+      "Monster Hunter Wilds": 5,
+      "Monster Hunter Generations Ultimate": 4,
+      "Monster Hunter Freedom Unite": 4
+    },
     "games": [
       "Monster Hunter Wilds",
       "Monster Hunter Generations Ultimate",
@@ -3379,6 +3537,9 @@
       ]
     },
     "danger": 6,
+    "starsByGame": {
+      "Monster Hunter Rise": 6
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -3454,6 +3615,9 @@
       ]
     },
     "danger": 6,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 6
+    },
     "games": [
       "Monster Hunter Generations Ultimate"
     ],
@@ -3524,6 +3688,10 @@
       ]
     },
     "danger": 4,
+    "starsByGame": {
+      "Monster Hunter 4 Ultimate": 4,
+      "Monster Hunter Freedom Unite": 4
+    },
     "games": [
       "Monster Hunter 4 Ultimate",
       "Monster Hunter Freedom Unite"
@@ -3605,6 +3773,9 @@
       ]
     },
     "danger": 6,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 6
+    },
     "games": [
       "Monster Hunter Generations Ultimate"
     ],
@@ -3687,6 +3858,12 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter World": 8,
+      "Monster Hunter Generations Ultimate": 5,
+      "Monster Hunter 4 Ultimate": 5,
+      "Monster Hunter 3 Ultimate": 5
+    },
     "games": [
       "Monster Hunter World",
       "Monster Hunter Generations Ultimate",
@@ -3765,6 +3942,12 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter World": 8,
+      "Monster Hunter Generations Ultimate": 5,
+      "Monster Hunter 4 Ultimate": 5,
+      "Monster Hunter Portable 3rd": 5
+    },
     "games": [
       "Monster Hunter World",
       "Monster Hunter Generations Ultimate",
@@ -3834,6 +4017,11 @@
       ]
     },
     "danger": 3,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 3,
+      "Monster Hunter Freedom Unite": 3,
+      "Monster Hunter Portable 3rd": 3
+    },
     "games": [
       "Monster Hunter Generations Ultimate",
       "Monster Hunter Freedom Unite",
@@ -3918,6 +4106,9 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter 3 Ultimate": 5
+    },
     "games": [
       "Monster Hunter 3 Ultimate"
     ],
@@ -3997,6 +4188,11 @@
       ]
     },
     "danger": 3,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 3,
+      "Monster Hunter 4 Ultimate": 3,
+      "Monster Hunter Freedom Unite": 3
+    },
     "games": [
       "Monster Hunter Generations Ultimate",
       "Monster Hunter 4 Ultimate",
@@ -4079,6 +4275,12 @@
       ]
     },
     "danger": 8,
+    "starsByGame": {
+      "Monster Hunter Rise": 8,
+      "Monster Hunter Generations Ultimate": 7,
+      "Monster Hunter 4 Ultimate": 6,
+      "Monster Hunter Freedom Unite": 8
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter Generations Ultimate",
@@ -4151,6 +4353,10 @@
       ]
     },
     "danger": 10,
+    "starsByGame": {
+      "Monster Hunter Rise": 10,
+      "Monster Hunter 4 Ultimate": 10
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter 4 Ultimate"
@@ -4244,7 +4450,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 4,
+    "starsByGame": {
+      "Monster Hunter Wilds": 3
+    },
     "games": [
       "Monster Hunter Wilds"
     ],
@@ -4348,6 +4557,12 @@
       ]
     },
     "danger": 2,
+    "starsByGame": {
+      "Monster Hunter Wilds": 4,
+      "Monster Hunter Generations Ultimate": 2,
+      "Monster Hunter 4 Ultimate": 2,
+      "Monster Hunter Freedom Unite": 2
+    },
     "games": [
       "Monster Hunter Wilds",
       "Monster Hunter Generations Ultimate",
@@ -4425,7 +4640,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 5,
+    "starsByGame": {
+      "Monster Hunter Freedom Unite": 5
+    },
     "games": [
       "Monster Hunter Freedom Unite"
     ],
@@ -4494,7 +4712,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 8,
+    "starsByGame": {
+      "Monster Hunter World": 8
+    },
     "games": [
       "Monster Hunter World"
     ],
@@ -4576,6 +4797,11 @@
       ]
     },
     "danger": 6,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 6,
+      "Monster Hunter 4 Ultimate": 6,
+      "Monster Hunter Freedom Unite": 6
+    },
     "games": [
       "Monster Hunter Generations Ultimate",
       "Monster Hunter 4 Ultimate",
@@ -4659,6 +4885,9 @@
       ]
     },
     "danger": 10,
+    "starsByGame": {
+      "Monster Hunter Rise": 10
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -4731,6 +4960,10 @@
       ]
     },
     "danger": 3,
+    "starsByGame": {
+      "Monster Hunter 3 Ultimate": 3,
+      "Monster Hunter Portable 3rd": 3
+    },
     "games": [
       "Monster Hunter 3 Ultimate",
       "Monster Hunter Portable 3rd"
@@ -4814,6 +5047,9 @@
       ]
     },
     "danger": 6,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 6
+    },
     "games": [
       "Monster Hunter Generations Ultimate"
     ],
@@ -4889,6 +5125,9 @@
       ]
     },
     "danger": 6,
+    "starsByGame": {
+      "Monster Hunter 4 Ultimate": 6
+    },
     "games": [
       "Monster Hunter 4 Ultimate"
     ],
@@ -4957,6 +5196,12 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter Rise": 5,
+      "Monster Hunter Generations Ultimate": 3,
+      "Monster Hunter 4 Ultimate": 3,
+      "Monster Hunter Freedom Unite": 5
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter Generations Ultimate",
@@ -5037,6 +5282,9 @@
       ]
     },
     "danger": 6,
+    "starsByGame": {
+      "Monster Hunter 4 Ultimate": 6
+    },
     "games": [
       "Monster Hunter 4 Ultimate"
     ],
@@ -5117,6 +5365,9 @@
       ]
     },
     "danger": 6,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 6
+    },
     "games": [
       "Monster Hunter Generations Ultimate"
     ],
@@ -5186,6 +5437,9 @@
       ]
     },
     "danger": 3,
+    "starsByGame": {
+      "Monster Hunter 4 Ultimate": 3
+    },
     "games": [
       "Monster Hunter 4 Ultimate"
     ],
@@ -5259,6 +5513,9 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter 4 Ultimate": 5
+    },
     "games": [
       "Monster Hunter 4 Ultimate"
     ],
@@ -5348,6 +5605,13 @@
       ]
     },
     "danger": 6,
+    "starsByGame": {
+      "Monster Hunter World": 7,
+      "Monster Hunter Generations Ultimate": 6,
+      "Monster Hunter 4 Ultimate": 6,
+      "Monster Hunter 3 Ultimate": 6,
+      "Monster Hunter Portable 3rd": 6
+    },
     "games": [
       "Monster Hunter World",
       "Monster Hunter Generations Ultimate",
@@ -5448,6 +5712,15 @@
       ]
     },
     "danger": 7,
+    "starsByGame": {
+      "Monster Hunter Rise": 7,
+      "Monster Hunter World": 5,
+      "Monster Hunter Generations Ultimate": 5,
+      "Monster Hunter 4 Ultimate": 5,
+      "Monster Hunter 3 Ultimate": 5,
+      "Monster Hunter Portable 3rd": 7,
+      "Monster Hunter Freedom Unite": 7
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter World",
@@ -5536,6 +5809,9 @@
       ]
     },
     "danger": 6,
+    "starsByGame": {
+      "Monster Hunter 3 Ultimate": 6
+    },
     "games": [
       "Monster Hunter 3 Ultimate"
     ],
@@ -5621,7 +5897,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 7,
+    "starsByGame": {
+      "Monster Hunter World": 7
+    },
     "games": [
       "Monster Hunter World"
     ],
@@ -5712,7 +5991,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 5,
+    "starsByGame": {
+      "Monster Hunter Wilds": 5
+    },
     "games": [
       "Monster Hunter Wilds"
     ],
@@ -5802,6 +6084,9 @@
       ]
     },
     "danger": 6,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 6
+    },
     "games": [
       "Monster Hunter Generations Ultimate"
     ],
@@ -5884,6 +6169,9 @@
       ]
     },
     "danger": 6,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 6
+    },
     "games": [
       "Monster Hunter Generations Ultimate"
     ],
@@ -5954,6 +6242,9 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 5
+    },
     "games": [
       "Monster Hunter Generations Ultimate"
     ],
@@ -6033,6 +6324,11 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 5,
+      "Monster Hunter 3 Ultimate": 5,
+      "Monster Hunter Portable 3rd": 5
+    },
     "games": [
       "Monster Hunter Generations Ultimate",
       "Monster Hunter 3 Ultimate",
@@ -6114,7 +6410,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 8,
+    "starsByGame": {
+      "Monster Hunter World": 8
+    },
     "games": [
       "Monster Hunter World"
     ],
@@ -6187,6 +6486,9 @@
       ]
     },
     "danger": 6,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 6
+    },
     "games": [
       "Monster Hunter Generations Ultimate"
     ],
@@ -6261,6 +6563,10 @@
       ]
     },
     "danger": 4,
+    "starsByGame": {
+      "Monster Hunter 4 Ultimate": 4,
+      "Monster Hunter Freedom Unite": 4
+    },
     "games": [
       "Monster Hunter 4 Ultimate",
       "Monster Hunter Freedom Unite"
@@ -6342,6 +6648,9 @@
       ]
     },
     "danger": 7,
+    "starsByGame": {
+      "Monster Hunter Rise": 7
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -6423,6 +6732,12 @@
       ]
     },
     "danger": 8,
+    "starsByGame": {
+      "Monster Hunter World": 9,
+      "Monster Hunter Generations Ultimate": 8,
+      "Monster Hunter 4 Ultimate": 8,
+      "Monster Hunter Freedom Unite": 8
+    },
     "games": [
       "Monster Hunter World",
       "Monster Hunter Generations Ultimate",
@@ -6504,6 +6819,9 @@
       ]
     },
     "danger": 9,
+    "starsByGame": {
+      "Monster Hunter Rise": 9
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -6582,7 +6900,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 8,
+    "starsByGame": {
+      "Monster Hunter World": 8
+    },
     "games": [
       "Monster Hunter World"
     ],
@@ -6660,7 +6981,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 8,
+    "starsByGame": {
+      "Monster Hunter World": 8
+    },
     "games": [
       "Monster Hunter World"
     ],
@@ -6731,6 +7055,13 @@
       ]
     },
     "danger": 9,
+    "starsByGame": {
+      "Monster Hunter Rise": 9,
+      "Monster Hunter World": 8,
+      "Monster Hunter Generations Ultimate": 7,
+      "Monster Hunter 4 Ultimate": 7,
+      "Monster Hunter Freedom Unite": 9
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter World",
@@ -6813,6 +7144,9 @@
       ]
     },
     "danger": 10,
+    "starsByGame": {
+      "Monster Hunter Rise": 10
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -6883,6 +7217,9 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 5
+    },
     "games": [
       "Monster Hunter Generations Ultimate"
     ],
@@ -6956,7 +7293,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 5,
+    "starsByGame": {
+      "Monster Hunter Rise": 5
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -7026,6 +7366,11 @@
       ]
     },
     "danger": 3,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 3,
+      "Monster Hunter 4 Ultimate": 3,
+      "Monster Hunter Freedom Unite": 3
+    },
     "games": [
       "Monster Hunter Generations Ultimate",
       "Monster Hunter 4 Ultimate",
@@ -7098,6 +7443,10 @@
       ]
     },
     "danger": 3,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 3,
+      "Monster Hunter Freedom Unite": 3
+    },
     "games": [
       "Monster Hunter Generations Ultimate",
       "Monster Hunter Freedom Unite"
@@ -7176,6 +7525,10 @@
       ]
     },
     "danger": 4,
+    "starsByGame": {
+      "Monster Hunter 3 Ultimate": 4,
+      "Monster Hunter Portable 3rd": 4
+    },
     "games": [
       "Monster Hunter 3 Ultimate",
       "Monster Hunter Portable 3rd"
@@ -7257,6 +7610,10 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter 3 Ultimate": 5,
+      "Monster Hunter Portable 3rd": 5
+    },
     "games": [
       "Monster Hunter 3 Ultimate",
       "Monster Hunter Portable 3rd"
@@ -7336,6 +7693,10 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter World": 8,
+      "Monster Hunter Generations Ultimate": 5
+    },
     "games": [
       "Monster Hunter World",
       "Monster Hunter Generations Ultimate"
@@ -7418,6 +7779,9 @@
       ]
     },
     "danger": 4,
+    "starsByGame": {
+      "Monster Hunter 3 Ultimate": 4
+    },
     "games": [
       "Monster Hunter 3 Ultimate"
     ],
@@ -7512,6 +7876,10 @@
       ]
     },
     "danger": 6,
+    "starsByGame": {
+      "Monster Hunter Wilds": 5,
+      "Monster Hunter 4 Ultimate": 6
+    },
     "games": [
       "Monster Hunter Wilds",
       "Monster Hunter 4 Ultimate"
@@ -7600,6 +7968,15 @@
       ]
     },
     "danger": 9,
+    "starsByGame": {
+      "Monster Hunter Rise": 9,
+      "Monster Hunter World": 8,
+      "Monster Hunter Generations Ultimate": 6,
+      "Monster Hunter 4 Ultimate": 5,
+      "Monster Hunter 3 Ultimate": 5,
+      "Monster Hunter Portable 3rd": 9,
+      "Monster Hunter Freedom Unite": 9
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter World",
@@ -7685,6 +8062,9 @@
       ]
     },
     "danger": 6,
+    "starsByGame": {
+      "Monster Hunter 3 Ultimate": 6
+    },
     "games": [
       "Monster Hunter 3 Ultimate"
     ],
@@ -7779,6 +8159,12 @@
       ]
     },
     "danger": 7,
+    "starsByGame": {
+      "Monster Hunter Wilds": 7,
+      "Monster Hunter Rise": 7,
+      "Monster Hunter Generations Ultimate": 5,
+      "Monster Hunter 4 Ultimate": 5
+    },
     "games": [
       "Monster Hunter Wilds",
       "Monster Hunter Rise",
@@ -7860,6 +8246,9 @@
       ]
     },
     "danger": 7,
+    "starsByGame": {
+      "Monster Hunter Rise": 7
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -7957,6 +8346,12 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter Wilds": 6,
+      "Monster Hunter Generations Ultimate": 5,
+      "Monster Hunter 4 Ultimate": 5,
+      "Monster Hunter Freedom Unite": 5
+    },
     "games": [
       "Monster Hunter Wilds",
       "Monster Hunter Generations Ultimate",
@@ -8035,6 +8430,11 @@
       ]
     },
     "danger": 3,
+    "starsByGame": {
+      "Monster Hunter Rise": 1,
+      "Monster Hunter 3 Ultimate": 3,
+      "Monster Hunter Portable 3rd": 3
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter 3 Ultimate",
@@ -8123,7 +8523,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 5,
+    "starsByGame": {
+      "Monster Hunter World": 5
+    },
     "games": [
       "Monster Hunter World"
     ],
@@ -8192,6 +8595,9 @@
       ]
     },
     "danger": 1,
+    "starsByGame": {
+      "Monster Hunter Rise": 1
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -8257,6 +8663,11 @@
       ]
     },
     "danger": 3,
+    "starsByGame": {
+      "Monster Hunter 4 Ultimate": 3,
+      "Monster Hunter 3 Ultimate": 3,
+      "Monster Hunter Portable 3rd": 3
+    },
     "games": [
       "Monster Hunter 4 Ultimate",
       "Monster Hunter 3 Ultimate",
@@ -8344,7 +8755,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 5,
+    "starsByGame": {
+      "Monster Hunter World": 3
+    },
     "games": [
       "Monster Hunter World"
     ],
@@ -8412,6 +8826,9 @@
       ]
     },
     "danger": 3,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 3
+    },
     "games": [
       "Monster Hunter Generations Ultimate"
     ],
@@ -8479,6 +8896,11 @@
       ]
     },
     "danger": 3,
+    "starsByGame": {
+      "Monster Hunter Rise": 2,
+      "Monster Hunter 3 Ultimate": 3,
+      "Monster Hunter Portable 3rd": 3
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter 3 Ultimate",
@@ -8559,6 +8981,10 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter 3 Ultimate": 5,
+      "Monster Hunter Portable 3rd": 5
+    },
     "games": [
       "Monster Hunter 3 Ultimate",
       "Monster Hunter Portable 3rd"
@@ -8640,6 +9066,10 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter 3 Ultimate": 5,
+      "Monster Hunter Freedom Unite": 5
+    },
     "games": [
       "Monster Hunter 3 Ultimate",
       "Monster Hunter Freedom Unite"
@@ -8720,6 +9150,9 @@
       ]
     },
     "danger": 6,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 6
+    },
     "games": [
       "Monster Hunter Generations Ultimate"
     ],
@@ -8813,7 +9246,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 7,
+    "starsByGame": {
+      "Monster Hunter Wilds": 7
+    },
     "games": [
       "Monster Hunter Wilds"
     ],
@@ -8910,7 +9346,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 6,
+    "starsByGame": {
+      "Monster Hunter Wilds": 6
+    },
     "games": [
       "Monster Hunter Wilds"
     ],
@@ -9009,7 +9448,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 6,
+    "starsByGame": {
+      "Monster Hunter Wilds": 6
+    },
     "games": [
       "Monster Hunter Wilds"
     ],
@@ -9111,7 +9553,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 6,
+    "starsByGame": {
+      "Monster Hunter Wilds": 6
+    },
     "games": [
       "Monster Hunter Wilds"
     ],
@@ -9213,7 +9658,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 6,
+    "starsByGame": {
+      "Monster Hunter Wilds": 6
+    },
     "games": [
       "Monster Hunter Wilds"
     ],
@@ -9313,6 +9761,12 @@
       ]
     },
     "danger": 3,
+    "starsByGame": {
+      "Monster Hunter Wilds": 4,
+      "Monster Hunter Generations Ultimate": 3,
+      "Monster Hunter 4 Ultimate": 3,
+      "Monster Hunter Freedom Unite": 3
+    },
     "games": [
       "Monster Hunter Wilds",
       "Monster Hunter Generations Ultimate",
@@ -9400,6 +9854,9 @@
       ]
     },
     "danger": 6,
+    "starsByGame": {
+      "Monster Hunter 3 Ultimate": 6
+    },
     "games": [
       "Monster Hunter 3 Ultimate"
     ],
@@ -9479,6 +9936,9 @@
       ]
     },
     "danger": 6,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 6
+    },
     "games": [
       "Monster Hunter Generations Ultimate"
     ],
@@ -9575,7 +10035,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 5,
+    "starsByGame": {
+      "Monster Hunter Wilds": 5
+    },
     "games": [
       "Monster Hunter Wilds"
     ],
@@ -9649,7 +10112,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 3,
+    "starsByGame": {
+      "Monster Hunter Freedom Unite": 3
+    },
     "games": [
       "Monster Hunter Freedom Unite"
     ],
@@ -9718,6 +10184,11 @@
       ]
     },
     "danger": 3,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 3,
+      "Monster Hunter 4 Ultimate": 3,
+      "Monster Hunter Freedom Unite": 3
+    },
     "games": [
       "Monster Hunter Generations Ultimate",
       "Monster Hunter 4 Ultimate",
@@ -9802,6 +10273,9 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter 3 Ultimate": 5
+    },
     "games": [
       "Monster Hunter 3 Ultimate"
     ],
@@ -9882,6 +10356,10 @@
       ]
     },
     "danger": 4,
+    "starsByGame": {
+      "Monster Hunter 3 Ultimate": 4,
+      "Monster Hunter Portable 3rd": 4
+    },
     "games": [
       "Monster Hunter 3 Ultimate",
       "Monster Hunter Portable 3rd"
@@ -9957,6 +10435,10 @@
       ]
     },
     "danger": 6,
+    "starsByGame": {
+      "Monster Hunter 3 Ultimate": 6,
+      "Monster Hunter Portable 3rd": 6
+    },
     "games": [
       "Monster Hunter 3 Ultimate",
       "Monster Hunter Portable 3rd"
@@ -10051,7 +10533,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 7,
+    "starsByGame": {
+      "Monster Hunter Wilds": 7
+    },
     "games": [
       "Monster Hunter Wilds"
     ],
@@ -10150,6 +10635,10 @@
       ]
     },
     "danger": 4,
+    "starsByGame": {
+      "Monster Hunter Rise": 4,
+      "Monster Hunter World": 3
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter World"
@@ -10224,6 +10713,10 @@
       ]
     },
     "danger": 3,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 3,
+      "Monster Hunter 4 Ultimate": 3
+    },
     "games": [
       "Monster Hunter Generations Ultimate",
       "Monster Hunter 4 Ultimate"
@@ -10305,6 +10798,12 @@
       ]
     },
     "danger": 4,
+    "starsByGame": {
+      "Monster Hunter Rise": 2,
+      "Monster Hunter Generations Ultimate": 4,
+      "Monster Hunter 4 Ultimate": 4,
+      "Monster Hunter Freedom Unite": 4
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter Generations Ultimate",
@@ -10377,7 +10876,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 5,
+    "starsByGame": {
+      "Monster Hunter Freedom Unite": 5
+    },
     "games": [
       "Monster Hunter Freedom Unite"
     ],
@@ -10469,6 +10971,12 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter World": 5,
+      "Monster Hunter Generations Ultimate": 5,
+      "Monster Hunter 4 Ultimate": 5,
+      "Monster Hunter Freedom Unite": 5
+    },
     "games": [
       "Monster Hunter World",
       "Monster Hunter Generations Ultimate",
@@ -10552,6 +11060,10 @@
       ]
     },
     "danger": 2,
+    "starsByGame": {
+      "Monster Hunter Rise": 2,
+      "Monster Hunter World": 2
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter World"
@@ -10647,7 +11159,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 9,
+    "starsByGame": {
+      "Monster Hunter World": 9
+    },
     "games": [
       "Monster Hunter World"
     ],
@@ -10741,6 +11256,13 @@
       ]
     },
     "danger": 8,
+    "starsByGame": {
+      "Monster Hunter Rise": 8,
+      "Monster Hunter World": 8,
+      "Monster Hunter Generations Ultimate": 7,
+      "Monster Hunter 4 Ultimate": 6,
+      "Monster Hunter Freedom Unite": 8
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter World",
@@ -10845,6 +11367,11 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter Wilds": 6,
+      "Monster Hunter Generations Ultimate": 5,
+      "Monster Hunter 3 Ultimate": 5
+    },
     "games": [
       "Monster Hunter Wilds",
       "Monster Hunter Generations Ultimate",
@@ -10922,6 +11449,13 @@
       ]
     },
     "danger": 3,
+    "starsByGame": {
+      "Monster Hunter Rise": 1,
+      "Monster Hunter Generations Ultimate": 3,
+      "Monster Hunter 4 Ultimate": 3,
+      "Monster Hunter 3 Ultimate": 3,
+      "Monster Hunter Portable 3rd": 3
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter Generations Ultimate",
@@ -11020,7 +11554,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 5,
+    "starsByGame": {
+      "Monster Hunter Wilds": 4
+    },
     "games": [
       "Monster Hunter Wilds"
     ],
@@ -11100,6 +11637,10 @@
       ]
     },
     "danger": 7,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 7,
+      "Monster Hunter Freedom Unite": 7
+    },
     "games": [
       "Monster Hunter Generations Ultimate",
       "Monster Hunter Freedom Unite"
@@ -11192,6 +11733,11 @@
       ]
     },
     "danger": 4,
+    "starsByGame": {
+      "Monster Hunter World": 7,
+      "Monster Hunter Generations Ultimate": 4,
+      "Monster Hunter Freedom Unite": 4
+    },
     "games": [
       "Monster Hunter World",
       "Monster Hunter Generations Ultimate",
@@ -11284,7 +11830,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 5,
+    "starsByGame": {
+      "Monster Hunter World": 5
+    },
     "games": [
       "Monster Hunter World"
     ],
@@ -11365,7 +11914,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 9,
+    "starsByGame": {
+      "Monster Hunter World": 9
+    },
     "games": [
       "Monster Hunter World"
     ],
@@ -11444,6 +11996,10 @@
       ]
     },
     "danger": 9,
+    "starsByGame": {
+      "Monster Hunter Rise": 9,
+      "Monster Hunter 3 Ultimate": 9
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter 3 Ultimate"
@@ -11524,6 +12080,9 @@
       ]
     },
     "danger": 7,
+    "starsByGame": {
+      "Monster Hunter Rise": 7
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -11614,7 +12173,11 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 8,
+    "starsByGame": {
+      "Monster Hunter World": 8,
+      "Monster Hunter Freedom Unite": 7
+    },
     "games": [
       "Monster Hunter World",
       "Monster Hunter Freedom Unite"
@@ -11698,6 +12261,9 @@
       ]
     },
     "danger": 7,
+    "starsByGame": {
+      "Monster Hunter Rise": 7
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -11775,6 +12341,9 @@
       ]
     },
     "danger": 7,
+    "starsByGame": {
+      "Monster Hunter Rise": 7
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -11845,6 +12414,9 @@
       ]
     },
     "danger": 4,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 4
+    },
     "games": [
       "Monster Hunter Generations Ultimate"
     ],
@@ -11926,6 +12498,9 @@
       ]
     },
     "danger": 8,
+    "starsByGame": {
+      "Monster Hunter Rise": 8
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -12024,6 +12599,11 @@
       ]
     },
     "danger": 6,
+    "starsByGame": {
+      "Monster Hunter Wilds": 6,
+      "Monster Hunter Rise": 6,
+      "Monster Hunter Generations Ultimate": 5
+    },
     "games": [
       "Monster Hunter Wilds",
       "Monster Hunter Rise",
@@ -12111,6 +12691,9 @@
       ]
     },
     "danger": 6,
+    "starsByGame": {
+      "Monster Hunter 4 Ultimate": 6
+    },
     "games": [
       "Monster Hunter 4 Ultimate"
     ],
@@ -12185,6 +12768,10 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter 4 Ultimate": 5,
+      "Monster Hunter Freedom Unite": 5
+    },
     "games": [
       "Monster Hunter 4 Ultimate",
       "Monster Hunter Freedom Unite"
@@ -12255,6 +12842,10 @@
       ]
     },
     "danger": 4,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 4,
+      "Monster Hunter 4 Ultimate": 4
+    },
     "games": [
       "Monster Hunter Generations Ultimate",
       "Monster Hunter 4 Ultimate"
@@ -12342,6 +12933,9 @@
       ]
     },
     "danger": 8,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 8
+    },
     "games": [
       "Monster Hunter Generations Ultimate"
     ],
@@ -12425,7 +13019,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 9,
+    "starsByGame": {
+      "Monster Hunter World": 9
+    },
     "games": [
       "Monster Hunter World"
     ],
@@ -12505,6 +13102,14 @@
       ]
     },
     "danger": 6,
+    "starsByGame": {
+      "Monster Hunter Rise": 6,
+      "Monster Hunter World": 8,
+      "Monster Hunter Generations Ultimate": 5,
+      "Monster Hunter 3 Ultimate": 4,
+      "Monster Hunter Portable 3rd": 6,
+      "Monster Hunter Freedom Unite": 6
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter World",
@@ -12590,6 +13195,9 @@
       ]
     },
     "danger": 10,
+    "starsByGame": {
+      "Monster Hunter Rise": 10
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -12672,7 +13280,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 7,
+    "starsByGame": {
+      "Monster Hunter World": 6
+    },
     "games": [
       "Monster Hunter World"
     ],
@@ -12774,6 +13385,11 @@
       ]
     },
     "danger": 4,
+    "starsByGame": {
+      "Monster Hunter Wilds": 5,
+      "Monster Hunter Generations Ultimate": 4,
+      "Monster Hunter 4 Ultimate": 4
+    },
     "games": [
       "Monster Hunter Wilds",
       "Monster Hunter Generations Ultimate",
@@ -12862,6 +13478,11 @@
       ]
     },
     "danger": 4,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 4,
+      "Monster Hunter 3 Ultimate": 4,
+      "Monster Hunter Portable 3rd": 4
+    },
     "games": [
       "Monster Hunter Generations Ultimate",
       "Monster Hunter 3 Ultimate",
@@ -12932,6 +13553,9 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 5
+    },
     "games": [
       "Monster Hunter Generations Ultimate"
     ],
@@ -13008,7 +13632,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 8,
+    "starsByGame": {
+      "Monster Hunter World": 8
+    },
     "games": [
       "Monster Hunter World"
     ],
@@ -13104,7 +13731,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 7,
+    "starsByGame": {
+      "Monster Hunter Wilds": 7
+    },
     "games": [
       "Monster Hunter Wilds"
     ],
@@ -13196,7 +13826,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 5,
+    "starsByGame": {
+      "Monster Hunter World": 5
+    },
     "games": [
       "Monster Hunter World"
     ],
@@ -13276,7 +13909,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 7,
+    "starsByGame": {
+      "Monster Hunter Freedom Unite": 7
+    },
     "games": [
       "Monster Hunter Freedom Unite"
     ],
@@ -13372,7 +14008,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 8,
+    "starsByGame": {
+      "Monster Hunter Wilds": 8
+    },
     "games": [
       "Monster Hunter Wilds"
     ],
@@ -13458,6 +14097,9 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter 4 Ultimate": 5
+    },
     "games": [
       "Monster Hunter 4 Ultimate"
     ],
@@ -13543,7 +14185,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 5,
+    "starsByGame": {
+      "Monster Hunter World": 4
+    },
     "games": [
       "Monster Hunter World"
     ],
@@ -13636,6 +14281,12 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter World": 7,
+      "Monster Hunter 4 Ultimate": 5,
+      "Monster Hunter 3 Ultimate": 4,
+      "Monster Hunter Freedom Unite": 5
+    },
     "games": [
       "Monster Hunter World",
       "Monster Hunter 4 Ultimate",
@@ -13722,6 +14373,11 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 4,
+      "Monster Hunter 3 Ultimate": 5,
+      "Monster Hunter Freedom Unite": 5
+    },
     "games": [
       "Monster Hunter Generations Ultimate",
       "Monster Hunter 3 Ultimate",
@@ -13795,6 +14451,10 @@
       ]
     },
     "danger": 4,
+    "starsByGame": {
+      "Monster Hunter 4 Ultimate": 4,
+      "Monster Hunter Freedom Unite": 4
+    },
     "games": [
       "Monster Hunter 4 Ultimate",
       "Monster Hunter Freedom Unite"
@@ -13876,6 +14536,9 @@
       ]
     },
     "danger": 10,
+    "starsByGame": {
+      "Monster Hunter Rise": 10
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -13955,6 +14618,10 @@
       ]
     },
     "danger": 4,
+    "starsByGame": {
+      "Monster Hunter Rise": 4,
+      "Monster Hunter World": 3
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter World"
@@ -14029,6 +14696,10 @@
       ]
     },
     "danger": 4,
+    "starsByGame": {
+      "Monster Hunter 4 Ultimate": 4,
+      "Monster Hunter Freedom Unite": 4
+    },
     "games": [
       "Monster Hunter 4 Ultimate",
       "Monster Hunter Freedom Unite"
@@ -14109,6 +14780,10 @@
       ]
     },
     "danger": 3,
+    "starsByGame": {
+      "Monster Hunter 3 Ultimate": 3,
+      "Monster Hunter Portable 3rd": 3
+    },
     "games": [
       "Monster Hunter 3 Ultimate",
       "Monster Hunter Portable 3rd"
@@ -14182,6 +14857,9 @@
       ]
     },
     "danger": 7,
+    "starsByGame": {
+      "Monster Hunter Rise": 7
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -14276,7 +14954,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 5,
+    "starsByGame": {
+      "Monster Hunter Wilds": 3
+    },
     "games": [
       "Monster Hunter Wilds"
     ],
@@ -14355,6 +15036,10 @@
       ]
     },
     "danger": 3,
+    "starsByGame": {
+      "Monster Hunter 3 Ultimate": 3,
+      "Monster Hunter Portable 3rd": 3
+    },
     "games": [
       "Monster Hunter 3 Ultimate",
       "Monster Hunter Portable 3rd"
@@ -14442,7 +15127,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 5,
+    "starsByGame": {
+      "Monster Hunter World": 5
+    },
     "games": [
       "Monster Hunter World"
     ],
@@ -14521,7 +15209,11 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 8,
+    "starsByGame": {
+      "Monster Hunter World": 8,
+      "Monster Hunter 4 Ultimate": 8
+    },
     "games": [
       "Monster Hunter World",
       "Monster Hunter 4 Ultimate"
@@ -14603,6 +15295,13 @@
       ]
     },
     "danger": 8,
+    "starsByGame": {
+      "Monster Hunter Rise": 8,
+      "Monster Hunter World": 8,
+      "Monster Hunter Generations Ultimate": 6,
+      "Monster Hunter 4 Ultimate": 6,
+      "Monster Hunter Freedom Unite": 8
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter World",
@@ -14681,6 +15380,9 @@
       ]
     },
     "danger": 7,
+    "starsByGame": {
+      "Monster Hunter Rise": 7
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -14782,6 +15484,16 @@
       ]
     },
     "danger": 6,
+    "starsByGame": {
+      "Monster Hunter Wilds": 6,
+      "Monster Hunter Rise": 6,
+      "Monster Hunter World": 5,
+      "Monster Hunter Generations Ultimate": 5,
+      "Monster Hunter 4 Ultimate": 5,
+      "Monster Hunter 3 Ultimate": 4,
+      "Monster Hunter Portable 3rd": 6,
+      "Monster Hunter Freedom Unite": 6
+    },
     "games": [
       "Monster Hunter Wilds",
       "Monster Hunter Rise",
@@ -14898,6 +15610,16 @@
       ]
     },
     "danger": 4,
+    "starsByGame": {
+      "Monster Hunter Wilds": 5,
+      "Monster Hunter Rise": 4,
+      "Monster Hunter World": 4,
+      "Monster Hunter Generations Ultimate": 4,
+      "Monster Hunter 4 Ultimate": 4,
+      "Monster Hunter 3 Ultimate": 4,
+      "Monster Hunter Portable 3rd": 4,
+      "Monster Hunter Freedom Unite": 4
+    },
     "games": [
       "Monster Hunter Wilds",
       "Monster Hunter Rise",
@@ -14993,6 +15715,10 @@
       ]
     },
     "danger": 4,
+    "starsByGame": {
+      "Monster Hunter 4 Ultimate": 4,
+      "Monster Hunter Freedom Unite": 4
+    },
     "games": [
       "Monster Hunter 4 Ultimate",
       "Monster Hunter Freedom Unite"
@@ -15063,6 +15789,9 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 5
+    },
     "games": [
       "Monster Hunter Generations Ultimate"
     ],
@@ -15159,7 +15888,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 7,
+    "starsByGame": {
+      "Monster Hunter Wilds": 7
+    },
     "games": [
       "Monster Hunter Wilds"
     ],
@@ -15242,6 +15974,9 @@
       ]
     },
     "danger": 10,
+    "starsByGame": {
+      "Monster Hunter Rise": 10
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -15324,6 +16059,9 @@
       ]
     },
     "danger": 10,
+    "starsByGame": {
+      "Monster Hunter Rise": 10
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -15406,6 +16144,9 @@
       ]
     },
     "danger": 10,
+    "starsByGame": {
+      "Monster Hunter Rise": 10
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -15484,6 +16225,9 @@
       ]
     },
     "danger": 10,
+    "starsByGame": {
+      "Monster Hunter Rise": 10
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -15565,6 +16309,9 @@
       ]
     },
     "danger": 10,
+    "starsByGame": {
+      "Monster Hunter Rise": 10
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -15656,7 +16403,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 5,
+    "starsByGame": {
+      "Monster Hunter Wilds": 4
+    },
     "games": [
       "Monster Hunter Wilds"
     ],
@@ -15741,6 +16491,12 @@
       ]
     },
     "danger": 3,
+    "starsByGame": {
+      "Monster Hunter Rise": 3,
+      "Monster Hunter Generations Ultimate": 3,
+      "Monster Hunter 3 Ultimate": 3,
+      "Monster Hunter Portable 3rd": 3
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter Generations Ultimate",
@@ -15827,6 +16583,9 @@
       ]
     },
     "danger": 4,
+    "starsByGame": {
+      "Monster Hunter 4 Ultimate": 4
+    },
     "games": [
       "Monster Hunter 4 Ultimate"
     ],
@@ -15902,7 +16661,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 9,
+    "starsByGame": {
+      "Monster Hunter World": 9
+    },
     "games": [
       "Monster Hunter World"
     ],
@@ -15980,6 +16742,9 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter 3 Ultimate": 5
+    },
     "games": [
       "Monster Hunter 3 Ultimate"
     ],
@@ -16057,7 +16822,11 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 10,
+    "starsByGame": {
+      "Monster Hunter 4 Ultimate": 10,
+      "Monster Hunter Freedom Unite": 7
+    },
     "games": [
       "Monster Hunter 4 Ultimate",
       "Monster Hunter Freedom Unite"
@@ -16132,6 +16901,9 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 5
+    },
     "games": [
       "Monster Hunter Generations Ultimate"
     ],
@@ -16216,7 +16988,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 9,
+    "starsByGame": {
+      "Monster Hunter World": 9
+    },
     "games": [
       "Monster Hunter World"
     ],
@@ -16293,6 +17068,10 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter 3 Ultimate": 5,
+      "Monster Hunter Portable 3rd": 5
+    },
     "games": [
       "Monster Hunter 3 Ultimate",
       "Monster Hunter Portable 3rd"
@@ -16372,7 +17151,13 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 8,
+    "starsByGame": {
+      "Monster Hunter World": 8,
+      "Monster Hunter Generations Ultimate": 7,
+      "Monster Hunter 4 Ultimate": 8,
+      "Monster Hunter 3 Ultimate": 5
+    },
     "games": [
       "Monster Hunter World",
       "Monster Hunter Generations Ultimate",
@@ -16456,6 +17241,11 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter World": 8,
+      "Monster Hunter 4 Ultimate": 5,
+      "Monster Hunter Freedom Unite": 5
+    },
     "games": [
       "Monster Hunter World",
       "Monster Hunter 4 Ultimate",
@@ -16536,6 +17326,9 @@
       ]
     },
     "danger": 10,
+    "starsByGame": {
+      "Monster Hunter Rise": 10
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -16616,6 +17409,10 @@
       ]
     },
     "danger": 9,
+    "starsByGame": {
+      "Monster Hunter Rise": 9,
+      "Monster Hunter World": 8
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter World"
@@ -16687,6 +17484,10 @@
       ]
     },
     "danger": 3,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 3,
+      "Monster Hunter 4 Ultimate": 3
+    },
     "games": [
       "Monster Hunter Generations Ultimate",
       "Monster Hunter 4 Ultimate"
@@ -16761,6 +17562,10 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 5,
+      "Monster Hunter 4 Ultimate": 5
+    },
     "games": [
       "Monster Hunter Generations Ultimate",
       "Monster Hunter 4 Ultimate"
@@ -16857,6 +17662,11 @@
       ]
     },
     "danger": 7,
+    "starsByGame": {
+      "Monster Hunter Wilds": 6,
+      "Monster Hunter Rise": 7,
+      "Monster Hunter Generations Ultimate": 5
+    },
     "games": [
       "Monster Hunter Wilds",
       "Monster Hunter Rise",
@@ -16943,6 +17753,11 @@
       ]
     },
     "danger": 8,
+    "starsByGame": {
+      "Monster Hunter Rise": 8,
+      "Monster Hunter Generations Ultimate": 6,
+      "Monster Hunter 4 Ultimate": 6
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter Generations Ultimate",
@@ -17024,6 +17839,9 @@
       ]
     },
     "danger": 6,
+    "starsByGame": {
+      "Monster Hunter 3 Ultimate": 6
+    },
     "games": [
       "Monster Hunter 3 Ultimate"
     ],
@@ -17100,7 +17918,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 9,
+    "starsByGame": {
+      "Monster Hunter World": 9
+    },
     "games": [
       "Monster Hunter World"
     ],
@@ -17164,7 +17985,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 4,
+    "starsByGame": {
+      "Monster Hunter Freedom Unite": 4
+    },
     "games": [
       "Monster Hunter Freedom Unite"
     ],
@@ -17236,6 +18060,11 @@
       ]
     },
     "danger": 6,
+    "starsByGame": {
+      "Monster Hunter Rise": 6,
+      "Monster Hunter Generations Ultimate": 4,
+      "Monster Hunter Freedom Unite": 6
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter Generations Ultimate",
@@ -17317,7 +18146,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 8,
+    "starsByGame": {
+      "Monster Hunter World": 8
+    },
     "games": [
       "Monster Hunter World"
     ],
@@ -17389,6 +18221,9 @@
       ]
     },
     "danger": 4,
+    "starsByGame": {
+      "Monster Hunter 4 Ultimate": 4
+    },
     "games": [
       "Monster Hunter 4 Ultimate"
     ],
@@ -17470,6 +18305,15 @@
       ]
     },
     "danger": 9,
+    "starsByGame": {
+      "Monster Hunter Rise": 9,
+      "Monster Hunter World": 8,
+      "Monster Hunter Generations Ultimate": 6,
+      "Monster Hunter 4 Ultimate": 5,
+      "Monster Hunter 3 Ultimate": 5,
+      "Monster Hunter Portable 3rd": 9,
+      "Monster Hunter Freedom Unite": 9
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter World",
@@ -17554,6 +18398,9 @@
       ]
     },
     "danger": 6,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 6
+    },
     "games": [
       "Monster Hunter Generations Ultimate"
     ],
@@ -17627,6 +18474,9 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 5
+    },
     "games": [
       "Monster Hunter Generations Ultimate"
     ],
@@ -17707,6 +18557,9 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter Rise": 5
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -17790,6 +18643,9 @@
       ]
     },
     "danger": 6,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 6
+    },
     "games": [
       "Monster Hunter Generations Ultimate"
     ],
@@ -17870,6 +18726,10 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter 3 Ultimate": 5,
+      "Monster Hunter Portable 3rd": 5
+    },
     "games": [
       "Monster Hunter 3 Ultimate",
       "Monster Hunter Portable 3rd"
@@ -17939,6 +18799,9 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 5
+    },
     "games": [
       "Monster Hunter Generations Ultimate"
     ],
@@ -18024,6 +18887,11 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter World": 8,
+      "Monster Hunter 4 Ultimate": 5,
+      "Monster Hunter 3 Ultimate": 5
+    },
     "games": [
       "Monster Hunter World",
       "Monster Hunter 4 Ultimate",
@@ -18121,6 +18989,13 @@
       ]
     },
     "danger": 8,
+    "starsByGame": {
+      "Monster Hunter Rise": 8,
+      "Monster Hunter World": 8,
+      "Monster Hunter Generations Ultimate": 7,
+      "Monster Hunter 4 Ultimate": 6,
+      "Monster Hunter Freedom Unite": 8
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter World",
@@ -18195,7 +19070,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 4,
+    "starsByGame": {
+      "Monster Hunter Freedom Unite": 4
+    },
     "games": [
       "Monster Hunter Freedom Unite"
     ],
@@ -18267,6 +19145,9 @@
       ]
     },
     "danger": 2,
+    "starsByGame": {
+      "Monster Hunter Rise": 2
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -18336,6 +19217,10 @@
       ]
     },
     "danger": 3,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 3,
+      "Monster Hunter 4 Ultimate": 3
+    },
     "games": [
       "Monster Hunter Generations Ultimate",
       "Monster Hunter 4 Ultimate"
@@ -18417,6 +19302,9 @@
       ]
     },
     "danger": 10,
+    "starsByGame": {
+      "Monster Hunter Rise": 10
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -18495,6 +19383,9 @@
       ]
     },
     "danger": 6,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 6
+    },
     "games": [
       "Monster Hunter Generations Ultimate"
     ],
@@ -18567,6 +19458,9 @@
       ]
     },
     "danger": 4,
+    "starsByGame": {
+      "Monster Hunter 4 Ultimate": 4
+    },
     "games": [
       "Monster Hunter 4 Ultimate"
     ],
@@ -18637,6 +19531,9 @@
       ]
     },
     "danger": 4,
+    "starsByGame": {
+      "Monster Hunter 4 Ultimate": 4
+    },
     "games": [
       "Monster Hunter 4 Ultimate"
     ],
@@ -18711,6 +19608,14 @@
       ]
     },
     "danger": 7,
+    "starsByGame": {
+      "Monster Hunter Rise": 7,
+      "Monster Hunter World": 8,
+      "Monster Hunter Generations Ultimate": 5,
+      "Monster Hunter 4 Ultimate": 5,
+      "Monster Hunter Freedom Unite": 7,
+      "Monster Hunter Portable 3rd": 7
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter World",
@@ -18806,6 +19711,10 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter Rise": 5,
+      "Monster Hunter World": 4
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter World"
@@ -18886,7 +19795,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 4,
+    "starsByGame": {
+      "Monster Hunter World": 4
+    },
     "games": [
       "Monster Hunter World"
     ],
@@ -18969,6 +19881,12 @@
       ]
     },
     "danger": 7,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 7,
+      "Monster Hunter 4 Ultimate": 6,
+      "Monster Hunter Freedom Unite": 7,
+      "Monster Hunter Portable 3rd": 7
+    },
     "games": [
       "Monster Hunter Generations Ultimate",
       "Monster Hunter 4 Ultimate",
@@ -19061,6 +19979,12 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter World": 7,
+      "Monster Hunter Generations Ultimate": 5,
+      "Monster Hunter 3 Ultimate": 5,
+      "Monster Hunter Portable 3rd": 5
+    },
     "games": [
       "Monster Hunter World",
       "Monster Hunter Generations Ultimate",
@@ -19161,7 +20085,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 7,
+    "starsByGame": {
+      "Monster Hunter Wilds": 7
+    },
     "games": [
       "Monster Hunter Wilds"
     ],
@@ -19253,7 +20180,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 9,
+    "starsByGame": {
+      "Monster Hunter World": 9
+    },
     "games": [
       "Monster Hunter World"
     ],
@@ -19336,6 +20266,9 @@
       ]
     },
     "danger": 6,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 6
+    },
     "games": [
       "Monster Hunter Generations Ultimate"
     ],
@@ -19417,6 +20350,10 @@
       ]
     },
     "danger": 9,
+    "starsByGame": {
+      "Monster Hunter Rise": 9,
+      "Monster Hunter World": 9
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter World"
@@ -19485,6 +20422,11 @@
       ]
     },
     "danger": 3,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 3,
+      "Monster Hunter 4 Ultimate": 3,
+      "Monster Hunter Freedom Unite": 3
+    },
     "games": [
       "Monster Hunter Generations Ultimate",
       "Monster Hunter 4 Ultimate",
@@ -19555,7 +20497,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 5,
+    "starsByGame": {
+      "Monster Hunter Freedom Unite": 5
+    },
     "games": [
       "Monster Hunter Freedom Unite"
     ],
@@ -19637,6 +20582,9 @@
       ]
     },
     "danger": 9,
+    "starsByGame": {
+      "Monster Hunter Rise": 9
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -19722,7 +20670,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 8,
+    "starsByGame": {
+      "Monster Hunter World": 8
+    },
     "games": [
       "Monster Hunter World"
     ],
@@ -19793,6 +20744,12 @@
       ]
     },
     "danger": 4,
+    "starsByGame": {
+      "Monster Hunter Rise": 4,
+      "Monster Hunter Generations Ultimate": 4,
+      "Monster Hunter 3 Ultimate": 4,
+      "Monster Hunter Portable 3rd": 4
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter Generations Ultimate",
@@ -19878,6 +20835,9 @@
       ]
     },
     "danger": 6,
+    "starsByGame": {
+      "Monster Hunter 4 Ultimate": 6
+    },
     "games": [
       "Monster Hunter 4 Ultimate"
     ],
@@ -19952,6 +20912,10 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter 4 Ultimate": 5,
+      "Monster Hunter Freedom Unite": 5
+    },
     "games": [
       "Monster Hunter 4 Ultimate",
       "Monster Hunter Freedom Unite"
@@ -20032,6 +20996,9 @@
       ]
     },
     "danger": 9,
+    "starsByGame": {
+      "Monster Hunter Rise": 9
+    },
     "games": [
       "Monster Hunter Rise"
     ],
@@ -20122,7 +21089,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 9,
+    "starsByGame": {
+      "Monster Hunter World": 9
+    },
     "games": [
       "Monster Hunter World"
     ],
@@ -20214,7 +21184,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 6,
+    "starsByGame": {
+      "Monster Hunter Wilds": 6
+    },
     "games": [
       "Monster Hunter Wilds"
     ],
@@ -20297,7 +21270,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 7,
+    "starsByGame": {
+      "Monster Hunter Freedom Unite": 7
+    },
     "games": [
       "Monster Hunter Freedom Unite"
     ],
@@ -20367,6 +21343,12 @@
       ]
     },
     "danger": 5,
+    "starsByGame": {
+      "Monster Hunter World": 8,
+      "Monster Hunter Generations Ultimate": 5,
+      "Monster Hunter 4 Ultimate": 5,
+      "Monster Hunter Freedom Unite": 5
+    },
     "games": [
       "Monster Hunter World",
       "Monster Hunter Generations Ultimate",
@@ -20465,6 +21447,12 @@
       ]
     },
     "danger": 3,
+    "starsByGame": {
+      "Monster Hunter Wilds": 4,
+      "Monster Hunter Generations Ultimate": 3,
+      "Monster Hunter 4 Ultimate": 3,
+      "Monster Hunter Freedom Unite": 3
+    },
     "games": [
       "Monster Hunter Wilds",
       "Monster Hunter Generations Ultimate",
@@ -20548,6 +21536,10 @@
       ]
     },
     "danger": 4,
+    "starsByGame": {
+      "Monster Hunter Generations Ultimate": 4,
+      "Monster Hunter 4 Ultimate": 4
+    },
     "games": [
       "Monster Hunter Generations Ultimate",
       "Monster Hunter 4 Ultimate"
@@ -20632,6 +21624,14 @@
       ]
     },
     "danger": 6,
+    "starsByGame": {
+      "Monster Hunter Rise": 6,
+      "Monster Hunter World": 8,
+      "Monster Hunter Generations Ultimate": 5,
+      "Monster Hunter 4 Ultimate": 5,
+      "Monster Hunter 3 Ultimate": 5,
+      "Monster Hunter Portable 3rd": 6
+    },
     "games": [
       "Monster Hunter Rise",
       "Monster Hunter World",
@@ -20736,7 +21736,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 8,
+    "starsByGame": {
+      "Monster Hunter Wilds": 8
+    },
     "games": [
       "Monster Hunter Wilds"
     ],
@@ -20829,7 +21832,10 @@
         }
       ]
     },
-    "danger": null,
+    "danger": 7,
+    "starsByGame": {
+      "Monster Hunter World": 6
+    },
     "games": [
       "Monster Hunter World"
     ],

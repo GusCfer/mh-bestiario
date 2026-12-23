@@ -54,6 +54,11 @@ export async function fetchMonsters() {
             games: Array.from(
               new Set([...(fallback.games || []), ...(remote.games || [])])
             ),
+            starsByGame: {
+              ...(fallback.starsByGame || {}),
+              ...(remote.starsByGame || {}),
+            },
+            danger: remote.danger || fallback.danger || null,
             hitzones: remote.hitzones || fallback.hitzones || null,
             summaryEn: remote.summaryEn || fallback.summaryEn || '',
             loreEn: remote.loreEn || fallback.loreEn || '',

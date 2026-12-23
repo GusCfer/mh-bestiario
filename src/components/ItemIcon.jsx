@@ -180,13 +180,14 @@ function renderIconPath(type, fill, stroke) {
 
 export default function ItemIcon({ icon, size = 24, className = '' }) {
   const type = icon?.type || 'material';
-  const palette = COLOR_PALETTE[icon?.color] || COLOR_PALETTE.brown;
+  const palette = COLOR_PALETTE[icon?.color] || COLOR_PALETTE.yellow;
 
   return (
     <svg
       width={size}
       height={size}
       viewBox="0 0 24 24"
+      style={{ width: size, height: size, minWidth: size, minHeight: size }}
       className={`mh-item-svg-icon ${className}`}
       aria-hidden="true"
     >

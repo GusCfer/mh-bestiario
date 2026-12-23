@@ -9,6 +9,7 @@ export const GAME_DATA_SLUGS = {
 
 export const SUPPORTED_DATA_GAMES = Object.keys(GAME_DATA_SLUGS);
 
+const DATA_VERSION = 'v3';
 const gameCache = new Map();
 const pendingPromises = new Map();
 let physiologyCache = null;
@@ -18,7 +19,7 @@ export async function loadPhysiologyData() {
   if (physiologyCache) return physiologyCache;
   if (physiologyPromise) return physiologyPromise;
 
-  physiologyPromise = fetch('/data/monster-physiology.json')
+  physiologyPromise = fetch(`/data/monster-physiology.json?${DATA_VERSION}`)
     .then((res) => {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return res.json();
@@ -52,7 +53,7 @@ export async function loadGameData(gameName) {
     return pendingPromises.get(slug);
   }
 
-  const promise = fetch(`/data/games/${slug}.json`)
+  const promise = fetch(`/data/games/${slug}.json?${DATA_VERSION}`)
     .then((res) => {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return res.json();

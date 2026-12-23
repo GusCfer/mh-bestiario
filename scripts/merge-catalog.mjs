@@ -263,6 +263,98 @@ for (let i = 1; i <= 4; i++) {
 
 const VALID_ELEMENTS = ['fire', 'water', 'thunder', 'ice', 'dragon'];
 
+// Load per-game quest stars from public/data/games/*.json if available
+const GAME_JSON_FILES = {
+  'Monster Hunter Wilds': 'wilds.json',
+  'Monster Hunter World': 'world.json',
+  'Monster Hunter Rise': 'rise.json',
+  'Monster Hunter Generations Ultimate': 'mhgu.json',
+  'Monster Hunter 4 Ultimate': 'mh4u.json',
+  'Monster Hunter Portable 3rd': 'mhp3rd.json',
+};
+const questStarsByGame = {};
+for (const [gName, fname] of Object.entries(GAME_JSON_FILES)) {
+  try {
+    const d = JSON.parse(
+      await fs.readFile(path.resolve('public/data/games', fname), 'utf8')
+    );
+    questStarsByGame[gName] = d.monsters || {};
+  } catch {}
+}
+
+const WILDS_STARS = {
+  'zoh-shia': 8,
+  arkveld: 8,
+  'guardian-arkveld': 7,
+  'jin-dahaad': 7,
+  'gore-magala': 7,
+  'rey-dau': 7,
+  'uth-duna': 7,
+  'nu-udra': 7,
+  'omega-planetes': 8,
+  'guardian-rathalos': 6,
+  'guardian-ebony-odogaron': 6,
+  'guardian-fulgur-anjanath': 6,
+  'guardian-doshaguma': 6,
+  rathalos: 6,
+  gravios: 6,
+  'xu-wu': 6,
+  seregios: 6,
+  lagiacrus: 6,
+  mizutsune: 6,
+  blangonga: 5,
+  ajarakan: 5,
+  doshaguma: 5,
+  hirabami: 5,
+  rathian: 5,
+  'nerscylla': 5,
+  balahara: 4,
+  rompopolo: 4,
+  'lala-barina': 4,
+  'yian-kut-ku': 4,
+  gypceros: 4,
+  congalala: 4,
+  quematrice: 3,
+  chatacabra: 3,
+};
+
+function deriveQuestStar(gameName, monsterId, quests, speciesEn) {
+  if (gameName === 'Monster Hunter Wilds') {
+    return WILDS_STARS[monsterId] || 5;
+  }
+  if (!Array.isArray(quests) || quests.length === 0) return null;
+  const lrNums = [];
+  const hrNums = [];
+  const mrNums = [];
+  for (const q of quests) {
+    const matches = [...String(q.stars || '').matchAll(/(\d+)/g)].map((x) =>
+      parseInt(x[1], 10)
+    );
+    const val = matches.length ? matches[matches.length - 1] : NaN;
+    if (val < 1 || val > 10) continue;
+    const rk = (q.rank || '').toUpperCase();
+    if (rk.includes('LR')) lrNums.push(val);
+    else if (rk.includes('HR')) hrNums.push(val);
+    else if (rk.includes('MR') || rk.includes('G')) mrNums.push(val);
+    else lrNums.push(val);
+  }
+  if (lrNums.length) {
+    // Use median-high LR star so Rathalos gets 5★ (not 1★ from wandering in an egg quest) and Great Jagras gets 2★
+    lrNums.sort((a, b) => a - b);
+    return lrNums[Math.floor(lrNums.length * 0.65)];
+  }
+  if (hrNums.length) {
+    hrNums.sort((a, b) => a - b);
+    return hrNums[Math.floor(hrNums.length * 0.5)];
+  }
+  if (mrNums.length) {
+    // MHW Iceborne MR 1★–6★ maps cleanly to high threat (6★–9★) for endgame monsters
+    const mStar = Math.max(...mrNums);
+    return speciesEn === 'Elder Dragon' ? Math.min(9, mStar + 3) : Math.min(8, mStar + 2);
+  }
+  return null;
+}
+
 // All 40 canonical large monsters of Monster Hunter Portable 3rd
 const MHP3RD_MONSTERS = new Set([
   'great jaggi',
@@ -390,6 +482,35 @@ const finalCatalog = rawMonsters.map((m) => {
     }
   }
 
+  // Compute star rating per game (1★ to 10★) from CrimsonNynja per-game danger, quest stars, or monster danger
+  const starsByGame = {};
+  const crimsonGames = crimson?.games || [];
+  const speciesDefaultStar =
+    m.speciesEn === 'Elder Dragon'
+      ? 7
+      : m.speciesEn === 'Bird Wyvern'
+        ? 3
+        : m.speciesEn === 'Amphibian' || m.speciesEn === 'Carapaceon'
+          ? 4
+          : 5;
+
+  for (const g of gamesList) {
+    const cg = crimsonGames.find((x) => x.game === g);
+    const parsedDanger = cg?.danger ? parseInt(cg.danger, 10) : NaN;
+    if (!Number.isNaN(parsedDanger) && parsedDanger > 0) {
+      starsByGame[g] = parsedDanger;
+    } else {
+      const qStar = deriveQuestStar(g, m.id, questStarsByGame[g]?.[m.id]?.quests, m.speciesEn);
+      if (qStar) {
+        starsByGame[g] = qStar;
+      } else if (m.danger) {
+        starsByGame[g] = m.danger;
+      } else {
+        starsByGame[g] = speciesDefaultStar;
+      }
+    }
+  }
+
   return {
     id: m.id,
     name: m.name,
@@ -402,7 +523,8 @@ const finalCatalog = rawMonsters.map((m) => {
     statusWeaknesses,
     resistances: m.resistances || [],
     hitzones,
-    danger: m.danger,
+    danger: m.danger || Math.max(...Object.values(starsByGame), speciesDefaultStar),
+    starsByGame,
     games: gamesList,
     habitatsPt:
       Array.isArray(loc.habitats) && loc.habitats.length > 0

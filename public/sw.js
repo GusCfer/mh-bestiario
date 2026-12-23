@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mh-bestiario-v1';
+const CACHE_NAME = 'mh-bestiario-v3';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -33,13 +33,18 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-  // Only cache same-origin app assets; let Firebase & external images go directly to network
   if (url.origin !== self.location.origin) return;
 
+  // Always network-first; never serve stale cached JSON from old versions
   event.respondWith(
     fetch(request)
       .then((response) => {
-        if (response && response.status === 200 && response.type === 'basic') {
+        if (
+          response &&
+          response.status === 200 &&
+          response.type === 'basic' &&
+          !url.pathname.startsWith('/data/')
+        ) {
           const copy = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
         }
