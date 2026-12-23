@@ -1,0 +1,624 @@
+{
+  "rust-duramboros": {
+    "title": "Colosso das Dunas",
+    "summary": "Uma subespécie avermelhada de Duramboros adaptada à vida árida, portando uma cauda em forma de machado que espalha nuvens de areia e lama a cada golpe. Apesar do calor escaldante do deserto, essa criatura permanece ativa por longos períodos sem demonstrar fadiga.",
+    "lore": "Ao contrário de seu primo florestal que abriga musgo nas costas, o Rust Duramboros apresenta uma carapaça oxidada e ressecada pela constante exposição às tempestades de areia das Planícies Arenosas. Sua corcova dorsal atua como um reservatório de gordura e água, permitindo que atravesse regiões inóspitas enquanto se alimenta de cactos rígidos e madeira petrificada. Quando ameaçado, gira seu corpo colossal como um pião para arremessar-se pelo ar e esmagar predadores com o impacto brutal da cauda.",
+    "tips": "Explore sua fraqueza principal à Água e secundária ao Gelo, aproveitando o momento logo após seus giros para derrubá-lo atacando as patas. Quando cair, concentre os golpes nas corcovas dorsais expostas e leve itens para remover o estado de Lama.",
+    "habitats": [
+      "Planícies Arenosas"
+    ]
+  },
+  "rusted-kushala-daora": {
+    "title": "Dragão do Aço Oxidado",
+    "summary": "Um Kushala Daora à beira da muda cuja carapaça metálica enferrujou por completo, tornando-o extremamente irritadiço e imprevisível. Seu desconforto físico constante o leva a investir com fúria implacável contra qualquer intruso em seu território.",
+    "lore": "Periodicamente, os Kushala Daora precisam trocar sua pele metálica para manter o brilho prateado e a flexibilidade do exoesqueleto. Durante o período que antecede a muda, o metal oxida e enrijece, causando dor incessante e levando o Dragão Ancião a se isolar em picos montanhosos ou fortalezas antigas para raspar as escamas velhas contra rochas. Nessa condição, ele recorre mais a investidas físicas ferozes e vendavais caóticos do que ao voo prolongado, representando um perigo extremo para cidades próximas.",
+    "tips": "Suas escamas oxidadas são ainda mais duras que o normal, fazendo armas com pouca afiação ricochetearem facilmente; priorize armas de Água ou Dragão. Veneno e quebra de chifres ajudam a suprimir sua barreira de vento negro e abrir brechas seguras.",
+    "habitats": [
+      "Picos Árticos",
+      "Fortaleza",
+      "Dunas"
+    ]
+  },
+  "rustrazor-ceanataur": {
+    "title": "Lâmina da Ferrugem",
+    "summary": "Um Deviant temível que combina pinças gigantescas com a concha de um Gravios ou Glavenus nas costas para aniquilar qualquer adversário. Da carapaça de Gravios dispara jatos de água de altíssima pressão que perfuram a rocha, enquanto afia suas garras na cauda de Glavenus para cortar aço com facilidade.",
+    "lore": "Considerado uma das variantes mais mortais entre os Carapaceons, o Rustrazor Ceanataur exige autorização especial da Guilda para ser caçado devido à sua astúcia e agressividade extremas. Ao longo da vida, ele coleta crânios e vestígios de monstros de topo de cadeia para usar como armadura móvel, alternando entre estilos de combate defensivos e ofensivos conforme a carapaça equipada. Suas garras avermelhadas e alongadas são mantidas constantemente afiadas, capazes de desferir cortes amplos que rasgam armaduras reforçadas.",
+    "tips": "Ataque com armas de Raio ou Fogo e fique atento à troca de concha, pois ela altera completamente seu padrão de golpes. Leve itens para estancar Sangramento, anular Redução de Defesa e esquive lateralmente dos jatos de água pressurizados.",
+    "habitats": [
+      "Fossa Vulcânica",
+      "Floresta Inundada",
+      "Pântano"
+    ]
+  },
+  "safi-jiiva": {
+    "title": "Dragão Vermelho",
+    "summary": "A forma adulta e plenamente desenvolvida do Xeno'jiiva, envolta em escamas escarlates que brilham com bioenergia pura. Capaz de drenar a energia vital do próprio solo para se regenerar, esse Dragão Ancião altera profundamente o ecossistema ao seu redor.",
+    "lore": "Após sucessivas mudas nas profundezas do Vale Isolado, o antigo casulo translúcido dá lugar a um dragão majestoso e aterrador, temido pela Comissão de Pesquisa como um ser capaz de rivalizar com os Dragões Negros das lendas. O Safi'jiiva converte o terreno em ninhos saturados de bioenergia, absorvendo os veios da terra sempre que sofre danos severos até exaurir completamente cada camada do vale. Quando encurralado, libera a Safira do Imperador, uma explosão cataclísmica de energia pura que incinera tudo que não estiver abrigado atrás de rochas sólidas.",
+    "tips": "Todos os elementos funcionam bem contra ele, com destaque para Dragão e Selo Ancião para drenar sua energia mais rapidamente. Concentre ataques nas partes específicas para enfraquecê-lo e corra imediatamente para trás das rochas quando ele subir aos céus para conjurar a Safira do Imperador.",
+    "habitats": [
+      "Vale Isolado"
+    ]
+  },
+  "sand-barioth": {
+    "title": "Presa do Vendaval Árido",
+    "summary": "Uma subespécie de Barioth que habita as Planícies Arenosas, ostentando carapaça amarelada com tons avermelhados e presas que reluzem em azul profundo. Seu sopro é poderoso o suficiente para gerar tornados de areia, nos quais ele surfa em alta velocidade para emboscar suas presas.",
+    "lore": "Tendo migrado das tundras gélidas para desertos escaldantes, o Sand Barioth desenvolveu adaptações notáveis para prosperar em climas áridos. Em vez de deslizar no gelo, utiliza os esporões curvos nas asas para se ancorar na areia fofa e impulsionar ataques acrobáticos a partir dos redemoinhos que conjura. Sua agilidade impecável e a visão aguçada no meio de tempestades de areia fazem dele um predador de topo temido tanto por herbívoros quanto por caçadores veteranos.",
+    "tips": "Use armas de Gelo para infligir dano máximo e priorize quebrar os espinhos de suas asas o quanto antes. Sem o apoio firme nas asas, o Sand Barioth derrapa após os saltos e abre grandes janelas de contra-ataque.",
+    "habitats": [
+      "Planícies Arenosas"
+    ]
+  },
+  "savage-deviljho": {
+    "title": "Devorador Insaciável",
+    "summary": "Uma variante mutante do Deviljho levada à loucura absoluta por uma fome que jamais pode ser saciada. Constantemente envolto em energia dracônica furiosa, ele avança cegamente para devorar qualquer criatura que cruze seu caminho.",
+    "lore": "Quando um Deviljho envelhece ou sobrevive a períodos extremos de escassez, seu metabolismo já voraz entra em colapso metabólico, fazendo com que a energia do elemento Dragão transborde de sua cabeça e costas em nuvens negro-rubras permanentes. Movido apenas por um apetite frenético, o Savage Deviljho é conhecido por dizimar cadeias alimentares inteiras e encarar Dragões Anciões sem hesitação. A Guilda classifica sua aparição como emergência imediata, pois sua presença desestabiliza ecossistemas inteiros em questão de dias.",
+    "tips": "Explore suas fraquezas a Dragão e Raio, mirando no peito inchado quando ele estiver enfurecido para causar derrubadas massivas. Leve Sementes de Adamante para curar Redução de Defesa, Frutas Nulas contra Praga de Dragão e aproveite contra-ataques durante suas investidas frontais.",
+    "habitats": [
+      "Terras Guias",
+      "Fenda do Ancião",
+      "Vale Putrefato"
+    ]
+  },
+  "scarred-yian-garuga": {
+    "title": "Lobo Negro Cicatrizado",
+    "summary": "Um Yian Garuga temperado em batalhas brutais, sobrevivente de combates mortais que lhe deixaram cicatrizes profundas na cabeça e um olho cego. Sua experiência o tornou ainda mais astuto, impiedoso e capaz de disparar rajadas consecutivas de bolas de fogo.",
+    "lore": "Diferente dos espécimes comuns que já possuem temperamento explosivo, o Scarred Yian Garuga é um veterano endurecido por confrontos contra predadores muito maiores que ele. Cada cicatriz em seu rosto e orelha rasgada testemunha uma luta da qual saiu vitorioso, aprimorando seus reflexos e sua resistência física. Ele combina mergulhos erráticos, bicadas velozes e uma cauda venenosa com barrages flamejantes contínuas que mantêm até os caçadores mais experientes constantemente na defensiva.",
+    "tips": "Sua principal fraqueza é o elemento Água; leve Antídotos ou Medicamentos Herbais para neutralizar o veneno de sua cauda. Fique atento às sequências múltiplas de bolas de fogo no ar e aproveite o breve recuo após seu pouso forçado para atingir a cabeça.",
+    "habitats": [
+      "Terras Guias",
+      "Floresta Ancestral",
+      "Floresta Primordial"
+    ]
+  },
+  "scorned-magnamalo": {
+    "title": "Fera do Rancor Eterno",
+    "summary": "Uma variante distorcida e malevolente de Magnamalo consumida pelo ódio, permanentemente envolta em Fogo Infernal. Dotado de placas de armadura ainda mais resistentes e lâminas nos antebraços descomunais, é capaz de condensar o Fogo Infernal em cortes devastadores.",
+    "lore": "Relatos da Guilda indicam que um Magnamalo que tem seus chifres quebrados em disputas territoriais perde a capacidade de atrair parceiras, mergulhando em uma espiral de rancor que altera até mesmo sua fisiologia. Para compensar o chifre partido, o Scorned Magnamalo intensifica brutalmente a combustão dos gases produzidos pelos ossos que devora, tingindo seu Fogo Infernal com tonalidades escarlates aterradoras. Ele patrulha campos de batalha abandonados como um espectro vingativo, dilacerando qualquer presa que ouse invadir seu domínio.",
+    "tips": "Armas de Água e Raio são as mais eficazes; golpeie as partes cobertas por Fogo Infernal para detoná-lo e derrubar a fera. Quando ele entrar no estado de ira escarlate, redobre o cuidado com os cortes de lâmina de longo alcance e use Deslize de Cabinseto para remover a Praga de Fogo Infernal.",
+    "habitats": [
+      "Cidadela",
+      "Ruínas do Santuário",
+      "Cavernas de Lava"
+    ]
+  },
+  "seething-bazelgeuse": {
+    "title": "Bombardeiro Incandescente",
+    "summary": "Uma variante de Bazelgeuse cujo corpo parece arder em brasas prestes a entrar em massa crítica a qualquer instante. Suas escamas explosivas atingem temperaturas extremas e brilham num tom azul-pálido letal, capazes de calcinar a terra com detonações de força avassaladora.",
+    "lore": "Habituado a regiões vulcanicamente ativas e ricas em minerais energéticos, o Seething Bazelgeuse acumula fluidos voláteis muito mais concentrados do que a espécie padrão. Em combate, suas glândulas superaquecem até que todo o pescoço e a cauda irradiem um brilho arroxeado incandescente, indicando seu estado crítico. Quando atinge o ápice da pressão térmica, alça voo para despejar um tapete de bombas antes de mergulhar em uma explosão colossal capaz de devastar toda a arena.",
+    "tips": "O elemento Gelo é sua maior fraqueza, seguido por Raio; concentre ataques na cabeça e na cauda superaquecidas para forçar uma queda e dissipar o estado crítico. Mantenha distância das escamas roxas no chão, pois elas possuem um raio de detonação muito maior que o comum.",
+    "habitats": [
+      "Fenda do Ancião",
+      "Cavernas de Lava",
+      "Terras Guias"
+    ]
+  },
+  "seltas": {
+    "title": "Ferrão Alado",
+    "summary": "Um Neopteron de porte médio que utiliza manobras aéreas velozes para atacar invasores em solo. Além de investir com seu chifre afiado, armazena um líquido corrosivo no abdômen em forma de ferrão, disparando-o à distância para enfraquecer as defesas de suas presas.",
+    "lore": "Os Seltas são os machos de uma espécie marcada por extremo dimorfismo sexual, compensando seu tamanho modesto com agilidade excepcional e asas poderosas. Quando livres, patrulham florestas e estepes em busca de pequenos insetos e néctar, mas estão biologicamente condicionados a obedecer aos feromônios emitidos pela Seltas Queen. Uma vez atraídos por uma rainha, tornam-se servos devotos que a transportam em combate e chegam a sacrificar a própria vida para protegê-la ou alimentá-la.",
+    "tips": "Use armas de Raio ou Fogo e derrube-o do ar com Bombas de Luz ou ataques verticais para expor seu chifre frágil. Caso seja atingido pelo jato ácido, utilize Sementes de Adamante para restaurar sua defesa.",
+    "habitats": [
+      "Estepe Ancestral",
+      "Floresta Primordial",
+      "Fossa Submersa"
+    ]
+  },
+  "seltas-queen": {
+    "title": "Couraça Soberana",
+    "summary": "Incapaz de voar por conta própria, essa fêmea Neopteron sem asas libera feromônios potentes para subjugar machos Seltas e usá-los como lacaios. Sua carapaça espessa protege o abdômen sensível e a mandíbula secretora de muco, transformando-a em um verdadeiro tanque vivo.",
+    "lore": "Verdadeira fortaleza ambulante entre os insetos gigantes, a Seltas Queen domina seu território por meio da força bruta e da manipulação química. Quando um Seltas macho responde ao seu chamado, ela o acopla sobre o dorso, combinando o próprio poderio blindado com a propulsão aérea e os disparos ácidos do parceiro. Se ficar faminta ou gravemente ferida durante a batalha, não hesita em devorar o próprio Seltas para recuperar o vigor, convocando outro servo logo em seguida.",
+    "tips": "Ataque com armas de Fogo ou Gelo, mirando na cabeça e nas patas; abater ou atordoar o Seltas acoplado impede seus ataques combinados devastadores. Leve Desodorantes contra o fedor dos feromônios e Frutas Nulas para lidar com a Praga de Água.",
+    "habitats": [
+      "Floresta Primordial",
+      "Fossa Submersa",
+      "Estepe Ancestral"
+    ]
+  },
+  "seregios": {
+    "title": "Serpe das Mil Lâminas",
+    "summary": "Serpes voadoras muito territoriais, conhecidas por suas escamas afiadas como lâminas que cobrem o corpo todo. Com mobilidade aérea veloz e patas traseiras poderosas, o Seregios dispara suas próprias escamas cortantes em combate para dilacerar presas e provocar sangramento intenso.",
+    "lore": "Nômades agressivos que raramente toleram rivais nos céus, os Seregios são temidos pela capacidade singular de eriçar e lançar suas escamas queratinosas, que se partem em estilhaços microscópicos ao atingir o alvo. Historicamente, grandes migrações dessa espécie foram desencadeadas quando predadores de nível extremo invadiram seus habitats originais, forçando bandos inteiros a expulsar outros monstros de seus territórios. Sua anatomia zigodáctila nas garras permite agarrar presas em pleno voo com precisão cirúrgica.",
+    "tips": "Cuidado com os ataques de flanco e com seus ferozes golpes de patas traseiras, que frequentemente seguem o lançamento de escamas cortantes. Quebrar a cabeça e a cauda reduz a quantidade de escamas disparadas; abuse do elemento Raio e cure o Sangramento agachando-se por alguns instantes ou consumindo Bifes Bem Passados.",
+    "habitats": [
+      "Planícies Zéfiras",
+      "Ruínas de Serperia"
+    ]
+  },
+  "shagaru-magala": {
+    "title": "Dragão da Luz Celestial",
+    "summary": "A forma adulta e reluzente que o Gore Magala assume ao completar sua muda, revestida por escamas douradas e asas majestosas capazes de envolver todo o corpo. Registros antigos narram que um único espécime espalhou suas escamas sombrias sobre uma montanha inteira, aniquilando toda a vida na região.",
+    "lore": "Quando um Gore Magala atinge a maturidade no alto de picos isolados como o Santuário, ele rompe a casca negra e desperta como o divino e catastrófico Shagaru Magala. Diferente de sua fase juvenil cega, seus olhos dourados abrem-se por completo, e sua dispersão do Vírus Frenético torna-se deliberada e massiva, impedindo que outros Gore Magala na região completem a própria muda. Na cultura popular, sua aparição é temida como o presságio da Roda do Céu, capaz de enlouquecer ecossistemas inteiros em poucos dias.",
+    "tips": "Explore suas fraquezas a Dragão e Fogo mirando na cabeça e nas asas-braços; mantenha-se agressivo ao contrair o Vírus Frenético para superá-lo e ganhar afinidade extra. Fique sempre atento aos pilares explosivos de energia que irrompem aleatoriamente do solo durante sua fúria.",
+    "habitats": [
+      "Santuário",
+      "Cidadela",
+      "Ruínas do Santuário"
+    ]
+  },
+  "shah-dalamadur": {
+    "title": "Serpente do Fim dos Tempos",
+    "summary": "Uma subespécie colosal de Dalamadur facilmente reconhecida pelos espinhos rubros e incandescentes que percorrem seu dorso. Outrora considerado apenas uma figura mítica, seus avistamentos recentes são temidos por estudiosos como um presságio de catástrofes iminentes.",
+    "lore": "Na verdade um Dalamadur recém-saído de uma muda ancestral, o Shah Dalamadur apresenta escamas que alternam entre um brilho escarlate escaldante e um endurecimento escuro conforme resfriam ao contato com o ar. Seu corpo gigantesco serpenteia por cordilheiras inteiras, demolindo picos rochosos com o simples movimento de seus anéis musculares. Enquanto suas escamas ainda pulsam com calor interno, ele canaliza torrentes de energia azulada e chuvas de meteoros ardentes capazes de reduzir montanhas a cinzas.",
+    "tips": "Armas de Dragão são as mais eficientes, seguidas por Raio e Gelo; observe a cor de suas partes corporais, pois regiões incandescentes ficam mais macias, mas causam dano térmico ao toque. Utilize o mergulho de emergência para escapar de seu feixe varredor e escale seu corpo quando ele se enrolar no penhasco.",
+    "habitats": [
+      "Penhasco Lança-Ponta"
+    ]
+  },
+  "shara-ishvalda": {
+    "title": "Dragão do Canto Telúrico",
+    "summary": "Um misterioso Dragão Ancião capaz de manipular a própria crosta terrestre por meio de vibrações intensas emanadas das pontas de suas asas. Oculto inicialmente sob uma couraça de rochas, ele revela uma forma esguia e perturbadora que desfaz o solo sob os pés dos caçadores.",
+    "lore": "Conhecido inicialmente nas pesquisas da Comissão como o Ancião Perpétuo, o Shara Ishvalda é a fonte do misterioso canto subterrâneo que desorientou Dragões Anciões por todo o Novo Mundo. Ele reveste o próprio corpo com placas maciças de pedra coladas por vibrações sonoras de baixa frequência, quebrando essa armadura apenas quando acuado. Em sua verdadeira forma, suas asas se abrem como dedos longos e esqueléticos que disparam feixes de pressão acústica capazes de liquefazer a rocha sólida em areia movediça instantânea.",
+    "tips": "Na primeira fase, use ataques contundentes ou explosivos e arremesse-o contra as paredes rochosas para destruir sua armadura de pedra; na segunda fase, explore sua fraqueza ao Gelo. Equipe a habilidade Mobilidade em Terreno para não ficar preso na areia vibrante e quebre a cabeça duas vezes para obter placas raras.",
+    "habitats": [
+      "Ilha da Origem"
+    ]
+  },
+  "shen-gaoren": {
+    "title": "Fortaleza Ambulante",
+    "summary": "Um Carapaceon de proporções monumentais que carrega nas costas o crânio gigantesco de um Lao-Shan Lung. Nômade e ferozmente territorial, avança com passadas estrondosas que obrigam fortalezas e cidades inteiras a entrarem em alerta máximo.",
+    "lore": "Elevando-se acima das muralhas de defesa como uma torre viva, o Shen Gaoren é uma das criaturas não dracônicas mais imponentes catalogadas pela Guilda. Ele utiliza o crânio colossal de um Dragão Ancião morto tanto como escudo impenetrável quanto como câmara para disparar projéteis de ácido altamente corrosivo. Embora não ataque assentamentos por pura malícia, sua rota migratória inevitavelmente atravessa regiões povoadas, exigindo operações de cerco coordenadas para desviá-lo ou abatê-lo antes que derrube as muralhas.",
+    "tips": "Use armas de Dragão ou Fogo e concentre os ataques nas quatro pernas longas até deixá-las avermelhadas para derrubar o gigante. Quando o corpo cair próximo ao chão, ataque a face vulnerável sob o crânio e aproveite o Mata-Dragões quando ele se aproximar da muralha.",
+    "habitats": [
+      "Fortaleza",
+      "Muralha da Cidade"
+    ]
+  },
+  "shogun-ceanataur": {
+    "title": "Foice da Carapaça Azul",
+    "summary": "Um grande Carapaceon encontrado em vulcões e florestas alagadas, armado com garras longas que permanecem dobradas até se abrirem em lâminas aterradoras quando enfurecido. Assim como o Daimyo Hermitaur, utiliza crânios de serpes como concha, chegando a disparar jatos de água de alta pressão por eles.",
+    "lore": "Mais agressivo e cortante que seu primo do deserto, o Shogun Ceanataur escala tetos de cavernas vulcânicas com facilidade para emboscar presas desavisadas de cima. Suas garras azuladas crescem e se afiam continuamente, podendo estender-se subitamente durante a fúria para dobrar seu alcance e causar hemorragias graves. A espécie é famosa por disputar crânios de Gravios e conchas gigantescas no subsolo, substituindo imediatamente sua armadura dorsal sempre que ela é destruída em batalha.",
+    "tips": "Armas de Raio e Fogo são ideais para enfrentar essa criatura; quebrar sua concha reduz suas opções ofensivas, mas atenção, pois ele fugirá para buscar outra. Mantenha carne ou itens de cura de Sangramento prontos e use Bombas Sônicas quando ele se enterrar no solo.",
+    "habitats": [
+      "Cavernas de Lava",
+      "Floresta Inundada",
+      "Vulcão"
+    ]
+  },
+  "shrieking-legiana": {
+    "title": "Grito da Nevasca",
+    "summary": "Uma variante de Legiana completamente recoberta por geada branca e cristalina. Especializada em congelar presas com rajadas de frio extremo antes de mergulhar dos céus em investidas velozes, ela ainda convoca outros Legiana com seus gritos estridentes.",
+    "lore": "Adaptado às regiões mais severas da Fronteira Glacial, o Shrieking Legiana acumula camadas permanentes de gelo sobre as membranas das asas e da cauda, amplificando drasticamente o alcance de seus ataques glaciais. Ao contrário da espécie comum, que prefere caçar de forma solitária nos ventos do Planalto Coralino, essa variante demonstra forte coordenação acústica, usando guinchos agudos para atrair Legiana próximos e cercar intrusos. Sua elegância aérea esconde uma agressividade incansável em meio às nevascas.",
+    "tips": "Aposte em armas de Fogo ou Raio e carregue Cápsulas de Esterco para dispersar o Legiana comum caso ele atenda ao chamado. Use Cápsulas de Luz com moderação para derrubá-lo do ar e leve Frutas Nulas ou resistência a Gelo para não perder vigor com a Praga de Gelo.",
+    "habitats": [
+      "Fronteira Glacial",
+      "Terras Guias"
+    ]
+  },
+  "shrouded-nerscylla": {
+    "title": "Tecelã do Sudário",
+    "summary": "Um Temnoceran adaptado aos desertos que atrai suas vítimas para armadilhas ocultas na areia antes de dilacerá-las com suas mandíbulas em forma de tesoura. Seguindo o hábito macabro de sua espécie, veste sobre o abdômen a pele pálida de sua presa favorita: o Khezu.",
+    "lore": "Enquanto a Nerscylla comum utiliza a pele borrachuda de Gypceros para se proteger contra eletricidade, a Shrouded Nerscylla caça Khezu em cavernas áridas e dunas, vestindo seu couro elástico para isolar o corpo tanto do calor do deserto quanto de ataques elétricos. Sem grandes árvores para ancorar suas teias, ela aprendeu a lançar fios diretamente para o alto com precisão impressionante e a escavar túneis sob a areia para saltar de emboscada. Suas presas injetam toxinas paralisantes e veneno nocivo que neutralizam até monstros muito mais robustos.",
+    "tips": "Ao contrário da versão comum, a pele de Khezu altera suas fraquezas, tornando o elemento Gelo sua maior vulnerabilidade inicial (e Fogo após quebrar a pele dorsal). Traga Limpadores para escapar das teias e Antídotos para o Veneno Nocivo.",
+    "habitats": [
+      "Dunas",
+      "Deserto"
+    ]
+  },
+  "silver-rathalos": {
+    "title": "Sol Prateado",
+    "summary": "Uma espécie rara de Rathalos revestida por escamas prateadas reluzentes, reverenciada nos relatos da Guilda como a Serpe de Fogo Prateado ou o Sol Prateado. Combinando garras venenosas letais com um sopro de chamas azuis devastadoras, sua ferocidade atinge níveis avassaladores quando entra no estado Incandescente.",
+    "lore": "Raramente avistado fora de ruínas antigas, torres esquecidas e regiões vulcânicas remotas, o Silver Rathalos representa o ápice evolutivo da linhagem dos reis dos céus. Suas escamas metálicas são extraordinariamente duras, desviando golpes descuidados enquanto sua garganta gera chamas tão intensas que brilham em azul-claro incandescente. Ao lado de sua contraparte, a Gold Rathian, ele é tratado pela Guilda como uma ameaça comparável a Dragões Anciões, exigindo caçadores de elite para contê-lo.",
+    "tips": "Água é sua principal fraqueza, seguida por Raio; ataque suas asas e patas no início, pois a cabeça é extremamente rígida até ser quebrada. Durante o estado Incandescente, concentre dano na cabeça para provocar uma explosão que o derruba e encerra sua fúria azulada.",
+    "habitats": [
+      "Terras Guias",
+      "Torre Antiga",
+      "Fontes Infernais"
+    ]
+  },
+  "silverwind-nargacuga": {
+    "title": "Vento Cortante Prateado",
+    "summary": "Riscos brancos que reluzem como o fio de uma lâmina recém-polida anunciam a passagem desse Deviant lendário. Com golpes de cauda capazes de gerar rajadas de vento cortante que fendem rochas e dilaceram armaduras à distância, o Silverwind Nargacuga exige autorização especial da Guilda para ser caçado.",
+    "lore": "Sobrevivente de inúmeras batalhas em florestas sombrias, o Silverwind Nargacuga desenvolveu pelagem marcada por mechas prateadas e uma cauda muscular capaz de chicotear o ar em velocidades supersônicas. O vácuo criado por seus golpes produz lâminas de vento invisíveis que rasgam a carne das presas mesmo quando elas acreditam estar fora de alcance. Ágil como uma sombra e silencioso até o instante fatal, tornou-se objeto de lendas sombrias entre patrulheiros noturnos da Guilda.",
+    "tips": "Use armas de Raio ou Fogo e esquive-se em ângulo perpendicular para escapar das ondas de choque cortantes lançadas pela cauda. Tenha itens para curar Sangramento sempre à mão e use Bombas Sônicas quando ele se agachar pronto para saltar (fora do estado de fúria).",
+    "habitats": [
+      "Picos Nebulosos",
+      "Colinas Verdejantes",
+      "Selva"
+    ]
+  },
+  "snowbaron-lagombi": {
+    "title": "Barão da Avalanche",
+    "summary": "O fora-da-lei das terras congeladas, um Deviant imponente que desliza alegremente por qualquer território nevado que decida reivindicar. Sob sua aparência brincalhona esconde-se uma força capaz de erguer bolas de neve titânicas e soterrar vilarejos inteiros sob avalanches.",
+    "lore": "Maior, mais resistente e muito mais astuto que um Lagombi comum, o Snowbaron Lagombi ostenta pelagem espessa com listras marcantes e um abdômen blindado que lhe permite patinar em curvas fechadas mesmo em gelo irregular. Sua audição excepcional, porém sensível, faz com que responda com violência desproporcional a invasores em suas montanhas. A Guilda exige permissão especial para sua caça, pois suas investidas carregando blocos de neve gigantescos já destruíram diversos postos avançados no norte.",
+    "tips": "Explore suas fraquezas a Fogo e Raio, aproveitando Bombas Sônicas quando ele não estiver enfurecido para atordoá-lo gravemente. Traga Limpadores para se libertar rapidamente do estado de Boneco de Neve e não fique à frente dele quando erguer a esfera gigante de gelo.",
+    "habitats": [
+      "Cordilheira Ártica",
+      "Estreito Congelado"
+    ]
+  },
+  "somnacanth": {
+    "title": "Sereia do Sono",
+    "summary": "Um Leviatã aquático temível que emerge sob a luz da lua, razão pela qual viajantes frequentemente o confundem com uma sereia. Apesar de sua silhueta elegante, é extremamente agressivo e expele um pó sonífero intoxicante pelas guelras do pescoço para adormecer presas antes de desferir o golpe fatal.",
+    "lore": "Habitante de pântanos alagados e águas gélidas, o Somnacanth nada frequentemente de barriga para cima, segurando conchas marinhas sobre o peito para quebrá-las com precisão e desencadear diferentes efeitos. Algumas conchas liberam clarões ofuscantes ou explosões de pólvora natural, enquanto o próprio monstro produz nuvens soporíferas que silenciam toda a área ao redor. Seu canto hipnótico sob o luar inspirou inúmeras fábulas em Kamura, mas os caçadores sabem que a melodia precede uma emboscada mortal.",
+    "tips": "Raio é sua maior fraqueza, seguido por Fogo; leve Bebidas Energéticas para evitar cair no sono ao atravessar suas nuvens brilhantes. Observe a concha que ele segura no peito para antecipar se o próximo ataque será um clarão, uma explosão ou uma onda sonífera.",
+    "habitats": [
+      "Floresta Inundada",
+      "Ilhas Gélidas",
+      "Cavernas de Lava"
+    ]
+  },
+  "soulseer-mizutsune": {
+    "title": "Espectro das Bolhas Flamejantes",
+    "summary": "Um Mizutsune Deviant que perdeu a visão em combates passados, mas adaptou seus sentidos para detectar movimentos por meio de suas bolhas espalhadas pelo campo. Dizem as lendas que um rancor inextinguível arde atrás de suas pálpebras fechadas, explodindo em chamas azuis contra quem toca sua espuma.",
+    "lore": "Após sobreviver a um ferimento terrível que cegou seus olhos, o Soulseer Mizutsune desenvolveu uma percepção quase sobrenatural através da vibração das bolhas que flutua pelo território. Em repouso, mostra-se surpreendentemente sereno, ignorando quem não perturba sua espuma, mas no instante em que uma presa estoura uma de suas bolhas sensoriais, seu olho direito acende com uma chama azulada espectral. Nesse estado de fúria vingativa, suas bolhas passam a inflamar-se ao contato, transformando a dança aquática em um vendaval de fogo e água.",
+    "tips": "Armas de Raio e Dragão causam o maior dano; evite tocar nas bolhas flutuantes quando ele estiver calmo para atrasar sua entrada no modo furioso. Quando seu olho flamejar, prepare-se para investidas giratórias velozes e leve Frutas Nulas contra as pragas de Fogo e Água.",
+    "habitats": [
+      "Picos Nebulosos",
+      "Ilha Deserta"
+    ]
+  },
+  "steel-uragaan": {
+    "title": "Bigorna de Aço",
+    "summary": "Uma subespécie metálica de Uragaan cuja dieta rica em minérios incomuns permite sintetizar gases fétidos e corrosivos em seu organismo. Esses vapores impregnam as rochas aderidas ao seu dorso, espalhando nuvens nauseantes pelo campo enquanto ele rola em alta velocidade.",
+    "lore": "Vivendo nas câmaras mais profundas dos vulcões onde se concentram veios de cobre, ferro e enxofre, o Steel Uragaan incorpora esses minerais diretamente em sua couraça, adquirindo um brilho metálico escuro e quase impenetrável. Diferente do Uragaan comum que dispersa pedras explosivas e gás sonífero, essa subespécie combina tremores de terra com nuvens sulfurosas que impedem presas e caçadores de se curarem adequadamente. Sua mandíbula pesada atua como um martelo hidráulico capaz de pulverizar basalto sólido em um único impacto.",
+    "tips": "Água e Dragão são suas fraquezas principais; leve Desodorantes para remover o estado de Fedor causado por seus gases e rochas. Ataque o ventre e a cauda para evitar ricochetes no queixo blindado e use Bombas de Luz ou ataques pesados para interromper seus rolamentos.",
+    "habitats": [
+      "Vulcão"
+    ]
+  },
+  "stonefist-hermitaur": {
+    "title": "Punho de Obsidiana",
+    "summary": "Um Deviant temível de Daimyo Hermitaur dotado de uma pinça esquerda descomunal que funciona tanto como martelo esmagador quanto como escudo negro impenetrável. Sua armadura reforçada estilhaça lâminas descuidadas e ricocheteia projéteis de volta contra os próprios caçadores.",
+    "lore": "Fortalecido por décadas escavando solos rochosos e sobrevivendo a predadores do deserto, o Stonefist Hermitaur desenvolveu uma assimetria impressionante em sua garra esquerda, coberta por quitina negra densa como pedra vulcânica. Ao adotar uma postura defensiva com essa garra colossal, ele consegue anular ataques frontais e contra-atacar levantando blocos gigantescos de terra para arremessar nos inimigos. Por sua resistência anômala e comportamento implacável, sua caça é estritamente restrita a detentores de permissão especial da Guilda.",
+    "tips": "Concentre ataques de elemento Raio em sua pinça direita menor e nas pernas, evitando golpear diretamente a garra esquerda blindada. Use Bombas Sônicas quando ele erguer a guarda fechada para quebrar sua postura defensiva e abrir uma brecha prolongada.",
+    "habitats": [
+      "Dunas",
+      "Ilha Deserta"
+    ]
+  },
+  "stygian-zinogre": {
+    "title": "Lobo do Inferno Dracônico",
+    "summary": "Uma subespécie sombria de Zinogre que mantém relação simbiótica com Dracófagos, insetos carregados de energia dracônica que ele dispara como projéteis teleguiados. Quando atinge sua carga máxima e seu corpo reluz em carmesim intenso, seus golpes físicos e descargas de energia tornam-se devastadores.",
+    "lore": "Habitando tundras geladas e regiões vulcânicas hostis, o Stygian Zinogre adapta a simbiose clássica de sua espécie ao atrair enxames de Dracófagos que se alimentam de frutas dracônicas. Essa energia sombria não apenas o torna imune ao frio extremo e ao calor vulcânico, como também amplifica sua força muscular e velocidade a patamares impressionantes. Ao uivar sob raios escarlates, o predador assume uma postura majestosa e letal, capaz de enfrentar monstros de topo de cadeia em igualdade de condições.",
+    "tips": "Explore sua fraqueza principal a Raio (ou Gelo em gerações anteriores, além de Fogo e Água) e mantenha Frutas Nulas à mão para anular a Praga de Dragão. Ataque constantemente suas costas e cabeça para interromper o carregamento dos Dracófagos e derrubá-lo do estado supercarregado.",
+    "habitats": [
+      "Terras Guias",
+      "Tundra",
+      "Fossa Vulcânica"
+    ]
+  },
+  "teostra": {
+    "title": "Imperador das Chamas",
+    "summary": "Um Dragão Ancião brutal e leonino envolto em chamas constantes, capaz de cuspir torrentes de fogo abrasador e espalhar pó explosivo pelo ar. Seu temperamento feroz e o risco de incêndios catastróficos fazem com que a Guilda monitore cada um de seus movimentos de perto.",
+    "lore": "O Teostra é um macho soberano entre os Dragões Anciões, conhecido por sua juba flamejante que libera escamas pulverizadas altamente combustíveis a cada batida de asa. Quando o pó se acumula no ambiente, basta um estalar de suas presas para gerar faíscas e detonar toda a área em explosões em cadeia. Territorial ao extremo, ele disputa regiões vulcânicas e desertos escaldantes, formando pares devastadores com sua contraparte fêmea, a Lunastra, cuja presença conjunta é temida como um desastre natural.",
+    "tips": "Água e Gelo são suas maiores fraquezas; atacar a cabeça com consistência ajuda a derrubá-lo e dissipar sua aura de fogo ou pó explosivo. Fique atento ao momento em que ele levita cercado de chamas para usar a Supernova e afaste-se ou utilize um mergulho de emergência.",
+    "habitats": [
+      "Ermo Selvagulha",
+      "Fenda do Ancião",
+      "Cavernas de Lava"
+    ]
+  },
+  "terra-shogun-ceanataur": {
+    "title": "Lâmina do Solo Ocre",
+    "summary": "Uma subespécie avermelhada de Shogun Ceanataur que habita regiões áridas e cavernas rochosas, portando sempre o crânio imponente de um Gravios negro nas costas. Mais robusto que a versão comum, combina jatos d'água contínuos com avanços cortantes incansáveis.",
+    "lore": "Diferente do Shogun Ceanataur azul que prefere áreas vulcânicas úmidas e pântanos, o Terra Shogun Ceanataur adaptou sua carapaça a terrenos arenosos e desfiladeiros secos, adquirindo uma coloração ocre-avermelhada que auxilia na camuflagem entre rochas ferrosas. Sua preferência pelo crânio de Black Gravios não é mera coincidência: a estrutura densa oferece proteção superior contra predadores do deserto e serve como reservatório para rajadas de água que varrem o campo de batalha. Suas garras afiadas permanecem uma ameaça constante para qualquer caçador descuidado.",
+    "tips": "Use armas de Raio para atravessar sua defesa resistente e aproveite os momentos em que ele prepara o jato giratório pelo crânio para atacar suas pernas pela lateral. Quebrar a concha de Gravios reduz drasticamente seus ataques aquáticos à distância.",
+    "habitats": [
+      "Deserto",
+      "Vulcão",
+      "Pântano"
+    ]
+  },
+  "tetranadon": {
+    "title": "Anfíbio Glutão",
+    "summary": "Um anfíbio facilmente reconhecível por seu corpo robusto e arredondado, movido por uma gula insaciável que o leva a engolir presas, água e cascalho de uma só vez. Com o estômago dilatado, torna-se mais lento, mas seus golpes ganham um peso esmagador e muito mais destrutivo.",
+    "lore": "Inspirado em criaturas ribeirinhas das lendas orientais, o Tetranadon habita rios, ruínas alagadas e costas geladas, onde caça de forma oportunista engolindo qualquer criatura menor que entre em seu alcance. Ao ingerir grandes quantidades de sedimentos e água, seu abdômen se expande drasticamente, alterando seu centro de gravidade e permitindo que utilize técnicas semelhantes às de um lutador de sumô para esmagar rivais. Sua crista em forma de prato na cabeça retém umidade e lhe confere uma silhueta inconfundível nos cursos d'água.",
+    "tips": "Raio e Fogo são suas maiores fraquezas; quando ele inflar a barriga, concentre os golpes no abdômen macio para causar muito dano e fazê-lo regurgitar o conteúdo, deixando-o derrubado e vulnerável. Cuidado com suas investidas de corpo inteiro e saltos esmagadores nesse estado.",
+    "habitats": [
+      "Ruínas do Santuário",
+      "Ilhas Gélidas",
+      "Floresta Inundada"
+    ]
+  },
+  "tetsucabra": {
+    "title": "Presa Quebra-Rocha",
+    "summary": "Um anfíbio vigoroso equipado com mandíbulas descomunais e presas desenvolvidas que usa para escavar e esmagar pedregulhos em busca de alimento. Dotado de patas traseiras poderosas para saltar terrenos íngremes, ele arranca rochas enormes do solo para bloquear ataques ou arremessá-las contra inimigos.",
+    "lore": "O Tetsucabra é um predador oportunista extremamente adaptável, capaz de prosperar tanto em cavernas vulcânicas quanto em montanhas congeladas. Suas presas inferiores crescem continuamente e funcionam como pás gigantescas que trituram minérios e desenterram insetos e pequenos monstros subterrâneos. Quando se sente ameaçado, escava rapidamente um grande bloco de pedra e o sustenta na boca como escudo improvisado, podendo esmagá-lo em estilhaços atordoantes ou usá-lo para ocultar uma retirada estratégica.",
+    "tips": "Armas de Água e Raio são altamente eficazes; ataque a cauda branca e inchada sempre que ele estiver carregando um pedregulho na boca para causar dano crítico e forçá-lo a derrubar a rocha. Quebrar suas presas reduz consideravelmente o tamanho dos blocos que consegue escavar.",
+    "habitats": [
+      "Fossa Submersa",
+      "Fossa Vulcânica",
+      "Estreito Congelado"
+    ]
+  },
+  "thunder-serpent-narwa": {
+    "title": "Serpente do Trovão",
+    "summary": "A imponente Dragão Ancião considerada a rainha do Wind Serpent Ibushi, cujo corpo serpenteante flutua nos céus cercado por descargas elétricas intensas. Seus sacos elétricos brilhantes geram um campo magnético colossal capaz de erguer rochas e estruturas inteiras no ar.",
+    "lore": "Oculta sob o Palácio de Coral nas profundezas do território de Kamura, a Thunder Serpent Narwa é o epicentro do fenômeno conhecido como o Frenesi, atraindo monstros em pânico por toda a região enquanto busca reunir-se com Ibushi. Por meio de órgãos bioelétricos extremamente desenvolvidos no abdômen e na cauda, ela manipula o magnetismo local para levitar plataformas de pedra e disparar anéis concentrados de relâmpagos. Sua ressonância telepática com indivíduos sensíveis foi o primeiro alerta de que o encontro do casal traria ruína ao ecossistema.",
+    "tips": "Ataque com armas de Dragão ou Gelo, mirando principalmente nos sacos elétricos brilhantes no abdômen e na cabeça para causar grandes quedas. Aproveite as plataformas de pedra levitadas durante seus ataques magnéticos para operar balistas, canhões e o Mata-Dragões da arena.",
+    "habitats": [
+      "Palácio de Coral"
+    ]
+  },
+  "thunderlord-zinogre": {
+    "title": "Senhor dos Mil Trovões",
+    "summary": "Um Zinogre Deviant envolto em relâmpagos azul-esverdeados perpétuos, venerado em lendas como o Rei dos Lobos do Trovão. Diz-se que um único uivo seu libera mil relâmpagos nos céus, exigindo permissão especial da Guilda para que caçadores ousem desafiá-lo.",
+    "lore": "Representando a forma mais evoluída da simbiose entre um Zinogre e os Insetos-Trovão, o Thunderlord Zinogre abriga colônias tão densas de insetos bioluminescentes em sua pelagem dourada que praticamente nunca perde sua carga elétrica. Suas patas dianteiras musculosas golpeiam o chão com força sísmica, espalhando fissuras eletrificadas e esferas de raio que cercam o campo de batalha. Apenas caçadores com vasta experiência e reflexos impecáveis recebem autorização para cruzar seu caminho nas montanhas.",
+    "tips": "Gelo é sua fraqueza mais confiável; quebre suas patas dianteiras e chifres, mas tome cuidado redobrado porque ele pode recarregar sua energia rapidamente em meio aos combos. Evite ficar preso em sequências de pisões consecutivos e mantenha Frutas Nulas prontas contra Atordoamento e Praga de Raio.",
+    "habitats": [
+      "Picos Nebulosos",
+      "Ilha Deserta",
+      "Colinas Verdejantes"
+    ]
+  },
+  "tidal-najarala": {
+    "title": "Serpente das Marés",
+    "summary": "Uma subespécie aquática de Najarala que tira proveito mortal de seu corpo longo e sinuoso para encurralar adversários. A Tidal Najarala cospe jatos líquidos em alta velocidade e utiliza suas próprias escamas espalhadas pelo chão como espelhos para ricochetear os disparos contra presas esquivas.",
+    "lore": "Migrando para mares congelados e costas rochosas, a Tidal Najarala substituiu a camuflagem tropical da espécie comum por escamas azuladas e translúcidas que refletem a luz sobre a água e o gelo. Em vez de depender apenas de ondas sonoras para detonar suas escamas, ela desenvolveu uma precisão balística espantosa, calculando ângulos para fazer seus jatos de bile aquosa rebaterem nas escamas e atingirem pontos cegos do inimigo. Como todo Snake Wyvern, mantém o hábito letal de envolver a vítima em espirais antes de dar o bote paralisante.",
+    "tips": "Fogo e Raio são suas principais fraquezas; observe onde as escamas azuladas caem no solo para prever a trajetória dos jatos ricocheteados. Ataque as patas traseiras para fazê-la perder o equilíbrio e escape rapidamente sempre que ela começar a cercá-lo em espiral.",
+    "habitats": [
+      "Estreito Congelado"
+    ]
+  },
+  "tigerstripe-zamtrios": {
+    "title": "Tubarão Listado das Dunas",
+    "summary": "Diferente de sua contraparte gélida, essa subespécie de Zamtrios com listras marcantes habita regiões desérticas e substitui a armadura de gelo por manobras elásticas imprevisíveis. Sua maior peculiaridade é a capacidade de inflar e desinflar o corpo instantaneamente mesmo em movimento, esmagando qualquer presa ao redor.",
+    "lore": "Adaptado às dunas escaldantes e oásis subterrâneos, o Tigerstripe Zamtrios exibe uma pele alaranjada com faixas escuras que adverte predadores sobre seu fluido paralisante. Ele nada agilmente sob a areia com sua barbatana dorsal exposta, emergindo de surpresa para disparar jatos de água pressurizada capazes de atravessar o campo de batalha. Sua habilidade de expandir o abdômen rapidamente durante rolamentos e saltos transforma cada investida em um perigo imprevisível no deserto.",
+    "tips": "Explore suas fraquezas a Gelo e Raio; quando ele inflar em sua forma esférica gigante, sua pele fica extremamente macia, oferecendo uma ótima chance de causar muito dano — desde que você esquive de seus saltos esmagadores. Traga Frutas Nulas para a Praga de Água e esteja atento aos jatos paralisantes.",
+    "habitats": [
+      "Dunas"
+    ]
+  },
+  "tigrex": {
+    "title": "Tirano Estrondoso",
+    "summary": "Uma Serpe Voadora de traços primitivos e ferocidade lendária, armada com mandíbulas poderosas, garras maciças e membros dianteiros musculosos. Embora raramente dependa do voo, sua velocidade em solo e seu rugido ensurdecedor capaz de causar dano físico aterrorizam qualquer ecossistema.",
+    "lore": "Considerado um fóssil vivo entre as Serpes Voadoras, o Tigrex conserva uma estrutura quadrúpede brutal que lhe permite atravessar desertos, tundras e montanhas atrás de suas presas favoritas, como os Popo. Sua caixa torácica e pulmões excepcionalmente desenvolvidos geram ondas de choque acústicas tão violentas que despedaçam rochas e arremessam caçadores para longe. Impulsivo e implacável, ele prefere esmagar adversários por meio de investidas contínuas e mordidas frenéticas até que nada reste de pé.",
+    "tips": "Armas de Raio e Dragão são as mais eficientes; quebrar suas garras dianteiras faz com que ele escorregue e caia ao virar durante suas investidas furiosas. Tenha cuidado extremo com a onda de choque do seu rugido à queima-roupa e aproveite o cansaço dele logo após longas sequências de ataques.",
+    "habitats": [
+      "Fronteira Glacial",
+      "Vale Putrefato",
+      "Planícies Arenosas"
+    ]
+  },
+  "tobi-kadachi": {
+    "title": "Relâmpago das Copas",
+    "summary": "Uma Serpe de Presas ágil que plana entre as copas das árvores com a ajuda de membranas retráteis entre os membros. Ao roçar sua pelagem no solo e nos troncos durante o movimento, acumula eletricidade estática até entrar em um estado carregado que torna seus golpes de cabeça e cauda altamente letais.",
+    "lore": "Predador crepuscular das florestas densas, o Tobi-Kadachi lembra uma fusão elegante entre esquilo-voador e víbora, movendo-se quase sem ruído pelos galhos altos antes de mergulhar sobre presas desprevenidas. Os pelos eriçados ao longo de suas costas e cauda funcionam como capacitores naturais, retendo cargas elétricas geradas pelo atrito constante com cascas de árvores e folhagens. Quando plenamente carregado, seu pelo se ergue e cintila com faíscas azuladas, amplificando o impacto de cada chicotada acrobática.",
+    "tips": "Água é sua principal fraqueza, seguida por Fogo e Gelo; concentre os ataques na cauda volumosa para dissipar sua carga estática rapidamente e impedir seus mergulhos eletrificados. Leve Frutas Nulas para curar a Praga de Raio e evitar ser atordoado com facilidade.",
+    "habitats": [
+      "Floresta Ancestral",
+      "Ruínas do Santuário",
+      "Floresta Inundada"
+    ]
+  },
+  "tzitzi-ya-ku": {
+    "title": "Clarão do Planalto",
+    "summary": "Uma Serpe Pássaro peculiar do Planalto Coralino que cega tanto presas quanto rivais utilizando órgãos fotóforos pulsantes nas laterais da cabeça. Aproveitando o atordoamento momentâneo de suas vítimas, aproxima-se rapidamente para desferir chutes potentes com suas pernas musculosas.",
+    "lore": "Embora de porte modesto comparado aos grandes predadores do Planalto Coralino, o Tzitzi-Ya-Ku garante sua sobrevivência graças à astúcia e ao seu deslumbrante leque cefálico retrátil. Ao abrir essas abas laterais, dispara um flash luminoso de amplo alcance capaz de derrubar até Serpes Voadoras como Legiana e Paolumu em pleno voo. Curiosamente, ele costuma ser avistado interrompendo disputas entre outros monstros apenas para cegar os combatentes e recuar tranquilamente em seguida.",
+    "tips": "Raio e Gelo são suas maiores fraquezas; desvie para fora do cone frontal de luz ou posicione-se atrás dele quando vir suas antenas abrirem para evitar ficar atordoado. Quebrar sua cabeça reduz drasticamente o alcance e a potência do seu clarão.",
+    "habitats": [
+      "Planalto Coralino",
+      "Terras Guias"
+    ]
+  },
+  "ukanlos": {
+    "title": "Deus Branco do Abismo Gélido",
+    "summary": "Uma criatura colossal e enigmática avistada apenas nos confins mais remotos e congelados do mundo, dotada de mandíbulas em forma de pá capazes de esmagar gelo e rocha igualmente. Os povos antigos das regiões polares reverenciam sua silhueta imponente como a encarnação do Deus Branco de suas lendas.",
+    "lore": "Classificado pela Guilda como uma Serpe Voadora de linhagem ancestral — parente direto do vulcânico Akantor —, o Ukanlos perdeu a capacidade de voar há eras, evoluindo em um escavador titânico das geleiras. Seu queixo maciço rasga camadas sólidas de gelo enquanto ele nada sob a superfície congelada em alta velocidade, perseguindo intrusos com a barbatana dorsal cortando a neve. Com um rugido glacial capaz de disparar feixes de ar criogênico e desmoronar geleiras, ele rivaliza diretamente com Dragões Anciões em poder destrutivo.",
+    "tips": "Fogo é sua principal fraqueza, seguido por Raio; ataque suas patas traseiras para derrubá-lo e abrir acesso seguro à cabeça e ao ventre. Quando ele mergulhar no gelo para persegui-lo em nado subterrâneo, corra perpendicularmente e prepare o mergulho de emergência para evitar o impacto fatal.",
+    "habitats": [
+      "Campo Polar"
+    ]
+  },
+  "uragaan": {
+    "title": "Martelo Vulcânico",
+    "summary": "Uma grande Serpe Bruta que se alimenta de minérios, utilizando sua mandíbula colossal para pulverizar rochas sólidas em segundos. Coberto por crostas minerais e pedras vulcânicas explosivas, o Uragaan é frequentemente visto disputando território com Lavasioth nas profundezas magmáticas.",
+    "lore": "Perfeitamente adaptado aos rios de lava e encostas vulcânicas, o Uragaan consome pedras ricas em minerais que reforçam continuamente seu exoesqueleto pesado e o peso de seu queixo descomunal. Para percorrer longas distâncias ou esmagar ameaças, ele se enrola em uma roda blindada imparável, girando em alta velocidade pelas encostas enquanto espalha rochas incendiárias que detonam com seus tremores. Quando encurralado, libera gases soporíferos ou vapores escaldantes pelos poros do ventre para afastar predadores insistentes.",
+    "tips": "Armas de Água são as mais eficazes, seguidas por Gelo e Dragão; evite golpear o queixo duro sem alta afiação e mire nas patas ou no ventre até quebrar a mandíbula. Leve Bebidas Energéticas contra seu gás do sono e fique atento às pedras brilhantes que explodem quando ele golpeia o chão.",
+    "habitats": [
+      "Fenda do Ancião",
+      "Vulcão",
+      "Fossa Vulcânica"
+    ]
+  },
+  "uth-duna": {
+    "title": "Soberano do Dilúvio",
+    "summary": "O Leviatã que reina supremo sobre o ecossistema da Floresta Escarlate, perfeitamente adaptado a ambientes ricos em água e avistado com maior frequência durante o Dilúvio. Combinando suas secreções corporais com a água ao redor, o Uth Duna forma um véu protetor capaz de absorver golpes e gerar ondas avassaladoras ao cair com todo o seu peso.",
+    "lore": "Predador ápice das matas inundadas das Terras Proibidas, o Uth Duna desliza com graça enganosa pelas águas torrenciais que transbordam durante as grandes tempestades da Floresta Escarlate. Suas secreções viscosas retêm grandes volumes de líquido ao redor de suas nadadeiras amplas e coloridas, criando uma cortina translúcida que amortece impactos e amplifica a força hidráulica de seus saltos. Quando a chuva cai com força máxima, seus deslocamentos provocam marés repentinas que varrem presas e rivais para longe de seu domínio.",
+    "tips": "Como o véu d'água do Uth Duna reduz o dano recebido, priorize drená-lo rapidamente com ataques contínuos e armas de Raio. Esteja preparado quando o véu cair, pois sem o peso extra ele fica mais ágil e agressivo; use esquivas bem sincronizadas ou besouros-cunha para escapar por cima de suas ondas gigantes.",
+    "habitats": [
+      "Floresta Escarlate"
+    ]
+  },
+  "vaal-hazak": {
+    "title": "Dragão do Eflúvio",
+    "summary": "Um Dragão Ancião grotesco e cadavérico que habita as profundezas mais sombrias do Vale Putrefato. Envolto em restos de matéria orgânica, mantém uma relação simbiótica única com os vapores mortais do eflúvio, manipulando a bactéria para drenar a vitalidade de suas presas.",
+    "lore": "Apesar de sua aparência assustadora que lembra um cadáver reanimado envolto em mortalhas de carne, o Vaal Hazak desempenha um papel ecológico essencial no equilíbrio do Vale Putrefato. Através de brânquias especiais e membranas no corpo, ele controla as colônias de bactérias do eflúvio, absorvendo energia vital de pequenos monstros para sustentar sua própria existência e impedir que a névoa tóxica se espalhe descontroladamente para fora do vale. Quando provocado, exala feixes concentrados de miasma capazes de reduzir drasticamente o vigor de qualquer intruso.",
+    "tips": "Fogo e Dragão são suas maiores fraquezas; equipar Resistência ao Eflúvio (nível 3) ou carregar Frutas Nulas é fundamental para impedir que sua barra de vida máxima seja cortada pela metade. Fique atento ao feixe varredor de eflúvio e posicione-se próximo ao seu peito ou lateral para contra-atacar com segurança.",
+    "habitats": [
+      "Vale Putrefato"
+    ]
+  },
+  "valstrax": {
+    "title": "Cometa Prateado",
+    "summary": "Um Dragão Ancião veloz que cruza as maiores altitudes longe da civilização, revelando-se nos céus como uma estrela cadente rubra conhecida como o Cometa Prateado. Suas asas articuladas funcionam como propulsores de energia dracônica e armas letais capazes de perfurar, dilacerar e incinerar adversários.",
+    "lore": "Habitante das camadas mais elevadas da atmosfera, o Valstrax suga imensos volumes de ar através de aberturas no peito e os converte em energia dracônica pura, expelida pelas pontas de suas asas tripartidas como jatos supersônicos. Capaz de cruzar continentes inteiros em questão de horas, ele raramente desce ao solo exceto para caçar ou descansar em picos isolados, deixando cascas chamuscadas como rastro de sua passagem. Seu ataque assinatura consiste em subir às alturas e mergulhar como um meteoro escarlate, gerando uma explosão estrondosa no ponto de impacto.",
+    "tips": "Fogo é sua fraqueza mais consistente, seguido por Água, Raio e Gelo — mas atenção, pois partes carregadas com energia dracônica tornam-se imunes a elementos. Golpeie seu peito enquanto ele inala ar para provocar uma explosão interna que o derruba e use o mergulho de emergência quando ele sumir no céu para a Emboscada.",
+    "habitats": [
+      "Picos Nebulosos",
+      "Deserto",
+      "Cordilheira Ártica"
+    ]
+  },
+  "velkhana": {
+    "title": "Dragão do Gelo Eterno",
+    "summary": "Conhecida nas lendas como o Dragão de Gelo que Tudo Congela, a Velkhana permanece envolta em mistério devido aos raros registros de sua aparição. Seu sopro criogênico ergue pilares e muralhas de gelo instantaneamente, possuindo poder suficiente para congelar outros monstros inteiros ao reivindicar território.",
+    "lore": "Elegante e impiedosa, a Velkhana expele fluidos super-resfriados que cristalizam a umidade do ar em frações de segundo, recobrindo seu próprio corpo esguio com uma armadura cintilante de gelo puro. Sua cauda delgada atua como um florete letal capaz de perfurar aço em golpes rápidos e precisos, chegando a regenerar a ponta com gelo sólido caso seja cortada. Despertada pelos distúrbios no Novo Mundo, ela congela rivais inteiros em monumentos glaciais para demarcar seu domínio absoluto sobre as regiões frias.",
+    "tips": "Fogo e Raio (além de Dragão) são eficientes para derreter sua armadura de gelo; quebrar três partes congeladas simultaneamente a derruba e dissipa sua aura glacial. Mantenha-se atento aos feixes contínuos de gelo que atravessam obstáculos e aproveite os pilares formados no campo para saltar e realizar ataques aéreos.",
+    "habitats": [
+      "Fronteira Glacial",
+      "Fenda do Ancião",
+      "Cidadela"
+    ]
+  },
+  "velocidrome": {
+    "title": "Alfa das Planícies",
+    "summary": "O líder alfa das matilhas de Velociprey, distinguindo-se pelo porte maior e pela crista vermelha proeminente no topo da cabeça. Usando suas patas traseiras ágeis para saltar longas distâncias, imobiliza presas com garras afiadas antes de convocar o restante do bando.",
+    "lore": "Primeiro grande predador enfrentado por inúmeros caçadores novatos no Velho Mundo, o Velocidrome comanda suas matilhas com coordenação surpreendente em florestas temperadas e colinas verdejantes. Sua crista vibrante serve tanto como símbolo de hierarquia quanto como sinal visual para organizar cercos rápidos contra herbívoros como Aptonoth e Kelbi. Embora não possua habilidades elementais, sua velocidade em saltos e a insistência de seus subordinados tornam-no um teste clássico de posicionamento e reflexos.",
+    "tips": "Raio e Gelo são suas principais fraquezas; elimine ou afaste os Velociprey ao redor para evitar ser interrompido durante os combos. Quebrar sua crista enfraquece sua liderança e aproveitar a breve pausa após seus saltos consecutivos permite contra-ataques fáceis.",
+    "habitats": [
+      "Colinas Verdejantes",
+      "Estepe Ancestral",
+      "Floresta Primordial"
+    ]
+  },
+  "vespoid-queen": {
+    "title": "Rainha do Enxame Paralisante",
+    "summary": "Marcada por um tórax descomunal e asas brilhantes de grande envergadura, a Vespoid Queen comanda seus súditos através de padrões de voo singulares. Defende sua colmeia perfurando invasores com um ferrão paralisante e cuspindo fluidos ácidos corrosivos.",
+    "lore": "Raramente vista em campo aberto até que uma grande quantidade de Vespoids operários seja abatida, a Vespoid Queen emerge furiosa para proteger o equilíbrio de sua colônia. Seu abdômen inchado produz substâncias químicas que tanto enfraquecem a carapaça de predadores quanto direcionam enxames inteiros contra uma única ameaça. Embora sua resistência física seja inferior à de grandes serpes, o perigo constante de paralisia cercada por dezenas de insetos menores exige disciplina tática rigorosa.",
+    "tips": "Armas de Fogo são extremamente eficazes contra ela; priorize mantê-la no chão com ataques rápidos ou Bombas de Luz para impedir que coordene o enxame. Leve Sementes de Adamante para curar a Redução de Defesa do ácido e mantenha-se em movimento para evitar as picadas paralisantes dos Vespoids.",
+    "habitats": [
+      "Selva",
+      "Pântano",
+      "Colinas Verdejantes"
+    ]
+  },
+  "violet-mizutsune": {
+    "title": "Chama Pálida do Crepúsculo",
+    "summary": "Uma espécie rara de Mizutsune admirada por sua pelagem lilás deslumbrante, que desliza sobre fluidos oleosos enquanto encurrala presas com bolhas cheias de gás inflamável. Por trás dessa elegância hipnótica oculta-se um predador letal que envolve o próprio corpo em chamas brancas incandescentes e transforma a arena em um inferno reluzente.",
+    "lore": "Habitando regiões vulcânicas como as Fontes Infernais, o Violet Mizutsune substituiu o sabão aquoso da espécie comum por um óleo viscoso de altíssima inflamabilidade. Em batalha, ele gira graciosamente espalhando bolhas gasosas teleguiadas que perseguem o calor corporal das vítimas antes de explodir. Quando a fricção de suas deslizadas atinge temperaturas críticas, o óleo em sua pelagem entra em combustão espontânea, tingindo-o de azul-esbranquiçado e permitindo disparar feixes térmicos de alcance impressionante.",
+    "tips": "Gelo é sua maior fraqueza, seguido por Raio; mantenha movimentação lateral constante para desviar das bolhas teleguiadas e dos jatos de óleo flamejante. Foque em suas nadadeiras e cabeça durante o estado incendiado para derrubá-lo e interromper o acúmulo de chamas brancas.",
+    "habitats": [
+      "Fontes Infernais"
+    ]
+  },
+  "viper-tobi-kadachi": {
+    "title": "Víbora das Neves",
+    "summary": "Uma subespécie ágil de Tobi-Kadachi que trocou a eletricidade estática por toxinas letais, secretando veneno potente pelos espinhos da cauda e paralisia pelas presas. Ainda mais versátil no ar, consegue planar graciosamente mesmo sem escalar troncos de árvores.",
+    "lore": "Tendo se adaptado às cavernas geladas e florestas de coníferas da Fronteira Glacial, o Viper Tobi-Kadachi apresenta pelagem marrom-avermelhada e hábitos surpreendentemente pacíficos até ser provocado. Em vez de gerar estática, suas glândulas evoluíram para produzir duas neurotoxinas distintas: uma peçonha severa lançada como dardos pelos espinhos da cauda e uma saliva paralisante aplicada nas mordidas. Caçadores incautos que subestimam seu temperamento inicialmente calmo logo descobrem a combinação mortal de paralisia seguida de veneno letal.",
+    "tips": "Raio é sua maior fraqueza, seguido por Gelo; leve Antídotos ou Medicamentos Herbais (ou equipe Resistência a Veneno) para lidar com o Veneno Letal que drena a vida rapidamente. Quebrar a cauda reduz o alcance e a quantidade de espinhos venenosos disparados.",
+    "habitats": [
+      "Fronteira Glacial",
+      "Terras Guias"
+    ]
+  },
+  "volvidon": {
+    "title": "Esfera Rubra da Lava",
+    "summary": "Uma Fera de Presas protegida por uma carapaça vermelha espessa e resistente ao calor da lava. Seu corpo arredondado foi feito para rolar em alta velocidade por solos vulcânicos, enquanto sua língua comprida captura insetos e sua saliva dispara uma toxina paralisante perigosa.",
+    "lore": "Parente próximo do Arzuros e do Lagombi, o Volvidon evoluiu para sobreviver em ambientes áridos e vulcânicos graças às placas segmentadas que o protegem tanto do magma quanto de grandes predadores. Em combate, ele se fecha em uma esfera blindada que quica e desliza pelo terreno com agilidade surpreendente, liberando nuvens de gás fétido para afugentar rivais maiores. Sua dieta baseada em Neopterons como Bnahabra e Altaroth explica a rapidez impressionante com que dispara sua língua elástica.",
+    "tips": "Água é sua principal fraqueza; desferir um golpe bem cronometrado no momento em que ele vem rolando em sua direção o faz capotar no chão, abrindo uma grande oportunidade de ataque. Leve Desodorantes para curar o estado de Fedor e esquive lateralmente de seus cuspes paralisantes.",
+    "habitats": [
+      "Cavernas de Lava",
+      "Planícies Arenosas",
+      "Vulcão"
+    ]
+  },
+  "white-fatalis": {
+    "title": "Dragão Ancestral do Eclipse",
+    "summary": "Uma lenda envolta em reverência e terror, acreditada por estudiosos como o ancestral mais antigo de todos os Dragões Anciões. Coberto por escamas alvas e juba prateada, sua aparição coincide com eclipses sombrios durante os quais ele convoca tempestades de relâmpagos escarlates capazes de extinguir toda a vida.",
+    "lore": "Conhecido em textos proibidos como o Old Fatalis, esse ser enigmático habita o topo da lendária Torre Antiga, onde o tempo parece não ter corroído sua força descomunal. Diferente do Fatalis negro e do Crimson Fatalis que dominam as chamas, o White Fatalis canaliza a própria essência pura do elemento Dragão em raios vermelhos celestiais que varrem o horizonte com precisão catastrófica. A Guilda mantém registros estritamente sigilosos sobre sua existência, pois seu simples despertar altera os céus e ameaça a sobrevivência da humanidade.",
+    "tips": "Dragão e Fogo são suas principais fraquezas, mas seu corpo endurece drasticamente ao entrar no modo de armadura durante a fúria — use bombas, ataques com Olho da Mente ou dano fixo nessa fase. Observe os brilhos rubros no chão durante o eclipse para encontrar os pontos seguros entre os raios mortais.",
+    "habitats": [
+      "Torre Antiga",
+      "Castelo Schrade"
+    ]
+  },
+  "white-monoblos": {
+    "title": "Chifre Alvo do Deserto",
+    "summary": "Uma subespécie rara de Monoblos revestida por placas de coloração calcária esbranquiçada. Ainda mais feroz e resistente que seu primo comum, o White Monoblos persegue implacavelmente qualquer presa que adentre seu domínio arenoso.",
+    "lore": "Caçar um Monoblos sozinho já é considerado um rito de passagem lendário entre os guerreiros da Guilda, mas enfrentar o White Monoblos eleva o desafio a um patamar ainda mais severo. Sua couraça alva reflete o sol abrasador das dunas e sua musculatura cervical é capaz de sustentar arrancadas súbitas e curvas fechadas que surpreendem até veteranos acostumados ao Diablos. Incansável sob a areia e violento na superfície, ele defende seu território com investidas de seu chifre único que perfuram pedra sólida.",
+    "tips": "Raio é sua maior fraqueza; use Bombas Sônicas quando ele se enterrar (enquanto não estiver enfurecido) para prendê-lo na areia e expor o torso vulnerável. Evite ficar diante de seus avanços seguidos e aproveite o instante em que seu chifre fica cravado em pilares rochosos.",
+    "habitats": [
+      "Dunas",
+      "Deserto"
+    ]
+  },
+  "wind-serpent-ibushi": {
+    "title": "Serpente dos Ventos",
+    "summary": "Um Dragão Ancião macho de comportamento enigmático que flutua de cabeça para baixo em pleno ar. Pesquisas revelam que ele controla gases especiais expelidos pelo corpo e pelas brânquias nos braços e na cauda, gerando turbulências violentas e vendavais que o elevam a grandes altitudes.",
+    "lore": "Portador de tempestades que desencadeiam o pânico coletivo conhecido como o Frenesi, o Wind Serpent Ibushi vaga pelos céus à procura de sua rainha, a Thunder Serpent Narwa. Seus sacos eólicos manipulam a pressão atmosférica com perfeição, permitindo que ele erga rochedos inteiros para arremessá-los contra fortificações e desorganize hordas de monstros abaixo. Com mandíbulas duplas articuladas e energia dracônica azulada correndo por seu corpo serpenteante, sua presença transforma céus serenos em furacões devastadores.",
+    "tips": "Dragão e Fogo são suas maiores fraquezas; concentre ataques nos sacos eólicos luminosos espalhados pelo corpo para interromper seus tornados e derrubá-lo. Destrua as rochas que ele faz levitar ao seu redor antes que sejam lançadas e utilize as instalações de cerco sempre que disponíveis.",
+    "habitats": [
+      "Fortaleza Vermelha",
+      "Palácio de Coral"
+    ]
+  },
+  "xeno-jiiva": {
+    "title": "Imperador da Luz Sombria",
+    "summary": "Uma espécie recém-descoberta nas profundezas ocultas da Fenda do Ancião, recém-eclodida de um casulo translúcido banhado em energia pura. Sua ecologia e sua relação com o ciclo da Travessia dos Anciões permaneceram um enigma profundo para toda a Comissão de Pesquisa.",
+    "lore": "Por décadas, a Travessia dos Anciões atraiu Dragões Anciões moribundos ao Novo Mundo, sem que ninguém suspeitasse que um casulo gigantesco na Confluência dos Destinos estava drenando silenciosamente toda aquela bioenergia acumulada. Ao romper sua crisálida, o Xeno'jiiva emerge ainda juvenil, com pele semitransparente que brilha em azul etéreo e golpes desajeitados, mas devastadores. Mesmo recém-nascido, sua capacidade de canalizar feixes concentrados de energia pura revela o potencial aterrador da criatura em que se tornaria ao atingir a maturidade.",
+    "tips": "Todos os elementos causam dano equilibrado, sendo Veneno particularmente eficaz contra sua enorme reserva de vida. Ataque as patas dianteiras para derrubá-lo, use as rochas suspensas na primeira área e concentre os golpes no peito incandescente quando ele entrar no estado crítico para fazê-lo desabar.",
+    "habitats": [
+      "Confluência dos Destinos"
+    ]
+  },
+  "xu-wu": {
+    "title": "Assassino Perfurante",
+    "summary": "Cefalópodes predadores que vagam pelas Ruínas de Serperia e caçam ativamente monstros Guardiões, provocando confrontos constantes nos corredores antigos. O muco secretado por seus tentáculos endurece rapidamente em lâminas e lanças afiadas, permitindo emboscadas letais antes de devorar grandes presas com a boca oculta em sua parte inferior.",
+    "lore": "Adaptação sombria da fauna das Terras Proibidas, o Xu Wu prosperou nos ambientes artificiais das Ruínas de Serperia ao especializar-se na caça dos próprios construtos Guardiões que ali habitam. Embora completamente desprovido de olhos, compensa a cegueira com sentidos apuradíssimos e uma flexibilidade corporal impressionante que lhe permite esgueirar-se por fendas estreitas sem emitir som. Sua capacidade única de solidificar secreções em armas cortantes e sua boca ventral descomunal renderam-lhe entre os caçadores a alcunha temida de Assassino Perfurante.",
+    "tips": "Aproveite sua fraqueza ao elemento Gelo e fique atento às frestas e mudanças súbitas de direção, pois ele rasteja com extrema velocidade para emboscar alvos desprevenidos. Quando o Xu Wu erguer o corpo e abrir a boca ventral para seu ataque letal, um golpe poderoso bem posicionado pode interrompê-lo e derrubar a criatura.",
+    "habitats": [
+      "Ruínas de Serperia"
+    ]
+  },
+  "yama-tsukami": {
+    "title": "Deus da Montanha Flutuante",
+    "summary": "Um Dragão Ancião colossal de aparência bizarra que flutua serenamente pelos céus como uma ilha viva. Devorando terra e florestas inteiras, carrega árvores ancestrais crescendo densamente em seu dorso musgoso, sendo avistado em torno de uma torre remota e esquecida.",
+    "lore": "Uma das criaturas mais incomuns já registradas pela Guilda, o Yama Tsukami possui um corpo esférico gigantesco sustentado no ar por gases internos gerados pela digestão de enormes quantidades de solo e matéria orgânica. Quatro tentáculos maciços e uma boca descomunal repleta de dentes planos permitem que ele absorva árvores, água e até bandos de Grandes Insetos-Trovão, que expele durante a batalha para defender-se. Venerado em lendas antigas como uma divindade celeste feita da terra mais fértil, representa perigo grave caso sua rota de deriva ameace assentamentos humanos.",
+    "tips": "Dragão e Gelo são suas fraquezas principais; fique atento quando ele abrir a boca para sugar o ar, pois o vórtex puxa caçadores para dentro em um ataque fatal — use Bombas Tranquilizantes ou saia do alcance imediatamente. Aproveite os momentos em que ele pousa os tentáculos na plataforma da torre para atacar com força total.",
+    "habitats": [
+      "Grande Torre"
+    ]
+  },
+  "yian-garuga": {
+    "title": "Lobo Negro dos Céus",
+    "summary": "Uma Serpe Pássaro de temperamento explosivo, inconfundível por suas escamas negras endurecidas, juba roxa imponente e bico curvo e afiado. Extremamente astuto e agressivo, combina bicadas furiosas, chamas intensas e golpes giratórios com sua cauda venenosa.",
+    "lore": "Frequentemente descrito como o primo sombrio e solitário do Yian Kut-Ku, o Yian Garuga compensa seu porte relativamente compacto com uma ferocidade que faz até predadores muito maiores recuarem. Possui inteligência incomum em combate, chegando a evitar armadilhas simples e alternando rapidamente entre rugidos estridentes e mergulhos venenosos. Seu comportamento antissocial e sua carapaça densa nas asas e no dorso renderam-lhe o respeito cauteloso de todos os veteranos da Guilda.",
+    "tips": "Água é sua principal fraqueza; concentre ataques na cabeça e na cauda, pois suas asas são duras e fazem armas menos afiadas ricochetearem. Traga Antídotos contra o veneno da cauda e tome cuidado após seu rugido, pois ele frequentemente salta para trás em um giro venenoso imediato.",
+    "habitats": [
+      "Floresta Ancestral",
+      "Terras Guias",
+      "Floresta Primordial"
+    ]
+  },
+  "yian-kut-ku": {
+    "title": "Pássaro de Fogo Estranho",
+    "summary": "Serpássaros de bicos largos e orelhas enormes em forma de leque, famintos por insetos e ariscos por natureza, mas prontos para contra-atacar com chamas e investidas frenéticas quando ameaçados. Na Floresta Escarlate, costumam reunir-se em grandes bandos durante a estação da Abundância em busca de alimento e parceiros.",
+    "lore": "Considerado há gerações o rito de iniciação definitivo para caçadores que deixam o treinamento básico, o Yian Kut-Ku é um predador ágil de Konchu e outros insetos subterrâneos, os quais desenterra com seu bico robusto. Suas grandes orelhas funcionam tanto como radar auditivo para detectar presas quanto como indicador visual de seu estado físico, dobrando-se completamente para trás quando está fraco ou assustado. Apesar de seu jeito aparentemente cômico ao tropeçar durante investidas, suas rajadas de bolas de fogo e sua fúria repentina punem rapidamente qualquer excesso de confiança.",
+    "tips": "A audição aguçada do Yian Kut-Ku o torna vulnerável a Bombas Sônicas, que o atordoam e abrem brechas valiosas — mas prepare-se, pois ele se recupera enfurecido e muito mais agressivo. Explore sua fraqueza ao Gelo (ou Água em outras regiões) e mire na cabeça e nas asas macias.",
+    "habitats": [
+      "Floresta Escarlate",
+      "Escarpas Frígidas"
+    ]
+  },
+  "zamtrios": {
+    "title": "Tubarão da Geada",
+    "summary": "Um anfíbio predador que embosca suas vítimas a partir de águas congeladas, utilizando o frio extremo para paralisá-las. Ele secreta um fluido especial que recobre seu próprio corpo com uma armadura de gelo afiada e congela qualquer inimigo ao redor, tendo sapos como sua presa favorita.",
+    "lore": "Passando por uma metamorfose impressionante desde os pequenos Zamite parasitas até atingir a forma adulta, o Zamtrios domina os mares polares com três modos de combate completamente distintos. Em seu estado padrão, move-se com agilidade de tubarão sob o gelo; ao entrar em fúria, reveste-se de placas glaciais que ampliam o poder de suas garras e barbatanas; e, quando precisa esmagar adversários, infla o corpo até assumir uma proporção esférica gigantesca. Essa versatilidade faz dele um dos anfíbios mais imprevisíveis já catalogados pela Guilda.",
+    "tips": "Raio e Fogo são suas maiores fraquezas, sendo o Fogo excelente para quebrar sua armadura de gelo rapidamente. Quando ele inflar o corpo gigante, aproveite a maciez extrema de sua pele para causar dano pesado, mas mantenha Limpadores prontos contra o estado de Boneco de Neve e cuidado com seu feixe de gelo.",
+    "habitats": [
+      "Estreito Congelado",
+      "Cordilheira Ártica"
+    ]
+  },
+  "zinogre": {
+    "title": "Lobo do Trovão",
+    "summary": "Uma Serpe de Presas imponente cujo corpo é percorrido por faíscas elétricas, equipada com membros poderosos e garras afiadas que lhe permitem dominar terrenos montanhosos. Durante as caçadas, convoca enxames de Insetos-Trovão para amplificar sua força e atingir seu temível estado supercarregado.",
+    "lore": "Verdadeiro monarca das montanhas e florestas densas, o Zinogre mantém uma simbiose notável com os Insetos-Trovão, oferecendo abrigo em sua pelagem espessa e chifres carregados em troca da bioeletricidade produzida pelo enxame. Em combate, suas manobras acrobáticas combinam golpes de pata sísmicos, piruetas com a cauda e disparos de esferas elétricas que perseguem os oponentes. Quando finalmente uiva aos céus e alcança a carga máxima, suas placas dorsais se erguem e cada movimento irradia relâmpagos azulados de beleza e perigo inigualáveis.",
+    "tips": "Gelo é sua principal fraqueza, seguido por Água; pressione-o constantemente enquanto ele uiva para atrair Insetos-Trovão, pois interromper o carregamento atrasa seu estado supercarregado. Quando derrubado nesse estado, use uma rede de captura em suas costas para coletar Insetos-Trovão e reduzir sua carga elétrica.",
+    "habitats": [
+      "Floresta Ancestral",
+      "Planalto Coralino",
+      "Terras Guias"
+    ]
+  },
+  "zoh-shia": {
+    "title": "Guardião da Extinção",
+    "summary": "Um Guardião colossal criado em eras remotas para ser o salvador de Serperia, que passou séculos hibernando enquanto drenava a energia da Tocha Dracônica. Envolto em Leite de Serpe cristalizado capaz de regenerar ferimentos, libera explosões energéticas que cristalizam o terreno e ocultam, sob o manto branco, uma fúria sombria de tempos esquecidos.",
+    "lore": "Relíquia viva do auge e da queda da antiga civilização de Serperia, o Zoh Shia foi concebido como a arma definitiva capaz de defender o império contra ameaças catastróficas. Alimentado continuamente pela Tocha Dracônica nas profundezas das ruínas, seu corpo artificial desenvolveu uma casca branca cristalina que mascara uma natureza instável e aterradora, evocando memórias obscuras dos maiores Dragões Anciões da história. Quando sua armadura de Leite de Serpe se estilhaça em combate, o construto revela sua verdadeira essência sombria, fundindo fogo infernal e relâmpagos devastadores.",
+    "tips": "Aproveite sua fraqueza ao elemento Dragão e quebre os cristais brancos nas asas e na cabeça para conter sua reserva de energia; quando regenerarem, estarão mais frágeis e fáceis de destruir. Use munição elemental na atiradeira para detonar de longe os cristais espalhados pelo chão antes que o Zoh Shia os faça explodir contra você.",
+    "habitats": [
+      "Ruínas de Serperia"
+    ]
+  },
+  "zorah-magdaros": {
+    "title": "Montanha Vulcânica Viva",
+    "summary": "Um Dragão Ancião titânico que se ergue da terra como um vulcão ambulante, carregando magma incandescente em sua carapaça monumental. Sua migração rumo ao Novo Mundo e o destino final de sua jornada intrigaram profundamente a Comissão de Pesquisa.",
+    "lore": "Entre as maiores criaturas já avistadas na história de Monster Hunter, o Zorah Magdaros possui uma carapaça de rocha vulcânica tão imensa que abriga núcleos ativos de magma capazes de alterar a geografia por onde passa. Sua chegada ao Novo Mundo durante a Travessia dos Anciões ameaçou colapsar todo o continente, pois sua morte dentro do Fluxo Eterno teria desencadeado uma reação em cadeia de bioenergia catastrófica. Mesmo quando moribundo, apenas o esforço combinado de frotas inteiras, barricadas monumentais e o Mata-Dragões foi capaz de desviá-lo para o mar aberto.",
+    "tips": "Água e Dragão são suas maiores fraquezas; durante a primeira fase sobre suas costas, priorize destruir todos os núcleos de magma ativos e minere depósitos raros pelo caminho. Na barreira marítima, carregue e dispare os canhões constantemente, acione o Mata-Dragões quando ele se aproximar e use amarras para interromper seus disparos de lava.",
+    "habitats": [
+      "Grande Ravina",
+      "Fluxo Eterno"
+    ]
+  }
+}

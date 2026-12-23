@@ -1,0 +1,1543 @@
+[
+  {
+    "id": "desert-seltas-queen",
+    "name": "Desert Seltas Queen",
+    "speciesEn": "Neopteron",
+    "elementsEn": [
+      "Water"
+    ],
+    "ailmentsEn": [
+      "Soiled",
+      "Stun",
+      "Waterblight"
+    ],
+    "elementWeaknesses": {
+      "ice": 3,
+      "water": 2,
+      "thunder": 2
+    },
+    "games": [
+      "Monster Hunter 4 Ultimate"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "A large Neopteron known to use the pincers at the tip of its long tail to grasp male Seltas -- or anything it considers a threat. Once it has a male in its grasp, this Desert subspecies may even violently throw its mate at enemies.",
+    "enLore": ""
+  },
+  {
+    "id": "deviljho",
+    "name": "Deviljho",
+    "speciesEn": "Brute Wyvern",
+    "elementsEn": [
+      "Dragon"
+    ],
+    "ailmentsEn": [
+      "Defence Down",
+      "Dragonblight"
+    ],
+    "elementWeaknesses": {
+      "fire": 2,
+      "water": 2,
+      "thunder": 3,
+      "ice": 1,
+      "dragon": 3
+    },
+    "games": [
+      "Monster Hunter World",
+      "Monster Hunter Generations Ultimate",
+      "Monster Hunter 4 Ultimate",
+      "Monster Hunter 3 Ultimate"
+    ],
+    "habitats": [
+      "Ancient Forest",
+      "Coral Highlands",
+      "Wildspire Waste",
+      "Rotten Vale",
+      "Elder's Recess",
+      "Great Ravine",
+      "Confluence of Fates",
+      "Everstream",
+      "Caverns of El Dorado"
+    ],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "Due to its enhanced metabolism, Deviljho must constantly seek out prey. It is extremely violent, and known to snatch up large monsters in its powerful maw and flail them around.",
+    "enLore": ""
+  },
+  {
+    "id": "diablos",
+    "name": "Diablos",
+    "speciesEn": "Flying Wyvern",
+    "elementsEn": [],
+    "ailmentsEn": [],
+    "elementWeaknesses": {
+      "water": 2,
+      "thunder": 1,
+      "ice": 3,
+      "dragon": 2
+    },
+    "games": [
+      "Monster Hunter Rise",
+      "Monster Hunter World",
+      "Monster Hunter Generations Ultimate",
+      "Monster Hunter 4 Ultimate",
+      "Monster Hunter 3 Ultimate",
+      "Monster Hunter Freedom Unite"
+    ],
+    "habitats": [
+      "Wildspire Waste"
+    ],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "Known as the \"Tyrant of the Desert\". The Diablos is extremely territorial and will use its massive horns to charge at invaders, Diablos have the ability to borrow underground and use this ability to strike from below, however, their sensitive ears make them susceptible to Sonic Bombs. Despite their predatory appearance, they are herbivorous and mostly feed on cactus.",
+    "enLore": ""
+  },
+  {
+    "id": "dire-miralis",
+    "name": "Dire Miralis",
+    "speciesEn": "Elder Dragon",
+    "elementsEn": [
+      "Fire"
+    ],
+    "ailmentsEn": [
+      "Fireblight"
+    ],
+    "elementWeaknesses": {
+      "dragon": 3,
+      "ice": 2
+    },
+    "games": [
+      "Monster Hunter 3 Ultimate"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "Some legends consider this great dragon to be the devil fated to destroy the world, while others claim it is the giant who birthed creation. Is there any way for mere humans to quell its unending rage?",
+    "enLore": ""
+  },
+  {
+    "id": "dodogama",
+    "name": "Dodogama",
+    "speciesEn": "Fanged Wyvern",
+    "elementsEn": [],
+    "ailmentsEn": [
+      "Blastblight"
+    ],
+    "elementWeaknesses": {
+      "water": 2,
+      "thunder": 3,
+      "ice": 2,
+      "dragon": 1
+    },
+    "games": [
+      "Monster Hunter World"
+    ],
+    "habitats": [
+      "Elder's Recess"
+    ],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "A monster that devours rock as its primary diet. The Crystals it devours mix with its saliva to produce explosive minerals that it can spit at its enemies.",
+    "enLore": ""
+  },
+  {
+    "id": "doshaguma",
+    "name": "Doshaguma",
+    "speciesEn": "Fanged Beast",
+    "elementsEn": [],
+    "ailmentsEn": [],
+    "elementWeaknesses": {
+      "fire": 1
+    },
+    "games": [
+      "Monster Hunter Wilds"
+    ],
+    "habitats": [
+      "Planícies Zéfiras",
+      "Floresta Escarlate",
+      "Ruínas de Serperia"
+    ],
+    "ptDescription": "Feras de presas afiadas e territoriais que exibem tendências agressivas e habitam uma grande área. Às vezes são vistas em bandos.",
+    "ptTips": "Quando um Doshaguma fica com a vida baixa, seus ferimentos se abrem, expondo um ponto fraco. Contudo, ele fica mais agressivo, então cuidado com contra-ataques. Sua barriga, área mais macia e potencial ponto fraco, fica exposta ao se erguer sobre as patas traseiras. Use a mobilidade do monstro para atraí-lo até armadilhas de heras e rochas. Se um bando interferir em uma caçada, cápsulas de esterco são a solução.",
+    "enSummary": "Fanged beasts that are sometimes seen traveling in packs. Ruggedly built and extremely aggressive, Doshaguma won't hesitate to throw everything they've got at enemies - even other small monsters. They have been known to take prey back to their dens, which sometimes leads to violent disputes.",
+    "enLore": ""
+  },
+  {
+    "id": "dreadking-rathalos",
+    "name": "Dreadking Rathalos",
+    "speciesEn": "Flying Wyvern",
+    "elementsEn": [
+      "Fire"
+    ],
+    "ailmentsEn": [
+      "Fireblight",
+      "Noxious Poison"
+    ],
+    "elementWeaknesses": {
+      "dragon": 3,
+      "thunder": 2
+    },
+    "games": [
+      "Monster Hunter Generations Ultimate"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "Even among the rulers of the sky, the \"Dreadking\" is truly the king of kings. A giant, supported by wings as black as the scorched remains of its prey. Humans are usually unworthy of its attention, but it descends with fiery wrath upon intruders to its domain. Requires special permission to hunt.",
+    "enLore": ""
+  },
+  {
+    "id": "dreadqueen-rathian",
+    "name": "Dreadqueen Rathian",
+    "speciesEn": "Flying Wyvern",
+    "elementsEn": [
+      "Fire"
+    ],
+    "ailmentsEn": [
+      "Fireblight",
+      "Poison",
+      "Deadly Poison"
+    ],
+    "elementWeaknesses": {
+      "dragon": 3,
+      "thunder": 2
+    },
+    "games": [
+      "Monster Hunter Generations Ultimate"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "Every rose has its thorns. The \"Dreadqueen's\" thorns are barbs full of deadly venom, and they can scatter a purple cloud of suffocating death in any area she alights. She blooms proud and alone amidst her own desolation. Requires special permission to hunt.",
+    "enLore": ""
+  },
+  {
+    "id": "drilltusk-tetsucabra",
+    "name": "Drilltusk Tetsucabra",
+    "speciesEn": "Amphibian",
+    "elementsEn": [],
+    "ailmentsEn": [
+      "Fatigue",
+      "Stun"
+    ],
+    "elementWeaknesses": {
+      "water": 3,
+      "thunder": 2
+    },
+    "games": [
+      "Monster Hunter Generations Ultimate"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "An exceptionally large Tetsucabra with tusks that can drill through earth, or even metal. If the Drilltusk weren't constantly shattering boulders on its enemies or trying to crush them with its weight, one could almost appreciate the masterful way it digs. Requires special permission to hunt.",
+    "enLore": ""
+  },
+  {
+    "id": "duramboros",
+    "name": "Duramboros",
+    "speciesEn": "Brute Wyvern",
+    "elementsEn": [],
+    "ailmentsEn": [
+      "Stun"
+    ],
+    "elementWeaknesses": {
+      "fire": 3
+    },
+    "games": [
+      "Monster Hunter Generations Ultimate",
+      "Monster Hunter 3 Ultimate"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "Giant brute wyverns with hammer-like growths on their tails. They subsist on fallen or withered trees, often using their tails to knock said trees over. Researchers speculate that the lumps on their backs act as some sort of energy source.",
+    "enLore": ""
+  },
+  {
+    "id": "ebony-odogaron",
+    "name": "Ebony Odogaron",
+    "speciesEn": "Fanged Wyvern",
+    "elementsEn": [
+      "Dragon"
+    ],
+    "ailmentsEn": [
+      "Dragonblight",
+      "Bleeding"
+    ],
+    "elementWeaknesses": {
+      "water": 3
+    },
+    "games": [
+      "Monster Hunter World"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "This Odogaron subspecies is forever on the prowl for its next meal, and is often seen carrying fresh kills in its mouth. Reports indicate it goes into a frenzy upon eating.",
+    "enLore": ""
+  },
+  {
+    "id": "elderfrost-gammoth",
+    "name": "Elderfrost Gammoth",
+    "speciesEn": "Fanged Beast",
+    "elementsEn": [
+      "Ice"
+    ],
+    "ailmentsEn": [
+      "Iceblight",
+      "Snowman"
+    ],
+    "elementWeaknesses": {
+      "fire": 3,
+      "thunder": 2
+    },
+    "games": [
+      "Monster Hunter Generations Ultimate"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "A Gammoth so gargantuan, ancient and strong that it may be mistaken for the foot of a mountain. Its great age and mountain home have given it the nickname \"Elderfrost\". Very few people have ever seen it fight, but it sometimes causes wild blizzards that race down the mountain and ravage the plains. Requires special permission to hunt.",
+    "enLore": ""
+  },
+  {
+    "id": "emerald-congalala",
+    "name": "Emerald Congalala",
+    "speciesEn": "Fanged Beast",
+    "elementsEn": [
+      "Fire"
+    ],
+    "ailmentsEn": [
+      "Fireblight",
+      "Sleep",
+      "Soiled",
+      "Poison",
+      "Paralysis"
+    ],
+    "elementWeaknesses": {
+      "ice": 3
+    },
+    "games": [
+      "Monster Hunter 4 Ultimate",
+      "Monster Hunter Freedom Unite"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "A Congalala variant with green fur and a more prominent crest. Even more ravenous than ordinary Congalalas, they can store a greater amount of gas in their body, which means that they can produce a wider-reaching flatulence when threatened or provoked.",
+    "enLore": ""
+  },
+  {
+    "id": "espinas",
+    "name": "Espinas",
+    "speciesEn": "Flying Wyvern",
+    "elementsEn": [
+      "Fire"
+    ],
+    "ailmentsEn": [
+      "Poison",
+      "Paralysis"
+    ],
+    "elementWeaknesses": {
+      "ice": 3
+    },
+    "games": [
+      "Monster Hunter Rise"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "Flying Wyverns known for the red spikes on their tough green frame, forming both a means of attack and defense, thus generally keeping foes at bay. As a result, they are often seen sprawled out and relaxing in their domain. Once they sense danger, however, they expand their blood vessels to turn their hide and wing membranes a bright red, and they will run riot with noteworthy brutality.",
+    "enLore": ""
+  },
+  {
+    "id": "fatalis",
+    "name": "Fatalis",
+    "speciesEn": "Elder Dragon",
+    "elementsEn": [
+      "Fire",
+      "Dragon"
+    ],
+    "ailmentsEn": [
+      "Fireblight",
+      "Dragonblight"
+    ],
+    "elementWeaknesses": {
+      "dragon": 3,
+      "fire": 2
+    },
+    "games": [
+      "Monster Hunter World",
+      "Monster Hunter Generations Ultimate",
+      "Monster Hunter 4 Ultimate",
+      "Monster Hunter Freedom Unite"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "A legendary black dragon known only as Fatalis. Rumored to have destroyed a kingdom in a single night, and has taken its castle for a roost.",
+    "enLore": ""
+  },
+  {
+    "id": "flaming-espinas",
+    "name": "Flaming Espinas",
+    "speciesEn": "Flying Wyvern",
+    "elementsEn": [
+      "Fire"
+    ],
+    "ailmentsEn": [
+      "Fireblight",
+      "Poison"
+    ],
+    "elementWeaknesses": {
+      "water": 3
+    },
+    "games": [
+      "Monster Hunter Rise"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "An Espinas subspecies with a slightly more muted body color. The boldness of the standard Espinas remains: run-of-the-mill attacks won't rouse Flaming Espinas from their slumber. Their breath attack contains a powerful poison, and a dense acid that deteriorates armor. Take this attack head-on, and you won't stand a chance...",
+    "enLore": ""
+  },
+  {
+    "id": "frostfang-barioth",
+    "name": "Frostfang Barioth",
+    "speciesEn": "Flying Wyvern",
+    "elementsEn": [
+      "Ice"
+    ],
+    "ailmentsEn": [
+      "Iceblight"
+    ],
+    "elementWeaknesses": {
+      "fire": 3
+    },
+    "games": [
+      "Monster Hunter World"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "A Barioth variant capable of spewing a sub-zero breath attack that it uses to slow down prey. Be careful, as this attack can freeze you as well.",
+    "enLore": ""
+  },
+  {
+    "id": "fulgur-anjanath",
+    "name": "Fulgur Anjanath",
+    "speciesEn": "Brute Wyvern",
+    "elementsEn": [
+      "Thunder"
+    ],
+    "ailmentsEn": [
+      "Thunderblight"
+    ],
+    "elementWeaknesses": {
+      "water": 3,
+      "ice": 2
+    },
+    "games": [
+      "Monster Hunter World"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "Feared as the “Thunderjaw Wyvern”, this Anjanath subspecies electrifies its jaws and dorsal membrane with every blow.",
+    "enLore": ""
+  },
+  {
+    "id": "furious-rajang",
+    "name": "Furious Rajang",
+    "speciesEn": "Fanged Beast",
+    "elementsEn": [
+      "Thunder"
+    ],
+    "ailmentsEn": [
+      "Thunderblight"
+    ],
+    "elementWeaknesses": {
+      "ice": 3
+    },
+    "games": [
+      "Monster Hunter Rise",
+      "Monster Hunter World",
+      "Monster Hunter Generations Ultimate",
+      "Monster Hunter 4 Ultimate",
+      "Monster Hunter Freedom Unite"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "Furious Rajang are Rajang variants that are covered in golden fur. Normally Rajang return to their black-furred state after being agitated for a time to conserve energy, but these beasts have lost the ability to curb their anger. Outclassing the standard Rajang's attack power, they assault with seething rage. At the apex of their fury they become enraged and turn into destructive demons with electrified manes.",
+    "enLore": ""
+  },
+  {
+    "id": "gaismagorm",
+    "name": "Gaismagorm",
+    "speciesEn": "Elder Dragon",
+    "elementsEn": [],
+    "ailmentsEn": [
+      "Blastblight"
+    ],
+    "elementWeaknesses": {
+      "dragon": 3,
+      "thunder": 2
+    },
+    "games": [
+      "Monster Hunter Rise"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "A gargantuan monster living in the darkest depths since ancient times. Gaismagorm's rock-like forearms boast tenacious strength which allows it to burrow underground. It has a symbiotic relationship with the Qurio, and feeds on their life force for energy. Once it has chosen a place to nest, it collapses the surrounding rock bed to create an opening to the surface. The opening forms a massive crater in which it releases the Qurio through.",
+    "enLore": ""
+  },
+  {
+    "id": "gammoth",
+    "name": "Gammoth",
+    "speciesEn": "Fanged Beast",
+    "elementsEn": [
+      "Ice"
+    ],
+    "ailmentsEn": [
+      "Iceblight",
+      "Snowman"
+    ],
+    "elementWeaknesses": {
+      "fire": 3,
+      "thunder": 2
+    },
+    "games": [
+      "Monster Hunter Generations Ultimate"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "Found in the most frigid regions of the world, Gammoths are behemoths with massive tusks. Though they are herbivores, when provoked they will leverage their enormous weight and trunks to crush a threat. They can also shatter the snow covering their legs to damage nearby foes.",
+    "enLore": ""
+  },
+  {
+    "id": "garangolm",
+    "name": "Garangolm",
+    "speciesEn": "Fanged Beast",
+    "elementsEn": [
+      "Fire",
+      "Water"
+    ],
+    "ailmentsEn": [
+      "Fireblight",
+      "Waterblight"
+    ],
+    "elementWeaknesses": {
+      "fire": 3,
+      "water": 2,
+      "thunder": 2,
+      "ice": 2
+    },
+    "games": [
+      "Monster Hunter Rise"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "A monster characterized by its massive and rigid body. Garangolm are generally placid, living in regions with fertile soil. Their sap-like fluids can promote plant growth, gorging a symbiotic relationship with flora that grows in their bodies. They can also use that sap to harden plants or the surrounding soil, outfitting their bodies and enhancing their attacks.",
+    "enLore": ""
+  },
+  {
+    "id": "gendrome",
+    "name": "Gendrome",
+    "speciesEn": "Bird Wyvern",
+    "elementsEn": [],
+    "ailmentsEn": [
+      "Paralysis"
+    ],
+    "elementWeaknesses": {
+      "water": 3,
+      "ice": 2
+    },
+    "games": [
+      "Monster Hunter Generations Ultimate",
+      "Monster Hunter 4 Ultimate",
+      "Monster Hunter Freedom Unite"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "Alpha monsters that lead Genprey packs. Larger than their brothers and with a more prominent crest, Gendrome use the venom in their highly evolved fangs and claws to paralyze their prey.",
+    "enLore": ""
+  },
+  {
+    "id": "giadrome",
+    "name": "Giadrome",
+    "speciesEn": "Bird Wyvern",
+    "elementsEn": [
+      "Ice"
+    ],
+    "ailmentsEn": [
+      "Snowman",
+      "Iceblight"
+    ],
+    "elementWeaknesses": {
+      "fire": 3
+    },
+    "games": [
+      "Monster Hunter Generations Ultimate",
+      "Monster Hunter Freedom Unite"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "Alpha monsters that lead Giaprey packs. They sport splendid crests and are much bigger than Giaprey they lead. They spit ice with deadly accuracy, and woe betide the Hunter who gets caught in it.",
+    "enLore": ""
+  },
+  {
+    "id": "gigginox",
+    "name": "Gigginox",
+    "speciesEn": "Flying Wyvern",
+    "elementsEn": [],
+    "ailmentsEn": [
+      "Poison",
+      "Deadly Poison"
+    ],
+    "elementWeaknesses": {
+      "fire": 3
+    },
+    "games": [
+      "Monster Hunter 3 Ultimate"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "Wyverns that inhabit the Tundra. Gigginox live in darkness and thus have degraded vision; they detect prey via body heat, then attack with poison. When excited, their color changes and parts of their body harden. Extremely fertile, laying innumerable eggs.",
+    "enLore": ""
+  },
+  {
+    "id": "glacial-agnaktor",
+    "name": "Glacial Agnaktor",
+    "speciesEn": "Leviathan",
+    "elementsEn": [
+      "Ice",
+      "Water"
+    ],
+    "ailmentsEn": [
+      "Iceblight",
+      "Waterblight"
+    ],
+    "elementWeaknesses": {
+      "fire": 3,
+      "dragon": 2
+    },
+    "games": [
+      "Monster Hunter 3 Ultimate"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "A Tundra-based subspecies of Agnaktor that spits powerful jets of water. Its sharp beak allows it to burrow into the permafrost and clad itself in a layer of ice. This icy armor can only be melted with heat-based attacks.",
+    "enLore": ""
+  },
+  {
+    "id": "glavenus",
+    "name": "Glavenus",
+    "speciesEn": "Brute Wyvern",
+    "elementsEn": [
+      "Fire"
+    ],
+    "ailmentsEn": [
+      "Fireblight"
+    ],
+    "elementWeaknesses": {
+      "water": 3,
+      "dragon": 2
+    },
+    "games": [
+      "Monster Hunter World",
+      "Monster Hunter Generations Ultimate"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "A brute wyvern that wields its heavy blue tail like a blade. It grows hotter and more keen with each strike until it glows red.",
+    "enLore": ""
+  },
+  {
+    "id": "gobul",
+    "name": "Gobul",
+    "speciesEn": "Leviathan",
+    "elementsEn": [
+      "Water"
+    ],
+    "ailmentsEn": [
+      "Paralysis",
+      "Stun"
+    ],
+    "elementWeaknesses": {
+      "thunder": 3,
+      "fire": 2
+    },
+    "games": [
+      "Monster Hunter 3 Ultimate"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "Monsters with strong camouflage skills and powerful neurotoxins. Poor swimmers, Gobul conceal themselves and lure prey by imitating plants with their barbels. Can reportedly swallow Epioth whole. They love frogs.",
+    "enLore": ""
+  },
+  {
+    "id": "gogmazios",
+    "name": "Gogmazios",
+    "speciesEn": "Elder Dragon",
+    "elementsEn": [
+      "Fire"
+    ],
+    "ailmentsEn": [
+      "Fireblight",
+      "Tarred"
+    ],
+    "elementWeaknesses": {},
+    "games": [
+      "Monster Hunter Wilds",
+      "Monster Hunter 4 Ultimate"
+    ],
+    "habitats": [
+      "Bacia Oleídea"
+    ],
+    "ptDescription": "Um misterioso dragão ancião, coberto da cabeça à cauda por um líquido viscoso preto, encontrado hibernando sob Azuz.",
+    "ptTips": "O óleo que recobre o corpo de Gogmazios pode ser amolecido com ataques de fogo, facilitando acertá-lo e expondo a fraqueza ao elemento dragão. Saber quando usar cada elemento é crucial. Fragmentos de armas são visíveis em partes do seu corpo. Quebre-as para obter materiais. Atacá-lo enquanto voa quebrará a postura dele. Cuidado com a explosão acionada pelo sopro de fogo dele no estado gasoso.",
+    "enSummary": "A mysterious elder dragon covered head to tail in a viscous black liquid that was found hibernating in an underground expanse beneath Azuz. It has reportedly been raiding weapon stockpiles across the land to slake its need for gunpowder, and during these confrontations various items have adhered to its body. Among these, most remarkably, is a formidable ancient weapon the likes of which has not been seen in ages.",
+    "enLore": ""
+  },
+  {
+    "id": "gold-rathian",
+    "name": "Gold Rathian",
+    "speciesEn": "Flying Wyvern",
+    "elementsEn": [
+      "Fire"
+    ],
+    "ailmentsEn": [
+      "Fireblight",
+      "Poison",
+      "Noxious Poison"
+    ],
+    "elementWeaknesses": {
+      "thunder": 3,
+      "water": 2
+    },
+    "games": [
+      "Monster Hunter Rise",
+      "Monster Hunter World",
+      "Monster Hunter Generations Ultimate",
+      "Monster Hunter 4 Ultimate",
+      "Monster Hunter 3 Ultimate",
+      "Monster Hunter Freedom Unite"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "A rare species of Rathian covered in shimmering golden scales. Known as the Gold Fire Wyvern, or alternatively the Golden Moon, as inspired by their divine appearance. These wyverns are infamous for their strong scales and attacks with their reinforced tails, giving these beasts exceptional combat ability. In battle, their attacks grow only more intense when in their Incandescent state.",
+    "enLore": ""
+  },
+  {
+    "id": "goldbeard-ceadeus",
+    "name": "Goldbeard Ceadeus",
+    "speciesEn": "Elder Dragon",
+    "elementsEn": [
+      "Water"
+    ],
+    "ailmentsEn": [
+      "Waterblight"
+    ],
+    "elementWeaknesses": {
+      "dragon": 3
+    },
+    "games": [
+      "Monster Hunter 3 Ultimate"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "A rarely-seen subspecies of Ceadeus confirmed to exist deep within ocean ruins. The golden light they cast in the dark depths befits a creature of such legendary status. Sadly, little is known about their relationship to the standard Ceadeus.",
+    "enLore": ""
+  },
+  {
+    "id": "gore-magala",
+    "name": "Gore Magala",
+    "speciesEn": "Demi Elder",
+    "elementsEn": [],
+    "ailmentsEn": [
+      "Frenzy Virus"
+    ],
+    "elementWeaknesses": {
+      "fire": 1,
+      "dragon": 1
+    },
+    "games": [
+      "Monster Hunter Wilds",
+      "Monster Hunter Rise",
+      "Monster Hunter Generations Ultimate",
+      "Monster Hunter 4 Ultimate"
+    ],
+    "habitats": [
+      "Ruínas de Serperia",
+      "Escarpas Frígidas"
+    ],
+    "ptDescription": "Monstros cobertos por grandes asas, parecendo um sobretudo preto. Não possuem olhos, por isso usam as escamas para detectar suas presas.",
+    "ptTips": "Gore Magala usa suas asas para atacar sem parar qualquer coisa que detectar com suas escamas sensoriais. Se um caçador contrair Cólera, sua cura natural será reduzida e o dano recebido será aumentado. No entanto, caçadores experientes sabem que é melhor atacar sem parar para acelerar o metabolismo antes que o vírus seja ativado, evitando efeitos negativos. Foque na cabeça para acabar com a Cólera do Gore Magala.",
+    "enSummary": "Monsters that drape themselves in their great wings, like a black overcoat. They have no eye sensory organs, so instead they use a scattering of fine scales from their wings to locate prey. When their sensory capacity increases, antennae appear on their heads and they unfurl their wings, entering the aggressive Frenzy State. Their black scales can Frenzy other creatures as well, making them fearsome adversaries.",
+    "enLore": ""
+  },
+  {
+    "id": "goss-harag",
+    "name": "Goss Harag",
+    "speciesEn": "Fanged Beast",
+    "elementsEn": [
+      "Ice"
+    ],
+    "ailmentsEn": [
+      "Iceblight"
+    ],
+    "elementWeaknesses": {
+      "fire": 3,
+      "thunder": 2
+    },
+    "games": [
+      "Monster Hunter Rise"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "A Fanged Beast roaming snowy plains in search of prey. Its body is covered in fur so thick it keeps out the harsh frost. It can inhale the cold air to freeze its own bodily fluids and then spit them out to create icy blades on its arms. When riled up, it turns red and becomes exceedingly dangerous.",
+    "enLore": ""
+  },
+  {
+    "id": "gravios",
+    "name": "Gravios",
+    "speciesEn": "Flying Wyvern",
+    "elementsEn": [
+      "Fire"
+    ],
+    "ailmentsEn": [
+      "Fireblight",
+      "Sleep"
+    ],
+    "elementWeaknesses": {
+      "water": 1,
+      "dragon": 1
+    },
+    "games": [
+      "Monster Hunter Wilds",
+      "Monster Hunter Generations Ultimate",
+      "Monster Hunter 4 Ultimate",
+      "Monster Hunter Freedom Unite"
+    ],
+    "habitats": [
+      "Bacia Oleídea",
+      "Ruínas de Serperia"
+    ],
+    "ptDescription": "Grandes serpes encontradas na Bacia Oleídea. Suas carapaças superdesenvolvidas repelem ataques e emitem poderosos raios de calor.",
+    "ptTips": "Não é fácil romper a armadura pesada que protege um Gravios da cabeça até as garras, mas ataques repetidos em algum momento fazem uma rachadura. Isso, e a fraqueza que um Gravios expõe em sua carapaça durante certos ataques, serão a sua chance de usar Ataques Focais, destruí-lo pouco a pouco e criar ainda mais oportunidades.",
+    "enSummary": "Large wyverns found in Oilwell Basin. They have a developed physique, powerful heat rays, and a host of gases they can emit from their body. Their bony carapaces are famously tough but expose a surprisingly brittle interior once destroyed.",
+    "enLore": ""
+  },
+  {
+    "id": "great-baggi",
+    "name": "Great Baggi",
+    "speciesEn": "Bird Wyvern",
+    "elementsEn": [],
+    "ailmentsEn": [
+      "Sleep"
+    ],
+    "elementWeaknesses": {
+      "fire": 3
+    },
+    "games": [
+      "Monster Hunter Rise",
+      "Monster Hunter 3 Ultimate"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "A carnivorous bird wyvern. Noted for their projecting cranial crests and bluish-white skin that's adapted to snowy climates. Great Baggi craftily command other Baggi to surround their prey and stun them with a tranquilizing fluid.",
+    "enLore": ""
+  },
+  {
+    "id": "great-girros",
+    "name": "Great Girros",
+    "speciesEn": "Fanged Wyvern",
+    "elementsEn": [],
+    "ailmentsEn": [
+      "Paralysis"
+    ],
+    "elementWeaknesses": {
+      "fire": 2,
+      "water": 3,
+      "ice": 2,
+      "dragon": 1
+    },
+    "games": [
+      "Monster Hunter World"
+    ],
+    "habitats": [
+      "Rotten Vale"
+    ],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "A monster that scavenges for meals dropped from the Coral Highlands. It acts as the alpha leader of a Girros pack, and sports giant fangs that paralyze its prey.",
+    "enLore": ""
+  },
+  {
+    "id": "great-izuchi",
+    "name": "Great Izuchi",
+    "speciesEn": "Bird Wyvern",
+    "elementsEn": [],
+    "ailmentsEn": [],
+    "elementWeaknesses": {
+      "thunder": 3,
+      "water": 2
+    },
+    "games": [
+      "Monster Hunter Rise"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "The alpha Izuchi of its pack, identified by its larger build, upended white fur and scythe-like tail. A Great Izuchi forms a herd of many smaller Izuchi and selects two from the group to accompany it on territory patrols. Once it spots prey or senses danger, the Great Izuchi issues commands to their fellow Izuchi, and coordinates their movements. Take care that you don't get overwhelmed.",
+    "enLore": ""
+  },
+  {
+    "id": "great-jaggi",
+    "name": "Great Jaggi",
+    "speciesEn": "Bird Wyvern",
+    "elementsEn": [],
+    "ailmentsEn": [],
+    "elementWeaknesses": {
+      "fire": 3
+    },
+    "games": [
+      "Monster Hunter 4 Ultimate",
+      "Monster Hunter 3 Ultimate"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "The commanding alpha male of Jaggi packs. Most males leave the group upon reaching maturity, returning to compete with others. The dominant male then becomes a Great Jaggi. Apparently, they can issue fairly complex orders via howling.",
+    "enLore": ""
+  },
+  {
+    "id": "great-jagras",
+    "name": "Great Jagras",
+    "speciesEn": "Fanged Wyvern",
+    "elementsEn": [],
+    "ailmentsEn": [],
+    "elementWeaknesses": {
+      "fire": 3,
+      "thunder": 2,
+      "ice": 2,
+      "dragon": 1
+    },
+    "games": [
+      "Monster Hunter World"
+    ],
+    "habitats": [
+      "Ancient Forest"
+    ],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "The pack leader of the Jagras. When hungry, Great Jagras are known to attack monsters even stronger than themselves. It balloons to unbelievable proportions after swallowing prey.",
+    "enLore": ""
+  },
+  {
+    "id": "great-maccao",
+    "name": "Great Maccao",
+    "speciesEn": "Bird Wyvern",
+    "elementsEn": [],
+    "ailmentsEn": [],
+    "elementWeaknesses": {
+      "fire": 3
+    },
+    "games": [
+      "Monster Hunter Generations Ultimate"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "Leader of the pack-hunting Maccao, the Great Maccao is easily spotted by its large size and feather-like yellow crest. It can balance on its tail and spring forward for a deadly strike, but when weakened, its lesser Maccao cousins are quick to turn tail and run.",
+    "enLore": ""
+  },
+  {
+    "id": "great-wroggi",
+    "name": "Great Wroggi",
+    "speciesEn": "Bird Wyvern",
+    "elementsEn": [],
+    "ailmentsEn": [
+      "Poison"
+    ],
+    "elementWeaknesses": {
+      "ice": 3
+    },
+    "games": [
+      "Monster Hunter Rise",
+      "Monster Hunter 3 Ultimate"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "Wroggi are bird wyverns that travel in packs that are led by largest and most toxic member. Be careful when one raises its head and its poison sac expands—that signals that it's about to spit a cloud of poisonous mist.",
+    "enLore": ""
+  },
+  {
+    "id": "green-nargacuga",
+    "name": "Green Nargacuga",
+    "speciesEn": "Flying Wyvern",
+    "elementsEn": [],
+    "ailmentsEn": [
+      "Stun"
+    ],
+    "elementWeaknesses": {
+      "thunder": 3,
+      "fire": 2
+    },
+    "games": [
+      "Monster Hunter 3 Ultimate"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "A Nargacuga subspecies with mottled fur that allows it to blend into the foliage of verdant areas like the Flooded Forest and the Deserted Island. It is quite skilled in the use of its tail, the spikes of which are said to be extremely deadly.",
+    "enLore": ""
+  },
+  {
+    "id": "green-plesioth",
+    "name": "Green Plesioth",
+    "speciesEn": "Piscine Wyvern",
+    "elementsEn": [
+      "Water"
+    ],
+    "ailmentsEn": [
+      "Sleep",
+      "Waterblight"
+    ],
+    "elementWeaknesses": {
+      "thunder": 3,
+      "fire": 2
+    },
+    "games": [
+      "Monster Hunter 3 Ultimate",
+      "Monster Hunter Freedom Unite"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "A subspecies of Plesioth with jade-green scales. Though primarily aquatic, the creature's movements are equally adept both in and out of water. When enraged, it has a habit of surfacing to rampage on land.",
+    "enLore": ""
+  },
+  {
+    "id": "grimclaw-tigrex",
+    "name": "Grimclaw Tigrex",
+    "speciesEn": "Flying Wyvern",
+    "elementsEn": [],
+    "ailmentsEn": [
+      "Iceblight",
+      "Waterblight"
+    ],
+    "elementWeaknesses": {
+      "thunder": 3,
+      "dragon": 2
+    },
+    "games": [
+      "Monster Hunter Generations Ultimate"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "Highly developed physical strength lets it trample anything in its way, and its raw power overwhelms the so-called technological strengths that humans have spent centuries cultivating. Even veteran hunters shudder at its name, \"Grimclaw.\" Requires special permission to hunt.",
+    "enLore": ""
+  },
+  {
+    "id": "guardian-arkveld",
+    "name": "Guardian Arkveld",
+    "speciesEn": "Construct",
+    "elementsEn": [
+      "Dragon"
+    ],
+    "ailmentsEn": [
+      "Dragonblight"
+    ],
+    "elementWeaknesses": {
+      "dragon": 1
+    },
+    "games": [
+      "Monster Hunter Wilds"
+    ],
+    "habitats": [
+      "Ruínas de Serperia"
+    ],
+    "ptDescription": "Espécie artificial criada por uma civilização antiga com base em um monstro lendário e que se supunha extinto chamado Arkveld.",
+    "ptTips": "O Arkveld Guardião usa correlâminas retráteis em suas asas para atacar. Como em outros Guardiões, as lâminas são usadas para absorver e liberar energia, mas também converter a energia em elemento dragão e descarregá-la, causando uma explosão do mesmo elemento se o ataque entrar em contato com Cristais de Serpil. Os cristais criados por seus ataques explodem com a interferência elemental, tornando eficaz o uso da Atiradeira.",
+    "enSummary": "An artificial species created by an ancient civilization and imbued with the power of a monster called Arkveld. It cannot reproduce and does not require food, relying instead on Wyvern Milk for energy. In addition to absorbing and discharging energy the way other Guardians do, Guardian Arkveld can also absorb elemental energy through the chainblades on its wings and use it for sustenance.",
+    "enLore": ""
+  },
+  {
+    "id": "guardian-doshaguma",
+    "name": "Guardian Doshaguma",
+    "speciesEn": "Construct",
+    "elementsEn": [],
+    "ailmentsEn": [],
+    "elementWeaknesses": {
+      "fire": 1
+    },
+    "games": [
+      "Monster Hunter Wilds"
+    ],
+    "habitats": [
+      "Ruínas de Serperia"
+    ],
+    "ptDescription": "Espécie artificial criada por uma civilização antiga com o poder de um Doshaguma. Possuem corpos muito robustos e podem cuspir ácido.",
+    "ptTips": "A maioria dos ataques do Doshaguma Guardião são golpes amplos com os braços. São lentos, mas os ataques com energia de Guardião causam grandes explosões. Cuidado com o ácido em sua saliva, pois diminui a defesa temporariamente. Ao lidar de forma correta com seus ataques braçais, é possível expor um importante ponto fraco. Os cristais criados por seus ataques explodem em caso de interferência elemental, tornando eficaz o uso da Atiradeira.",
+    "enSummary": "An artificial monster species created by an ancient civilization and imbued with Doshaguma's power. Guardian Doshaguma cannot reproduce and do not require food, relying instead on Wyvern Milk for energy. While anything but agile, they're tough enough to charge right through attacks without flinching, making them extremely dangerous.",
+    "enLore": ""
+  },
+  {
+    "id": "guardian-ebony-odogaron",
+    "name": "Guardian Ebony Odogaron",
+    "speciesEn": "Construct",
+    "elementsEn": [
+      "Dragon"
+    ],
+    "ailmentsEn": [
+      "Bleeding",
+      "Dragonblight"
+    ],
+    "elementWeaknesses": {
+      "water": 1
+    },
+    "games": [
+      "Monster Hunter Wilds"
+    ],
+    "habitats": [
+      "Ruínas de Serperia"
+    ],
+    "ptDescription": "Espécie artificial criada por uma civilização antiga com o poder de um Odogaron Negro. Usa as garras dianteiras em perigosos ataques em série.",
+    "ptTips": "O Odogaron Negro Guardião é conhecido por suas enormes garras sangrantes e caudas hábeis, ambas influenciadas pela energia de Guardião, que desencadeia explosões. O contato entre ataques elementais de dragão com Cristais de Serpil causará uma explosão do mesmo elemento. Contudo, como os cristais são ativados por interferência elemental, munição de Atiradeira também pode ser usada de forma eficaz.",
+    "enSummary": "An artificial monster species created by an ancient civilization and imbued with Ebony Odogaron's power. Guardian Ebony Odogaron cannot reproduce and do not require food, relying instead on Wyvern Milk for energy. They will attempt to corner targets with flurries of attacks from their well-developed claws and tails.",
+    "enLore": ""
+  },
+  {
+    "id": "guardian-fulgur-anjanath",
+    "name": "Guardian Fulgur Anjanath",
+    "speciesEn": "Construct",
+    "elementsEn": [
+      "Thunder"
+    ],
+    "ailmentsEn": [
+      "Thunderblight"
+    ],
+    "elementWeaknesses": {
+      "ice": 1
+    },
+    "games": [
+      "Monster Hunter Wilds"
+    ],
+    "habitats": [
+      "Ruínas de Serperia"
+    ],
+    "ptDescription": "Espécie artificial criada por uma civilização antiga com o poder de um Anjanath Fulgurante. Podem descarregar raios e têm uma mordida feroz.",
+    "ptTips": "Caçadores devem tomar cuidado com as mordidas e os raios do Anjanath Fulgurante Guardião. Seus ataques de raios são uma ameaça e suas presas possuem energia de Guardião, causando explosões em grande escala. Tente derrubá-los atacando agressivamente suas pernas. Os cristais formados por seus ataques explodirão com interferência elemental, então munição de Atiradeira também pode ser eficaz.",
+    "enSummary": "An artificial monster species created by an ancient civilization and imbued with Fulgur Anjanath's power. Guardian Fulgur Anjanath cannot reproduce and do not require food, relying instead on Wyvern Milk for energy. Not only can the lightning charged in their bodies be released as an attack, they can also use it to empower themselves and perform vicious biting attacks.",
+    "enLore": ""
+  },
+  {
+    "id": "guardian-rathalos",
+    "name": "Guardian Rathalos",
+    "speciesEn": "Construct",
+    "elementsEn": [
+      "Fire"
+    ],
+    "ailmentsEn": [
+      "Fireblight",
+      "Poison"
+    ],
+    "elementWeaknesses": {
+      "dragon": 1
+    },
+    "games": [
+      "Monster Hunter Wilds"
+    ],
+    "habitats": [
+      "Ruínas de Serperia"
+    ],
+    "ptDescription": "Espécie artificial criada por uma civilização antiga com o poder de Rathalos. Cuidado com a energia emitida pelos ataques com suas garras.",
+    "ptTips": "A energia singular dos ataques com garra de um Rathalos Guardião é explosiva e perigosa. Essa energia faz com que o leite de serpe no chão seja cristalizado e, se os ataques de fogo dele atingirem os cristais, causarão uma explosão do mesmo elemento. Como esses cristais são ativados por uma interferência elemental, munição de Atiradeira pode ser usada de forma eficaz contra eles.",
+    "enSummary": "An artificial monster species created by an ancient civilization and imbued with Rathalos's power. Guardian Rathalos cannot reproduce and do not require food, relying instead on Wyvern Milk for energy. Just like the original Rathalos, they are superior fliers and will attack more violently with their claws while airborne.",
+    "enLore": ""
+  },
+  {
+    "id": "gypceros",
+    "name": "Gypceros",
+    "speciesEn": "Bird Wyvern",
+    "elementsEn": [],
+    "ailmentsEn": [
+      "Poison",
+      "Stun"
+    ],
+    "elementWeaknesses": {
+      "fire": 1
+    },
+    "games": [
+      "Monster Hunter Wilds",
+      "Monster Hunter Generations Ultimate",
+      "Monster Hunter 4 Ultimate",
+      "Monster Hunter Freedom Unite"
+    ],
+    "habitats": [
+      "Bacia Oleídea",
+      "Planícies Zéfiras",
+      "Ruínas de Serperia",
+      "Escarpas Frígidas"
+    ],
+    "ptDescription": "Monstros que usam sua crista para atordoar seus inimigos com luzes piscantes, antes de eliminarem a presa com sua saliva venenosa.",
+    "ptTips": "Ao encarar um Gypceros, o caçador precisa lidar com dois obstáculos: o veneno e os clarões. O veneno se acumula, limitando os movimentos, mas um pouco de musgo d'água cuidará disso. Quanto aos clarões, destruir a crista dará um fim neles, mas até lá é uma boa ideia procurar abrigo. Se notar a crista brilhando antes do ataque, você ainda estará no raio do perigo ofuscante.",
+    "enSummary": "Wyverns that can stun enemies by striking their prominent crests to produce powerful flashes of light. Their stretchy, rubbery hide resists blunt impacts and reduces the effectiveness of shock traps. A smart hunter knows to maneuver carefully around the poisonous filth they spew, which drips from ceilings or down slopes.",
+    "enLore": ""
+  },
+  {
+    "id": "hallowed-jhen-mohran",
+    "name": "Hallowed Jhen Mohran",
+    "speciesEn": "Elder Dragon",
+    "elementsEn": [],
+    "ailmentsEn": [],
+    "elementWeaknesses": {
+      "fire": 3
+    },
+    "games": [
+      "Monster Hunter 3 Ultimate"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "A subspecies of Jhen Mohran whose appearance has been likened to a crystal shimmering in the darkness. It inspires such awe and wonder that news of a sighting draws a stampede of hunters from across the land.",
+    "enLore": ""
+  },
+  {
+    "id": "hellblade-glavenus",
+    "name": "Hellblade Glavenus",
+    "speciesEn": "Brute Wyvern",
+    "elementsEn": [
+      "Fire"
+    ],
+    "ailmentsEn": [
+      "Fireblight",
+      "Blastblight"
+    ],
+    "elementWeaknesses": {
+      "water": 3,
+      "ice": 2
+    },
+    "games": [
+      "Monster Hunter Generations Ultimate"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "A Glavenus whose intense heat is akin to an active volcano. It can blast apart stone with a single breath, and incinerate mountains with a single swipe of its red-hot tail. The \"Hellblade\" requires a special permission to hunt.",
+    "enLore": ""
+  },
+  {
+    "id": "hirabami",
+    "name": "Hirabami",
+    "speciesEn": "Leviathan",
+    "elementsEn": [
+      "Ice"
+    ],
+    "ailmentsEn": [
+      "Iceblight"
+    ],
+    "elementWeaknesses": {
+      "fire": 1
+    },
+    "games": [
+      "Monster Hunter Wilds"
+    ],
+    "habitats": [
+      "Ruínas de Serperia",
+      "Escarpas Frígidas"
+    ],
+    "ptDescription": "Leviatãs que habitam as Escarpas Frígidas. Possuem uma cauda afiada em forma de pinça e uma membrana no pescoço que absorve vento para mantê-los no alto.",
+    "ptTips": "Hirabami consegue se manter no alto e se mover com agilidade entre o chão e o céu. Cuidado com as garras de sua cauda, mas, ao defender um ataque corretamente, é possível abrir espaço para um contra-ataque. Destruir a membrana em seu pescoço faz com que ele baixe a guarda enquanto está no alto. Além disso, atingir o ferimento aberto em sua membrana pode derrubá-lo, o que faz dela um alvo ideal.",
+    "enSummary": "Leviathans that inhabit the Iceshard Cliffs. They have sharp, pincer-like tails and peculiar membrans on their necks that catch the wind and keep them aloft. Hirabami can sometimes be sighted nesting in groups along the cliffs, using their scales or foreclaws to cling to walls or ceiling while they sleep.",
+    "enLore": ""
+  },
+  {
+    "id": "hypnocatrice",
+    "name": "Hypnocatrice",
+    "speciesEn": "Bird Wyvern",
+    "elementsEn": [],
+    "ailmentsEn": [
+      "Sleep"
+    ],
+    "elementWeaknesses": {
+      "fire": 3
+    },
+    "games": [
+      "Monster Hunter Freedom Unite"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "A rust-colored bird wyvern with beautiful tail feathers found mainly in forests. A highly pacifistic wyvern by nature, it breathes sleeping gas on its enemies and prey alike. Its strong, developed legs pack a serious punch, so be careful!",
+    "enLore": ""
+  },
+  {
+    "id": "iodrome",
+    "name": "Iodrome",
+    "speciesEn": "Bird Wyvern",
+    "elementsEn": [],
+    "ailmentsEn": [
+      "Poison"
+    ],
+    "elementWeaknesses": {
+      "thunder": 3,
+      "water": 2
+    },
+    "games": [
+      "Monster Hunter Generations Ultimate",
+      "Monster Hunter 4 Ultimate",
+      "Monster Hunter Freedom Unite"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "Alpha monsters that lead Ioprey. Larger than their brothers and with a more prominent crest, Iodrome spit a poison that slowly saps the life from their prey. They are found primarily in subtropical zones.",
+    "enLore": ""
+  },
+  {
+    "id": "ivory-lagiacrus",
+    "name": "Ivory Lagiacrus",
+    "speciesEn": "Leviathan",
+    "elementsEn": [
+      "Thunder",
+      "Water"
+    ],
+    "ailmentsEn": [
+      "Thunderblight",
+      "Waterblight"
+    ],
+    "elementWeaknesses": {
+      "fire": 3,
+      "dragon": 2
+    },
+    "games": [
+      "Monster Hunter 3 Ultimate"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "A subspecies of Lagiacrus with a beautiful ivory carapace. It has exceptional mobility while on land, and its charge and breath attacks are nothing short of devastating. The electrical charges it emits when enraged are truly fearsome.",
+    "enLore": ""
+  },
+  {
+    "id": "jade-barroth",
+    "name": "Jade Barroth",
+    "speciesEn": "Brute Wyvern",
+    "elementsEn": [
+      "Ice"
+    ],
+    "ailmentsEn": [
+      "Snowman",
+      "Iceblight"
+    ],
+    "elementWeaknesses": {
+      "fire": 3,
+      "thunder": 2
+    },
+    "games": [
+      "Monster Hunter 3 Ultimate"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "A subspecies of Barroth found in colder climates. Lacking mud, they coat themselves with snow and ice, which can be flung at perceived threats. They are known for bashing their overgrown crowns into the ice, and subsist primarily on Bnahabra.",
+    "enLore": ""
+  },
+  {
+    "id": "jhen-mohran",
+    "name": "Jhen Mohran",
+    "speciesEn": "Elder Dragon",
+    "elementsEn": [],
+    "ailmentsEn": [],
+    "elementWeaknesses": {
+      "dragon": 3,
+      "ice": 2
+    },
+    "games": [
+      "Monster Hunter 3 Ultimate"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "Rare ore can be mined from these enormous dragons' backs; thus they are considered prosperity symbols. They swallow vast amounts of organic material and are always surrounded by scavenging Delex, which sailors use to locate them.",
+    "enLore": ""
+  },
+  {
+    "id": "jin-dahaad",
+    "name": "Jin Dahaad",
+    "speciesEn": "Leviathan",
+    "elementsEn": [
+      "Ice"
+    ],
+    "ailmentsEn": [
+      "Iceblight"
+    ],
+    "elementWeaknesses": {
+      "fire": 1
+    },
+    "games": [
+      "Monster Hunter Wilds"
+    ],
+    "habitats": [
+      "Escarpas Frígidas"
+    ],
+    "ptDescription": "Um leviatã que fica no topo do ecossistema das Escarpas Frígidas. Gera ar frio através de órgãos de resfriamento espalhados por seu enorme corpo.",
+    "ptTips": "Cada parte do enorme corpo do Jin Dahaad é capaz de poderosos ataques congelantes. Diminua suas capacidades ofensivas atacando as cristas que ele usa para resfriar. As cristas maiores nas costas são particularmente poderosas e devem ser destruídas, mas seu couro é muito resistente, a menos que as outras cristas sejam eliminadas primeiro.",
+    "enSummary": "A leviathan that sits at the peak of the Iceshard Cliffs' ecosystem. It surrounds its massive form in cold temperatures via ridge-like cooling organs across its body; the frost its limbs produce doubles as a potent weapon and a way to travel along walls and floating rocks.",
+    "enLore": ""
+  },
+  {
+    "id": "jyuratodus",
+    "name": "Jyuratodus",
+    "speciesEn": "Piscine Wyvern",
+    "elementsEn": [
+      "Water"
+    ],
+    "ailmentsEn": [
+      "Waterblight",
+      "Muddy"
+    ],
+    "elementWeaknesses": {
+      "fire": 1,
+      "water": 3,
+      "thunder": 3,
+      "ice": 1,
+      "dragon": 1
+    },
+    "games": [
+      "Monster Hunter Rise",
+      "Monster Hunter World"
+    ],
+    "habitats": [
+      "Wildspire Waste"
+    ],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "A piscine wyvern that inhabits swamps, utilizing the mud there to hunt and survive. It wallows in the mire to maximize cutaneous respiration and preserve the toughness of its scales. The sludge it spits is highly viscous, so watch where you step, lest you get stuck in it.",
+    "enLore": ""
+  },
+  {
+    "id": "kecha-wacha",
+    "name": "Kecha Wacha",
+    "speciesEn": "Fanged Beast",
+    "elementsEn": [
+      "Water"
+    ],
+    "ailmentsEn": [
+      "Waterblight"
+    ],
+    "elementWeaknesses": {
+      "fire": 3,
+      "thunder": 2
+    },
+    "games": [
+      "Monster Hunter Generations Ultimate",
+      "Monster Hunter 4 Ultimate"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "Fanged beasts with limbs adapted for swinging through forests and membranes on their forelegs for gliding. When provoked, they shield their faces with giant ears, blocking out any loud noises or bright light.",
+    "enLore": ""
+  },
+  {
+    "id": "khezu",
+    "name": "Khezu",
+    "speciesEn": "Flying Wyvern",
+    "elementsEn": [
+      "Thunder"
+    ],
+    "ailmentsEn": [
+      "Thunderblight",
+      "Paralysis",
+      "Stun"
+    ],
+    "elementWeaknesses": {
+      "fire": 3
+    },
+    "games": [
+      "Monster Hunter Rise",
+      "Monster Hunter Generations Ultimate",
+      "Monster Hunter 4 Ultimate",
+      "Monster Hunter Freedom Unite"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "Its long, elastic neck stretching out while it clings to a wall or the ceiling is a sight straight out of a nightmare. Make sure you do not get overwhelmed by its horrific appearance.",
+    "enLore": ""
+  },
+  {
+    "id": "king-shakalaka",
+    "name": "King Shakalaka",
+    "speciesEn": "Lynian",
+    "elementsEn": [
+      "Fire"
+    ],
+    "ailmentsEn": [
+      "Sleep"
+    ],
+    "elementWeaknesses": {
+      "ice": 3
+    },
+    "games": [
+      "Monster Hunter Freedom Unite"
+    ],
+    "habitats": [],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "A crown-like object sits upon this leader of the Shakalaka's brow. Many a skilled hunter have been frustrated by the minions it attracts to its side. But be wary, for it's one powerful foe. When infuriated, it will unleash an unimaginably strong attack.",
+    "enLore": ""
+  },
+  {
+    "id": "kirin",
+    "name": "Kirin",
+    "speciesEn": "Elder Dragon",
+    "elementsEn": [
+      "Thunder"
+    ],
+    "ailmentsEn": [
+      "Thunderblight",
+      "Paralysis"
+    ],
+    "elementWeaknesses": {
+      "fire": 3,
+      "water": 2,
+      "ice": 2,
+      "dragon": 1
+    },
+    "games": [
+      "Monster Hunter World",
+      "Monster Hunter Generations Ultimate",
+      "Monster Hunter 4 Ultimate",
+      "Monster Hunter Freedom Unite"
+    ],
+    "habitats": [
+      "Coral Highlands"
+    ],
+    "ptDescription": "",
+    "ptTips": "",
+    "enSummary": "Kirin are so rarely sighted that little is known of their ecology. It's been said that they envelop themselves in pure electricity when they are provoked.",
+    "enLore": ""
+  }
+]

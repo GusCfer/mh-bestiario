@@ -1,0 +1,13 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "monsters",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "speciesEn", "order": "ASCENDING" },
+        { "fieldPath": "name", "order": "ASCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}
