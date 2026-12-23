@@ -18,10 +18,13 @@
 
 ## 📜 Sobre o Projeto
 
-**Anotações do Caçador** é uma aplicação web progressiva (**PWA**) construída em **React + Vite + Firebase** com estética artesanal de **livro antigo de couro e pergaminho**. O objetivo é oferecer uma enciclopédia rápida, imersiva e prática tanto no computador (tela cheia sem scroll externo) quanto no celular (navegação de página única com animação 3D de folha virando e instalação como aplicativo).
+**Anotações do Caçador** é uma aplicação web progressiva (**PWA**) construída em **React + Vite + Firebase** com estética artesanal de **livro antigo de couro e pergaminho**, organizada em **3 Tomos selecionáveis na tela inicial**:
 
-- **253 monstros grandes** da série principal, mantendo os nomes oficiais dos monstros (*Rathalos*, *Nergigante*, *Zinogre*, *Arkveld*, *Fatalis*...) com interface, títulos, sumários, ecologia/lore, dicas táticas e habitats em **Português do Brasil (PT-BR)**.
-- **Ilustrações oficiais em alta resolução** ao abrir cada ficha, com emblema clássico da Guilda e visualização ampliada em tela cheia (**lightbox**).
+1. **📖 Tomo I — Bestiário de Monstros**: **253 monstros grandes** da série principal (de *MHFU* até *MH Wilds*) com renders oficiais, fraquezas, hitzones, kit de preparação, ecologia/lore, parentes/variantes, coroas, duelo em 2 páginas e Cartão da Guilda exportável em PNG.
+2. **⚔️ Tomo II — Arsenal de Armas & Combos**: **todas as 14 armas oficiais** com renders e ícones oficiais, barras de atributos, mecânicas essenciais e **combos específicos por jogo** (*MHFU*, *MH3U*, *MH4U*, *MHGU*, *MH World/Iceborne*, *MH Rise/Sunbreak* e *MH Wilds*).
+3. **🗺️ Tomo III — Atlas de Mapas Interativos**: **40 mapas oficiais** distribuídos pelos 7 títulos principais com **zoom suave (`100%`–`400%`), arrastar/pan, pinça no celular, camadas subterrâneas** (*MH Rise*), acampamentos (*MH Wilds*) e atalhos diretos para os monstros de cada região.
+
+- **Bilíngue (PT-BR / EN)**: alternável em **Opções → Idioma**, mantendo no modo PT-BR o nome em inglês entre parênteses para espécies e itens de caçada.
 
 ---
 

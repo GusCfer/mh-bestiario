@@ -14,6 +14,8 @@ import {
   CloudOff,
   Settings,
   Languages,
+  Map as MapIcon,
+  LayoutGrid,
 } from 'lucide-react';
 import {
   fetchMonsters,
@@ -33,10 +35,15 @@ import {
 } from './utils/pageSound';
 import { loadLanguage, saveLanguage, UI } from './utils/i18n';
 import { usePwaInstall } from './hooks/usePwaInstall';
+import weaponsData from './data/weapons.json';
+import mapsData from './data/maps.json';
+import GrimoireHub from './components/GrimoireHub';
 import BookCover from './components/BookCover';
 import MonsterIndexPage from './components/MonsterIndexPage';
 import MonsterDossierPage from './components/MonsterDossierPage';
 import MonsterCompareSpread from './components/MonsterCompareSpread';
+import WeaponsModule from './components/WeaponsModule';
+import MapsModule from './components/MapsModule';
 import MonsterImage from './components/MonsterImage';
 import InstallAppModal from './components/InstallAppModal';
 import GuildProgressModal from './components/GuildProgressModal';
@@ -88,6 +95,9 @@ export default function App() {
   const isMobile = useIsMobile(960);
   const { canNativeInstall, isInstalled, isIos, promptInstall } = usePwaInstall();
 
+  const [activeModule, setActiveModule] = useState(() =>
+    getMonsterFromUrl() ? 'monsters' : 'hub'
+  ); // 'hub' | 'monsters' | 'weapons' | 'maps'
   const [monsters, setMonsters] = useState([]);
   const [selectedId, setSelectedId] = useState(() => getMonsterFromUrl() || 'rathalos');
   const [filters, setFilters] = useState(INITIAL_FILTERS);
@@ -312,12 +322,36 @@ export default function App() {
     filteredMonsters[0] ||
     null;
 
-  // Sync active monster ID into URL query parameter (?monstro=...)
+  // Sync active monster ID into URL query parameter (?monstro=...) only when browsing monsters
   useEffect(() => {
-    if (selectedMonster?.id) {
+    if (activeModule === 'monsters' && selectedMonster?.id) {
       setMonsterInUrl(selectedMonster.id);
     }
-  }, [selectedMonster?.id]);
+  }, [activeModule, selectedMonster?.id]);
+
+  const handleSelectModule = useCallback(
+    (mod) => {
+      setActiveModule(mod);
+      setIsCoverClosed(false);
+      setIsCompareMode(false);
+      triggerFlip('next');
+    },
+    [triggerFlip]
+  );
+
+  const handleOpenMonsterFromMap = useCallback(
+    (id) => {
+      setSelectedId(id);
+      setActiveModule('monsters');
+      setIsCoverClosed(false);
+      setIsCompareMode(false);
+      triggerFlip('next');
+      if (isMobile) {
+        setMobileView('detail');
+      }
+    },
+    [isMobile, triggerFlip]
+  );
 
   const handleFilterChange = useCallback((patch) => {
     setFilters((prev) => ({ ...prev, ...patch }));
@@ -528,6 +562,7 @@ export default function App() {
         return;
       }
       if (
+        activeModule !== 'monsters' ||
         isCoverClosed ||
         isCompareMode ||
         settingsMenuOpen ||
@@ -548,6 +583,7 @@ export default function App() {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [
+    activeModule,
     handlePrev,
     handleNext,
     isCoverClosed,
@@ -567,17 +603,71 @@ export default function App() {
   return (
     <div className="guild-desk">
       <header className="guild-topbar">
-        <div className="guild-brand">
+        <button
+          type="button"
+          className="guild-brand guild-brand-btn"
+          onClick={() => handleSelectModule('hub')}
+          title={lang === 'en' ? 'Back to Volume Selection' : 'Voltar à seleção de módulos'}
+        >
           <div className="guild-crest-badge" aria-hidden="true">
             <Compass size={19} />
           </div>
-          <div style={{ minWidth: 0 }}>
+          <div style={{ minWidth: 0, textAlign: 'left' }}>
             <h1 className="guild-brand-title">{t.brandTitle}</h1>
             <p className="guild-brand-sub">{t.brandSub(monsters.length)}</p>
           </div>
-        </div>
+        </button>
+
+        {!isMobile && activeModule !== 'hub' && (
+          <nav className="module-switcher" aria-label="Módulos do Grimório">
+            <button
+              type="button"
+              className="module-switch-btn"
+              onClick={() => handleSelectModule('hub')}
+            >
+              <LayoutGrid size={13} />
+              <span>{lang === 'en' ? 'Tomes' : 'Módulos'}</span>
+            </button>
+            <button
+              type="button"
+              className={`module-switch-btn ${activeModule === 'monsters' ? 'active' : ''}`}
+              onClick={() => handleSelectModule('monsters')}
+            >
+              <BookOpen size={13} />
+              <span>{lang === 'en' ? 'Monsters' : 'Monstros'}</span>
+            </button>
+            <button
+              type="button"
+              className={`module-switch-btn ${activeModule === 'weapons' ? 'active' : ''}`}
+              onClick={() => handleSelectModule('weapons')}
+            >
+              <Swords size={13} />
+              <span>{lang === 'en' ? 'Weapons' : 'Armas'}</span>
+            </button>
+            <button
+              type="button"
+              className={`module-switch-btn ${activeModule === 'maps' ? 'active' : ''}`}
+              onClick={() => handleSelectModule('maps')}
+            >
+              <MapIcon size={13} />
+              <span>{lang === 'en' ? 'Maps' : 'Mapas'}</span>
+            </button>
+          </nav>
+        )}
 
         <div className="guild-topbar-actions">
+          {isMobile && activeModule !== 'hub' && (
+            <button
+              type="button"
+              className="topbar-btn"
+              onClick={() => handleSelectModule('hub')}
+              title={lang === 'en' ? 'Modules' : 'Módulos'}
+            >
+              <LayoutGrid size={13} />
+              <span>{lang === 'en' ? 'Tomes' : 'Tomos'}</span>
+            </button>
+          )}
+
           {isMobile && !isInstalled && (
             <button
               type="button"
@@ -625,6 +715,60 @@ export default function App() {
                 <button
                   type="button"
                   role="menuitem"
+                  className={`settings-item ${activeModule === 'hub' ? 'is-on' : ''}`}
+                  onClick={() => {
+                    setSettingsMenuOpen(false);
+                    handleSelectModule('hub');
+                  }}
+                >
+                  <LayoutGrid size={15} />
+                  <span>{lang === 'en' ? 'Select Module (Home)' : 'Seleção de Módulos'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  className={`settings-item ${activeModule === 'monsters' ? 'is-on' : ''}`}
+                  onClick={() => {
+                    setSettingsMenuOpen(false);
+                    handleSelectModule('monsters');
+                  }}
+                >
+                  <BookOpen size={15} />
+                  <span>{lang === 'en' ? 'Monster Bestiary' : 'Bestiário de Monstros'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  className={`settings-item ${activeModule === 'weapons' ? 'is-on' : ''}`}
+                  onClick={() => {
+                    setSettingsMenuOpen(false);
+                    handleSelectModule('weapons');
+                  }}
+                >
+                  <Swords size={15} />
+                  <span>{lang === 'en' ? 'Weapons & Combos' : 'Armas & Combos'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  className={`settings-item ${activeModule === 'maps' ? 'is-on' : ''}`}
+                  onClick={() => {
+                    setSettingsMenuOpen(false);
+                    handleSelectModule('maps');
+                  }}
+                >
+                  <MapIcon size={15} />
+                  <span>{lang === 'en' ? 'Hunting Maps Atlas' : 'Atlas de Mapas'}</span>
+                </button>
+
+                <div className="settings-divider" />
+
+                <button
+                  type="button"
+                  role="menuitem"
                   className="settings-item"
                   onClick={() => {
                     setSettingsMenuOpen(false);
@@ -638,7 +782,7 @@ export default function App() {
                   </span>
                 </button>
 
-                {!isCoverClosed && (
+                {activeModule === 'monsters' && !isCoverClosed && (
                   <button
                     type="button"
                     role="menuitem"
@@ -660,20 +804,22 @@ export default function App() {
                   </button>
                 )}
 
-                <button
-                  type="button"
-                  role="menuitem"
-                  className="settings-item"
-                  onClick={() => {
-                    setSettingsMenuOpen(false);
-                    handleRandomMonster();
-                  }}
-                >
-                  <Shuffle size={15} />
-                  <span>{t.randomMonster}</span>
-                </button>
+                {activeModule === 'monsters' && (
+                  <button
+                    type="button"
+                    role="menuitem"
+                    className="settings-item"
+                    onClick={() => {
+                      setSettingsMenuOpen(false);
+                      handleRandomMonster();
+                    }}
+                  >
+                    <Shuffle size={15} />
+                    <span>{t.randomMonster}</span>
+                  </button>
+                )}
 
-                {!isMobile && !isCoverClosed && !isCompareMode && (
+                {activeModule === 'monsters' && !isMobile && !isCoverClosed && !isCompareMode && (
                   <button
                     type="button"
                     role="menuitem"
@@ -689,18 +835,20 @@ export default function App() {
                   </button>
                 )}
 
-                <button
-                  type="button"
-                  role="menuitem"
-                  className="settings-item"
-                  onClick={() => {
-                    setSettingsMenuOpen(false);
-                    setIsCoverClosed((v) => !v);
-                  }}
-                >
-                  <Book size={15} />
-                  <span>{isCoverClosed ? t.openGrimoire : t.showCover}</span>
-                </button>
+                {activeModule === 'monsters' && (
+                  <button
+                    type="button"
+                    role="menuitem"
+                    className="settings-item"
+                    onClick={() => {
+                      setSettingsMenuOpen(false);
+                      setIsCoverClosed((v) => !v);
+                    }}
+                  >
+                    <Book size={15} />
+                    <span>{isCoverClosed ? t.openGrimoire : t.showCover}</span>
+                  </button>
+                )}
 
                 <div className="settings-divider" />
 
@@ -757,7 +905,52 @@ export default function App() {
         </div>
       </header>
 
-      {isCoverClosed ? (
+      {activeModule === 'hub' ? (
+        <GrimoireHub
+          lang={lang}
+          monsterCount={monsters.length}
+          weaponCount={weaponsData.length}
+          mapCount={mapsData.length}
+          huntedCount={huntedSet.size}
+          onSelectModule={handleSelectModule}
+        />
+      ) : activeModule === 'weapons' ? (
+        <main className="tome-wrapper" aria-label="Arsenal de Armas">
+          <span className="brass-corner tl" aria-hidden="true" />
+          <span className="brass-corner tr" aria-hidden="true" />
+          <span className="brass-corner bl" aria-hidden="true" />
+          <span className="brass-corner br" aria-hidden="true" />
+          <div className="silk-ribbon" aria-hidden="true" />
+          <WeaponsModule
+            weapons={weaponsData}
+            lang={lang}
+            isMobile={isMobile}
+            onTriggerFlip={triggerFlip}
+            flipKey={flipState.key}
+            flipDirection={flipState.dir}
+            onOpenLightbox={setLightboxMonster}
+          />
+        </main>
+      ) : activeModule === 'maps' ? (
+        <main className="tome-wrapper" aria-label="Atlas de Mapas">
+          <span className="brass-corner tl" aria-hidden="true" />
+          <span className="brass-corner tr" aria-hidden="true" />
+          <span className="brass-corner bl" aria-hidden="true" />
+          <span className="brass-corner br" aria-hidden="true" />
+          <div className="silk-ribbon" aria-hidden="true" />
+          <MapsModule
+            maps={mapsData}
+            monsters={monsters}
+            lang={lang}
+            isMobile={isMobile}
+            onTriggerFlip={triggerFlip}
+            flipKey={flipState.key}
+            flipDirection={flipState.dir}
+            onOpenMonster={handleOpenMonsterFromMap}
+            onOpenLightbox={setLightboxMonster}
+          />
+        </main>
+      ) : isCoverClosed ? (
         <BookCover
           totalMonsters={monsters.length}
           lang={lang}
@@ -939,6 +1132,7 @@ export default function App() {
         lang={lang}
         onFilterByGame={(game) => {
           setFilters((prev) => ({ ...prev, game }));
+          setActiveModule('monsters');
           setIsCompareMode(false);
           setIsCoverClosed(false);
           if (isMobile) setMobileView('index');

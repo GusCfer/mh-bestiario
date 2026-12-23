@@ -1,0 +1,899 @@
+{
+  "weaponFound": {
+    "Great Sword": {
+      "renderFile": "File:MHRise-Great Sword Render 037.png",
+      "iconFile": "File:Great Sword Icon White.png"
+    },
+    "Long Sword": {
+      "renderFile": "File:MHRise-Long Sword Render 043.png",
+      "iconFile": "File:Long Sword Icon White.png"
+    },
+    "Sword and Shield": {
+      "renderFile": "File:MHRise-Sword and Shield Render 036.png",
+      "iconFile": "File:Sword and Shield Icon White.png"
+    },
+    "Dual Blades": {
+      "renderFile": "File:MHRise-Dual Blades Render 025.png",
+      "iconFile": "File:Dual Blades Icon White.png"
+    },
+    "Hammer": {
+      "renderFile": "File:MHRise-Hammer Render 032.png",
+      "iconFile": "File:Hammer Icon White.png"
+    },
+    "Hunting Horn": {
+      "renderFile": "File:MHRise-Hunting Horn Render 036.png",
+      "iconFile": "File:Hunting Horn Icon White.png"
+    },
+    "Lance": {
+      "renderFile": "File:MHRise-Lance Render 043.png",
+      "iconFile": "File:Lance Icon White.png"
+    },
+    "Gunlance": {
+      "renderFile": "File:MHRise-Gunlance Render 008.png",
+      "iconFile": "File:Gunlance Icon White.png"
+    },
+    "Switch Axe": {
+      "renderFile": "File:MHRise-Switch Axe Render 004.png",
+      "iconFile": "File:Switch Axe Icon White.png"
+    },
+    "Charge Blade": {
+      "renderFile": "File:MHRise-Charge Blade Render 032.png",
+      "iconFile": "File:Charge Blade Icon White.png"
+    },
+    "Insect Glaive": {
+      "renderFile": "File:MHRise-Insect Glaive Render 045.png",
+      "iconFile": "File:Insect Glaive Icon White.png"
+    },
+    "Light Bowgun": {
+      "renderFile": "File:MHRise-Light Bowgun Render 029.png",
+      "iconFile": "File:Light Bowgun Icon White.png"
+    },
+    "Heavy Bowgun": {
+      "renderFile": "File:MHRise-Heavy Bowgun Render 029.png",
+      "iconFile": "File:Heavy Bowgun Icon White.png"
+    },
+    "Bow": {
+      "renderFile": "File:MHRise-Bow Render 036.png",
+      "iconFile": "File:Bow Icon White.png"
+    }
+  },
+  "mapFound": [
+    {
+      "game": "Monster Hunter Wilds",
+      "name": "Windward Plains",
+      "query": "MHWilds Windward Plains",
+      "file": "File:MHWilds-Windward Plains Screenshot 001.png",
+      "candidates": [
+        "File:MHWilds-Windward Plains Screenshot 001.png",
+        "File:MHWilds-Windward Plains Screenshot 002.png",
+        "File:MHWilds-Windward Plains Screenshot 003.png"
+      ]
+    },
+    {
+      "game": "Monster Hunter Wilds",
+      "name": "Scarlet Forest",
+      "query": "MHWilds Scarlet Forest",
+      "file": "File:MHWilds-Scarlet Forest Screenshot 001.png",
+      "candidates": [
+        "File:MHWilds-Scarlet Forest Screenshot 001.png",
+        "File:MHWilds-Scarlet Forest Screenshot 005.png",
+        "File:MHWilds-Scarlet Forest Screenshot 004.png"
+      ]
+    },
+    {
+      "game": "Monster Hunter Wilds",
+      "name": "Oilwell Basin",
+      "query": "MHWilds Oilwell Basin",
+      "file": "File:MHWilds-Oilwell Basin Screenshot 002.png",
+      "candidates": [
+        "File:MHWilds-Oilwell Basin Screenshot 002.png",
+        "File:MHWilds-Oilwell Basin Screenshot 001.png",
+        "File:MHWilds-Hirabami Render 001.png"
+      ]
+    },
+    {
+      "game": "Monster Hunter Wilds",
+      "name": "Iceshard Cliffs",
+      "query": "MHWilds Iceshard Cliffs",
+      "file": "File:MHWilds-Iceshard Cliffs Screenshot 002.png",
+      "candidates": [
+        "File:MHWilds-Iceshard Cliffs Screenshot 002.png",
+        "File:MHWilds-Iceshard Cliffs Screenshot 001.png",
+        "File:MHWilds-Jin Dahaad Render 001.png"
+      ]
+    },
+    {
+      "game": "Monster Hunter Wilds",
+      "name": "Ruins of Wyveria",
+      "query": "MHWilds Ruins of Wyveria",
+      "file": "File:MHWilds-Ruins of Wyveria Screenshot 001.png",
+      "candidates": [
+        "File:MHWilds-Ruins of Wyveria Screenshot 001.png",
+        "File:MHWilds-Windward Plains Screenshot 001.png",
+        "File:MHWilds-Hirabami Render 001.png"
+      ]
+    },
+    {
+      "game": "Monster Hunter Rise",
+      "name": "Shrine Ruins",
+      "query": "MHRise Shrine Ruins Map",
+      "file": "File:MHRise-Shrine Ruins Map.png",
+      "candidates": [
+        "File:MHRise-Shrine Ruins Map.png",
+        "File:MHRise-Shrine Ruins Location Icon.png",
+        "File:MHRise-Shrine Ruins Artwork 002.jpg"
+      ]
+    },
+    {
+      "game": "Monster Hunter Rise",
+      "name": "Frost Islands",
+      "query": "MHRise Frost Islands Map",
+      "file": "File:MHRise-Frost Islands Map.png",
+      "candidates": [
+        "File:MHRise-Frost Islands Map.png",
+        "File:MHRise-Frost Islands Underground Map.png",
+        "File:MHRise-Frost Islands Screenshot 003.jpg"
+      ]
+    },
+    {
+      "game": "Monster Hunter Rise",
+      "name": "Flooded Forest",
+      "query": "MHRise Flooded Forest Map",
+      "file": "File:MHRise-Flooded Forest Map.png",
+      "candidates": [
+        "File:MHRise-Flooded Forest Map.png",
+        "File:MHRise-Flooded Forest Underground Map.png",
+        "File:MHRise-Flooded Forest Screenshot 003.jpg"
+      ]
+    },
+    {
+      "game": "Monster Hunter Rise",
+      "name": "Sandy Plains",
+      "query": "MHRise Sandy Plains Map",
+      "file": "File:MHRise-Sandy Plains Map.png",
+      "candidates": [
+        "File:MHRise-Sandy Plains Map.png",
+        "File:MHRise-Sandy Plains Underground Map.png",
+        "File:SandyPlainsDay(MH3).png"
+      ]
+    },
+    {
+      "game": "Monster Hunter Rise",
+      "name": "Lava Caverns",
+      "query": "MHRise Lava Caverns Map",
+      "file": "File:MHRise-Lava Caverns Map.png",
+      "candidates": [
+        "File:MHRise-Lava Caverns Map.png",
+        "File:MHRise-Lava Caverns Underground Map.png",
+        "File:Monster Hunter Rise - Rampage Trailer"
+      ]
+    },
+    {
+      "game": "Monster Hunter Rise",
+      "name": "Jungle",
+      "query": "MHRS Jungle Map",
+      "file": "File:MHF1 Jungle Resource Map.png",
+      "candidates": [
+        "File:MHF1 Jungle Resource Map.png",
+        "File:MHFU-Old Jungle Map.png",
+        "File:MHXX-Jungle Map.png"
+      ]
+    },
+    {
+      "game": "Monster Hunter Rise",
+      "name": "Citadel",
+      "query": "MHRS Citadel Map",
+      "file": "File:MHGU-Forlorn Citadel Map.png",
+      "candidates": [
+        "File:MHRS Citadel.png",
+        "File:MHGU-Forlorn Citadel Map.png",
+        "File:MHF1 Jungle Resource Map.png"
+      ]
+    },
+    {
+      "game": "Monster Hunter World",
+      "name": "Ancient Forest",
+      "query": "MHW Ancient Forest Map",
+      "file": "File:Ancient Forest.png",
+      "candidates": [
+        "File:Ancient Forest.png",
+        "File:Ancient Forest Camp (17).jpg",
+        "File:Ancient Forest Bottom Floor.png"
+      ]
+    },
+    {
+      "game": "Monster Hunter World",
+      "name": "Wildspire Waste",
+      "query": "MHW Wildspire Waste Map",
+      "file": "File:MHF1 Jungle Resource Map.png",
+      "candidates": [
+        "File:Monster Hunter World - Wildspire Waste Trailer",
+        "File:MHW-Wildspire Waste Carvings Screenshot 013.jpg",
+        "File:MHF1 Jungle Resource Map.png"
+      ]
+    },
+    {
+      "game": "Monster Hunter World",
+      "name": "Coral Highlands",
+      "query": "MHW Coral Highlands Map",
+      "file": "File:MHW-Coral Highlands Concept Art 001.jpg",
+      "candidates": [
+        "File:Monster Hunter World - Coral Highlands Gameplay",
+        "File:MHW-Coral Highlands Concept Art 001.jpg",
+        "File:MHW-Coral Highlands Screenshot 002.png"
+      ]
+    },
+    {
+      "game": "Monster Hunter World",
+      "name": "Rotten Vale",
+      "query": "MHW Rotten Vale Map",
+      "file": "File:MHF1 Jungle Resource Map.png",
+      "candidates": [
+        "File:Monster Hunter World - Rotten Vale Trailer",
+        "File:Monster Hunter World - The Secret Behind the Elder Crossings (Cutscene)",
+        "File:MHF1 Jungle Resource Map.png"
+      ]
+    },
+    {
+      "game": "Monster Hunter World",
+      "name": "Elder's Recess",
+      "query": "MHW Elders Recess Map",
+      "file": "File:MHF1 Jungle Resource Map.png",
+      "candidates": [
+        "File:MHW-Elder's Recess Map 001.png",
+        "File:MHW-Elder's Recess Map 002.png",
+        "File:MHW-Elder's Recess Concept Art 001.png"
+      ]
+    },
+    {
+      "game": "Monster Hunter World",
+      "name": "Hoarfrost Reach",
+      "query": "MHWI Hoarfrost Reach Map",
+      "file": "File:MHWI-Long Sword Equipment Render 001.png",
+      "candidates": [
+        "File:Monster Hunter World Iceborne - Welcome To Hoarfrost Reach",
+        "File:Monster Hunter World Iceborne - A tour with the Handler",
+        "File:Monster Hunter World Iceborne Beta - Tigrex Behavior"
+      ]
+    },
+    {
+      "game": "Monster Hunter World",
+      "name": "Guiding Lands",
+      "query": "MHWI Guiding Lands Map",
+      "file": "File:MHF1 Jungle Resource Map.png",
+      "candidates": [
+        "File:Guiding Lands Moly Guide",
+        "File:MHF1 Jungle Resource Map.png",
+        "File:MH1-Forest and Hills Map Cut FRMQ.png"
+      ]
+    },
+    {
+      "game": "Monster Hunter Generations Ultimate",
+      "name": "Jurassic Frontier",
+      "query": "MHGen Jurassic Frontier Map",
+      "file": "File:MHGen-Jurassic Frontier Map.png",
+      "candidates": [
+        "File:MHGen-Jurassic Frontier Map.png",
+        "File:MHGen-Jurassic Frontier Screenshot 008.jpg",
+        "File:Monster hunter frontier G"
+      ]
+    },
+    {
+      "game": "Monster Hunter Generations Ultimate",
+      "name": "Verdant Hills",
+      "query": "MHGen Verdant Hills Map",
+      "file": "File:MHGen-Verdant Hills Map.png",
+      "candidates": [
+        "File:MHGen-Verdant Hills Map.png",
+        "File:MHGen-Verdant Hills Screenshot 002.png",
+        "File:Monster Hunter Generations Ultimate OST- Verdant Hills Battle Theme 森丘戦闘 BGM -HQ - 4K-"
+      ]
+    },
+    {
+      "game": "Monster Hunter Generations Ultimate",
+      "name": "Arctic Ridge",
+      "query": "MHGen Arctic Ridge Map",
+      "file": "File:MHGen-Arctic Ridge Map.png",
+      "candidates": [
+        "File:MHGen-Arctic Ridge Map.png",
+        "File:MHGen-Deserted Island Map.png",
+        "File:MHGen-Marshlands Map.png"
+      ]
+    },
+    {
+      "game": "Monster Hunter Generations Ultimate",
+      "name": "Misty Peaks",
+      "query": "MHGen Misty Peaks Map",
+      "file": "File:MHGen-Misty Peaks Map.png",
+      "candidates": [
+        "File:MHGen-Misty Peaks Map.png",
+        "File:Monster Hunter X - Nargacuga Demo Hunt",
+        "File:Monster Hunter X - Nargacuga Gameplay"
+      ]
+    },
+    {
+      "game": "Monster Hunter Generations Ultimate",
+      "name": "Ruined Pinnacle",
+      "query": "MHGU Ruined Pinnacle Map",
+      "file": "File:MHGU-Ruined Pinnacle Map.png",
+      "candidates": [
+        "File:MHGU-Ruined Pinnacle Map.png",
+        "File:MHGU-Forlorn Citadel Map.png",
+        "File:MHF1 Jungle Resource Map.png"
+      ]
+    },
+    {
+      "game": "Monster Hunter 4 Ultimate",
+      "name": "Ancestral Steppe",
+      "query": "MH4U Ancestral Steppe Map",
+      "file": "File:MH4U-Ancestral Steppe Map.png",
+      "candidates": [
+        "File:MH4U-Ancestral Steppe Map.png",
+        "File:MH4U-Ancestral Steppe Map with Legend .png",
+        "File:Ancestral steppe.png"
+      ]
+    },
+    {
+      "game": "Monster Hunter 4 Ultimate",
+      "name": "Sunken Hollow",
+      "query": "MH4U Sunken Hollow Map",
+      "file": "File:MH4U-Sunken Hollow Map.png",
+      "candidates": [
+        "File:MH4U-Sunken Hollow Map.png",
+        "File:MH4U-EX Rathian Armor (Blademaster) Render 001.png",
+        "File:MH4U-Speartip Crag Map.png"
+      ]
+    },
+    {
+      "game": "Monster Hunter 4 Ultimate",
+      "name": "Primal Forest",
+      "query": "MH4U Primal Forest Map",
+      "file": "File:MH4U-Primal Forest Map.png",
+      "candidates": [
+        "File:MH4U-Primal Forest Map.png",
+        "File:MH4U-Primal Forest Screenshot 001.png",
+        "File:Battle Primal Forest 【原生林戦闘ｂｇｍ】 Monster Hunter 4 Soundtrack rip"
+      ]
+    },
+    {
+      "game": "Monster Hunter 4 Ultimate",
+      "name": "Frozen Seaway",
+      "query": "MH4U Frozen Seaway Map",
+      "file": "File:MH4U-Frozen Seaway Map.png",
+      "candidates": [
+        "File:MH4U-Frozen Seaway Map.png",
+        "File:MH4U-Speartip Crag Map.png",
+        "File:MH4U-Ancestral Steppe Map with Legend .png"
+      ]
+    },
+    {
+      "game": "Monster Hunter 4 Ultimate",
+      "name": "Heaven's Mount",
+      "query": "MH4U Heavens Mount Map",
+      "file": "File:MH4U-Heaven's Mount Map.png",
+      "candidates": [
+        "File:MH4U-Heaven's Mount Map.png",
+        "File:MH4U-Speartip Crag Map.png",
+        "File:MH4U-Gore Magala E3 2014 Statue 001.jpg"
+      ]
+    },
+    {
+      "game": "Monster Hunter 4 Ultimate",
+      "name": "Volcanic Hollow",
+      "query": "MH4U Volcanic Hollow Map",
+      "file": "File:MH4U-Volcanic Hollow Map.png",
+      "candidates": [
+        "File:MH4U-Volcanic Hollow Map.png",
+        "File:Battle Volcanic Hollow 【地底火山戦闘ｂｇｍ】 Monster Hunter 4 Soundtrack rip",
+        "File:MH4U-Gore Magala E3 2014 Statue 003.jpg"
+      ]
+    },
+    {
+      "game": "Monster Hunter 3 Ultimate",
+      "name": "Deserted Island",
+      "query": "MHP3 Deserted Island Map",
+      "file": "File:MHP3-Deserted Island Map.png",
+      "candidates": [
+        "File:MHP3-Deserted Island Map.png",
+        "File:MHGen-Deserted Island Map.png",
+        "File:MHP3-Bandai-san.png"
+      ]
+    },
+    {
+      "game": "Monster Hunter 3 Ultimate",
+      "name": "Sandy Plains (3U)",
+      "query": "MH3 Sandy Plains Map",
+      "file": "File:MH3-Map-GreatDesert.png",
+      "candidates": [
+        "File:SandyPlainsDay(MH3).png",
+        "File:SandyPlainsNight(MH3).png",
+        "File:Monster Hunter 3 (tri-) OST - Sandy Plains Battle"
+      ]
+    },
+    {
+      "game": "Monster Hunter 3 Ultimate",
+      "name": "Flooded Forest (3U)",
+      "query": "MH3 Flooded Forest Map",
+      "file": "File:MHF1 Jungle Resource Map.png",
+      "candidates": [
+        "File:Monster Hunter 3 (tri-) OST - Flooded Forest Battle",
+        "File:MH3-Map-UnderwaterRuins.png",
+        "File:SandyPlainsDay(MH3).png"
+      ]
+    },
+    {
+      "game": "Monster Hunter 3 Ultimate",
+      "name": "Tundra",
+      "query": "MH3 Tundra Map",
+      "file": "File:MH3-Tundra Map.png",
+      "candidates": [
+        "File:MH3-Tundra Map.png",
+        "File:Monster Hunter 3 (tri-) OST - Tundra Battle",
+        "File:SandyPlainsDay(MH3).png"
+      ]
+    },
+    {
+      "game": "Monster Hunter 3 Ultimate",
+      "name": "Volcano (3U)",
+      "query": "MH3 Volcano Map",
+      "file": "File:MHGen-Volcano Map.png",
+      "candidates": [
+        "File:Monster Hunter 3 (tri-) OST - Volcano Battle",
+        "File:Secret Area Old Volcano 3.jpg",
+        "File:SandyPlainsDay(MH3).png"
+      ]
+    },
+    {
+      "game": "Monster Hunter Freedom Unite",
+      "name": "Snowy Mountains",
+      "query": "MH2 Snowy Mountains Map",
+      "file": "File:MH2-Snowy Mountains Map.png",
+      "candidates": [
+        "File:MH2-Snowy Mountains Map.png",
+        "File:MHO-Yilufa Snowy Mountains Map.png",
+        "File:Monster Hunter Snowy Mountains Sountrack"
+      ]
+    },
+    {
+      "game": "Monster Hunter Freedom Unite",
+      "name": "Forest and Hills",
+      "query": "MH1 Forest and Hills Map",
+      "file": "File:MH1-Forest and Hills Map.png",
+      "candidates": [
+        "File:MH1-Forest and Hills Map Cut FRMQ.png",
+        "File:MH1-Forest and Hills Map.png",
+        "File:MH1-Forest and Hills Map Cut FQ.png"
+      ]
+    },
+    {
+      "game": "Monster Hunter Freedom Unite",
+      "name": "Jungle (MHFU)",
+      "query": "MH2 Jungle Map",
+      "file": "File:MH2-Jungle Day Map.png",
+      "candidates": [
+        "File:MH2-Jungle Day Map.png",
+        "File:MH2-Jungle Night Map.png",
+        "File:MHF1 Jungle Resource Map.png"
+      ]
+    },
+    {
+      "game": "Monster Hunter Freedom Unite",
+      "name": "Desert (MHFU)",
+      "query": "MH2 Desert Map",
+      "file": "File:MH2-Desert Day Map.png",
+      "candidates": [
+        "File:MH2-Desert Day Map.png",
+        "File:MH2-Desert Night Map.png",
+        "File:MHF2 desert resource map.jpg"
+      ]
+    },
+    {
+      "game": "Monster Hunter Freedom Unite",
+      "name": "Swamp",
+      "query": "MH2 Swamp Map",
+      "file": "File:MH2-Swamp Map.png",
+      "candidates": [
+        "File:MH2-Swamp Map.png",
+        "File:MHF1-Swamp Map Ressources.png",
+        "File:MHFU-Old Swamp Map.png"
+      ]
+    },
+    {
+      "game": "Monster Hunter Freedom Unite",
+      "name": "Volcano (MHFU)",
+      "query": "MH2 Volcano Map",
+      "file": "File:MH2-Volcano Night Map.png",
+      "candidates": [
+        "File:MH2-Volcano Night Map.png",
+        "File:MH2-Volcano Day Map.png",
+        "File:MHGen-Volcano Map.png"
+      ]
+    }
+  ],
+  "urlMap": {
+    "File:Insect Glaive Icon White.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/4/47/Insect_Glaive_Icon_White.png/revision/latest?cb=20170719204629",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/4/47/Insect_Glaive_Icon_White.png/revision/latest?cb=20170719204629",
+      "width": 283,
+      "height": 303
+    },
+    "File:Charge Blade Icon White.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/6/6c/Charge_Blade_Icon_White.png/revision/latest?cb=20170719204606",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/6/6c/Charge_Blade_Icon_White.png/revision/latest?cb=20170719204606",
+      "width": 289,
+      "height": 302
+    },
+    "File:Bow Icon White.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/a/a4/Bow_Icon_White.png/revision/latest?cb=20151024174635",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/a/a4/Bow_Icon_White.png/revision/latest?cb=20151024174635",
+      "width": 66,
+      "height": 66
+    },
+    "File:Dual Blades Icon White.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/7/74/Dual_Blades_Icon_White.png/revision/latest?cb=20151024183210",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/7/74/Dual_Blades_Icon_White.png/revision/latest?cb=20151024183210",
+      "width": 65,
+      "height": 65
+    },
+    "File:Gunlance Icon White.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/1/17/Gunlance_Icon_White.png/revision/latest?cb=20151024185913",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/1/17/Gunlance_Icon_White.png/revision/latest?cb=20151024185913",
+      "width": 66,
+      "height": 66
+    },
+    "File:Great Sword Icon White.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/c/c2/Great_Sword_Icon_White.png/revision/latest?cb=20151024184144",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/c/c2/Great_Sword_Icon_White.png/revision/latest?cb=20151024184144",
+      "width": 65,
+      "height": 65
+    },
+    "File:Hammer Icon White.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/9/99/Hammer_Icon_White.png/revision/latest?cb=20151024190849",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/9/99/Hammer_Icon_White.png/revision/latest?cb=20151024190849",
+      "width": 65,
+      "height": 65
+    },
+    "File:Heavy Bowgun Icon White.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/9/99/Heavy_Bowgun_Icon_White.png/revision/latest?cb=20151024192351",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/9/99/Heavy_Bowgun_Icon_White.png/revision/latest?cb=20151024192351",
+      "width": 65,
+      "height": 65
+    },
+    "File:Hunting Horn Icon White.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/4/46/Hunting_Horn_Icon_White.png/revision/latest?cb=20151025094318",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/4/46/Hunting_Horn_Icon_White.png/revision/latest?cb=20151025094318",
+      "width": 65,
+      "height": 66
+    },
+    "File:Lance Icon White.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/0/0b/Lance_Icon_White.png/revision/latest?cb=20151025102605",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/0/0b/Lance_Icon_White.png/revision/latest?cb=20151025102605",
+      "width": 66,
+      "height": 66
+    },
+    "File:Light Bowgun Icon White.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/0/09/Light_Bowgun_Icon_White.png/revision/latest?cb=20151025103728",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/0/09/Light_Bowgun_Icon_White.png/revision/latest?cb=20151025103728",
+      "width": 65,
+      "height": 65
+    },
+    "File:Long Sword Icon White.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/1/1e/Long_Sword_Icon_White.png/revision/latest?cb=20151024170006",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/1/1e/Long_Sword_Icon_White.png/revision/latest?cb=20151024170006",
+      "width": 65,
+      "height": 65
+    },
+    "File:Switch Axe Icon White.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/4/40/Switch_Axe_Icon_White.png/revision/latest?cb=20170719204530",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/4/40/Switch_Axe_Icon_White.png/revision/latest?cb=20170719204530",
+      "width": 294,
+      "height": 305
+    },
+    "File:Sword and Shield Icon White.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/e/e5/Sword_and_Shield_Icon_White.png/revision/latest?cb=20151025112102",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/e/e5/Sword_and_Shield_Icon_White.png/revision/latest?cb=20151025112102",
+      "width": 66,
+      "height": 65
+    },
+    "File:MHRise-Shrine Ruins Map.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/0/06/MHRise-Shrine_Ruins_Map.png/revision/latest?cb=20210110204730",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/0/06/MHRise-Shrine_Ruins_Map.png/revision/latest?cb=20210110204730",
+      "width": 540,
+      "height": 947
+    },
+    "File:MHRise-Frost Islands Map.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/a/ae/MHRise-Frost_Islands_Map.png/revision/latest?cb=20210326132734",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/a/ae/MHRise-Frost_Islands_Map.png/revision/latest?cb=20210326132734",
+      "width": 745,
+      "height": 926
+    },
+    "File:MHRise-Dual Blades Render 025.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/1/1e/MHRise-Dual_Blades_Render_025.png/revision/latest?cb=20211022235327",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/1/1e/MHRise-Dual_Blades_Render_025.png/revision/latest?cb=20211022235327",
+      "width": 470,
+      "height": 470
+    },
+    "File:MHRise-Gunlance Render 008.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/4/42/MHRise-Gunlance_Render_008.png/revision/latest?cb=20210326133625",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/4/42/MHRise-Gunlance_Render_008.png/revision/latest?cb=20210326133625",
+      "width": 207,
+      "height": 167
+    },
+    "File:MHRise-Switch Axe Render 004.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/3/36/MHRise-Switch_Axe_Render_004.png/revision/latest?cb=20210326133942",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/3/36/MHRise-Switch_Axe_Render_004.png/revision/latest?cb=20210326133942",
+      "width": 190,
+      "height": 149
+    },
+    "File:MHRise-Hunting Horn Render 036.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/f/f0/MHRise-Hunting_Horn_Render_036.png/revision/latest?cb=20210413030734",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/f/f0/MHRise-Hunting_Horn_Render_036.png/revision/latest?cb=20210413030734",
+      "width": 194,
+      "height": 159
+    },
+    "File:MHRise-Bow Render 036.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/e/e4/MHRise-Bow_Render_036.png/revision/latest?cb=20210428200609",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/e/e4/MHRise-Bow_Render_036.png/revision/latest?cb=20210428200609",
+      "width": 169,
+      "height": 169
+    },
+    "File:MHRise-Hammer Render 032.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/2/2b/MHRise-Hammer_Render_032.png/revision/latest?cb=20210428200837",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/2/2b/MHRise-Hammer_Render_032.png/revision/latest?cb=20210428200837",
+      "width": 204,
+      "height": 204
+    },
+    "File:MHRise-Heavy Bowgun Render 029.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/1/1f/MHRise-Heavy_Bowgun_Render_029.png/revision/latest?cb=20210428201224",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/1/1f/MHRise-Heavy_Bowgun_Render_029.png/revision/latest?cb=20210428201224",
+      "width": 168,
+      "height": 168
+    },
+    "File:MHRise-Great Sword Render 037.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/c/ca/MHRise-Great_Sword_Render_037.png/revision/latest?cb=20220112200008",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/c/ca/MHRise-Great_Sword_Render_037.png/revision/latest?cb=20220112200008",
+      "width": 300,
+      "height": 300
+    },
+    "File:MHRise-Long Sword Render 043.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/2/2b/MHRise-Long_Sword_Render_043.png/revision/latest?cb=20220112212447",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/2/2b/MHRise-Long_Sword_Render_043.png/revision/latest?cb=20220112212447",
+      "width": 340,
+      "height": 340
+    },
+    "File:MHRise-Sword and Shield Render 036.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/4/4c/MHRise-Sword_and_Shield_Render_036.png/revision/latest?cb=20220112224912",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/4/4c/MHRise-Sword_and_Shield_Render_036.png/revision/latest?cb=20220112224912",
+      "width": 285,
+      "height": 285
+    },
+    "File:MHRise-Lance Render 043.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/7/79/MHRise-Lance_Render_043.png/revision/latest?cb=20220110185947",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/7/79/MHRise-Lance_Render_043.png/revision/latest?cb=20220110185947",
+      "width": 530,
+      "height": 530
+    },
+    "File:MHRise-Insect Glaive Render 045.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/9/94/MHRise-Insect_Glaive_Render_045.png/revision/latest?cb=20240209084350",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/9/94/MHRise-Insect_Glaive_Render_045.png/revision/latest?cb=20240209084350",
+      "width": 738,
+      "height": 439
+    },
+    "File:MHRise-Light Bowgun Render 029.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/7/7a/MHRise-Light_Bowgun_Render_029.png/revision/latest?cb=20240210000556",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/7/7a/MHRise-Light_Bowgun_Render_029.png/revision/latest?cb=20240210000556",
+      "width": 566,
+      "height": 339
+    },
+    "File:MHRise-Charge Blade Render 032.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/1/1b/MHRise-Charge_Blade_Render_032.png/revision/latest?cb=20240320163056",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/1/1b/MHRise-Charge_Blade_Render_032.png/revision/latest?cb=20240320163056",
+      "width": 697,
+      "height": 412
+    },
+    "File:MHWilds-Windward Plains Screenshot 001.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/8/8f/MHWilds-Windward_Plains_Screenshot_001.png/revision/latest/scale-to-width-down/1200?cb=20250408170222",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/8/8f/MHWilds-Windward_Plains_Screenshot_001.png/revision/latest?cb=20250408170222",
+      "width": 1908,
+      "height": 926
+    },
+    "File:MHWilds-Scarlet Forest Screenshot 001.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/b/be/MHWilds-Scarlet_Forest_Screenshot_001.png/revision/latest/scale-to-width-down/1200?cb=20240820193942",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/b/be/MHWilds-Scarlet_Forest_Screenshot_001.png/revision/latest?cb=20240820193942",
+      "width": 1908,
+      "height": 839
+    },
+    "File:MHWilds-Ruins of Wyveria Screenshot 001.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/e/ea/MHWilds-Ruins_of_Wyveria_Screenshot_001.png/revision/latest/scale-to-width-down/1200?cb=20250408165844",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/e/ea/MHWilds-Ruins_of_Wyveria_Screenshot_001.png/revision/latest?cb=20250408165844",
+      "width": 1690,
+      "height": 900
+    },
+    "File:MHWilds-Oilwell Basin Screenshot 002.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/0/00/MHWilds-Oilwell_Basin_Screenshot_002.png/revision/latest/scale-to-width-down/1200?cb=20260211143705",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/0/00/MHWilds-Oilwell_Basin_Screenshot_002.png/revision/latest?cb=20260211143705",
+      "width": 1918,
+      "height": 1005
+    },
+    "File:MHWilds-Iceshard Cliffs Screenshot 002.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/b/bf/MHWilds-Iceshard_Cliffs_Screenshot_002.png/revision/latest/scale-to-width-down/1200?cb=20260211143756",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/b/bf/MHWilds-Iceshard_Cliffs_Screenshot_002.png/revision/latest?cb=20260211143756",
+      "width": 1918,
+      "height": 1005
+    },
+    "File:MH3-Map-GreatDesert.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/9/97/MH3-Map-GreatDesert.png/revision/latest?cb=20091102220158",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/9/97/MH3-Map-GreatDesert.png/revision/latest?cb=20091102220158",
+      "width": 384,
+      "height": 384
+    },
+    "File:MH4U-Ancestral Steppe Map.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/4/4f/MH4U-Ancestral_Steppe_Map.png/revision/latest/scale-to-width-down/1200?cb=20150914153232",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/4/4f/MH4U-Ancestral_Steppe_Map.png/revision/latest?cb=20150914153232",
+      "width": 2000,
+      "height": 2000
+    },
+    "File:MH4U-Primal Forest Map.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/7/70/MH4U-Primal_Forest_Map.png/revision/latest/scale-to-width-down/1200?cb=20150914153502",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/7/70/MH4U-Primal_Forest_Map.png/revision/latest?cb=20150914153502",
+      "width": 2000,
+      "height": 2000
+    },
+    "File:MH4U-Sunken Hollow Map.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/2/27/MH4U-Sunken_Hollow_Map.png/revision/latest/scale-to-width-down/1200?cb=20150914155720",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/2/27/MH4U-Sunken_Hollow_Map.png/revision/latest?cb=20150914155720",
+      "width": 2000,
+      "height": 2000
+    },
+    "File:MH4U-Frozen Seaway Map.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/6/61/MH4U-Frozen_Seaway_Map.png/revision/latest/scale-to-width-down/1200?cb=20150914160305",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/6/61/MH4U-Frozen_Seaway_Map.png/revision/latest?cb=20150914160305",
+      "width": 2000,
+      "height": 2000
+    },
+    "File:MH4U-Volcanic Hollow Map.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/8/8a/MH4U-Volcanic_Hollow_Map.png/revision/latest/scale-to-width-down/1200?cb=20150914161217",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/8/8a/MH4U-Volcanic_Hollow_Map.png/revision/latest?cb=20150914161217",
+      "width": 2000,
+      "height": 2000
+    },
+    "File:MH4U-Heaven's Mount Map.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/b/b6/MH4U-Heaven%27s_Mount_Map.png/revision/latest/scale-to-width-down/1200?cb=20150914162421",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/b/b6/MH4U-Heaven%27s_Mount_Map.png/revision/latest?cb=20150914162421",
+      "width": 2000,
+      "height": 2000
+    },
+    "File:MH2-Desert Day Map.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/7/7e/MH2-Desert_Day_Map.png/revision/latest/scale-to-width-down/1200?cb=20150919000311",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/7/7e/MH2-Desert_Day_Map.png/revision/latest?cb=20150919000311",
+      "width": 2320,
+      "height": 2170
+    },
+    "File:MH2-Jungle Day Map.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/d/da/MH2-Jungle_Day_Map.png/revision/latest/scale-to-width-down/1200?cb=20150919000312",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/d/da/MH2-Jungle_Day_Map.png/revision/latest?cb=20150919000312",
+      "width": 2230,
+      "height": 2340
+    },
+    "File:MH2-Snowy Mountains Map.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/f/f8/MH2-Snowy_Mountains_Map.png/revision/latest/scale-to-width-down/1200?cb=20150919000312",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/f/f8/MH2-Snowy_Mountains_Map.png/revision/latest?cb=20150919000312",
+      "width": 2010,
+      "height": 2180
+    },
+    "File:MH2-Swamp Map.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/0/09/MH2-Swamp_Map.png/revision/latest/scale-to-width-down/1200?cb=20150919000313",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/0/09/MH2-Swamp_Map.png/revision/latest?cb=20150919000313",
+      "width": 2110,
+      "height": 2180
+    },
+    "File:MH2-Volcano Night Map.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/f/fd/MH2-Volcano_Night_Map.png/revision/latest/scale-to-width-down/1200?cb=20150919000416",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/f/fd/MH2-Volcano_Night_Map.png/revision/latest?cb=20150919000416",
+      "width": 2240,
+      "height": 2350
+    },
+    "File:MH1-Forest and Hills Map.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/0/05/MH1-Forest_and_Hills_Map.png/revision/latest/scale-to-width-down/1200?cb=20150919183631",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/0/05/MH1-Forest_and_Hills_Map.png/revision/latest?cb=20150919183631",
+      "width": 1890,
+      "height": 2060
+    },
+    "File:MHP3-Deserted Island Map.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/1/19/MHP3-Deserted_Island_Map.png/revision/latest/scale-to-width-down/1200?cb=20150920004733",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/1/19/MHP3-Deserted_Island_Map.png/revision/latest?cb=20150920004733",
+      "width": 1500,
+      "height": 1520
+    },
+    "File:MHGen-Jurassic Frontier Map.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/0/07/MHGen-Jurassic_Frontier_Map.png/revision/latest/scale-to-width-down/1200?cb=20161222024815",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/0/07/MHGen-Jurassic_Frontier_Map.png/revision/latest?cb=20161222024815",
+      "width": 1280,
+      "height": 1280
+    },
+    "File:MHGen-Arctic Ridge Map.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/7/70/MHGen-Arctic_Ridge_Map.png/revision/latest/scale-to-width-down/1200?cb=20161222025408",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/7/70/MHGen-Arctic_Ridge_Map.png/revision/latest?cb=20161222025408",
+      "width": 1280,
+      "height": 1280
+    },
+    "File:MH3-Tundra Map.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/0/01/MH3-Tundra_Map.png/revision/latest/scale-to-width-down/1200?cb=20151123205930",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/0/01/MH3-Tundra_Map.png/revision/latest?cb=20151123205930",
+      "width": 1845,
+      "height": 1725
+    },
+    "File:MHGU-Ruined Pinnacle Map.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/7/7d/MHGU-Ruined_Pinnacle_Map.png/revision/latest/scale-to-width-down/1200?cb=20170318012754",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/7/7d/MHGU-Ruined_Pinnacle_Map.png/revision/latest?cb=20170318012754",
+      "width": 1280,
+      "height": 1280
+    },
+    "File:MHGen-Misty Peaks Map.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/8/89/MHGen-Misty_Peaks_Map.png/revision/latest/scale-to-width-down/1200?cb=20161222025409",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/8/89/MHGen-Misty_Peaks_Map.png/revision/latest?cb=20161222025409",
+      "width": 1280,
+      "height": 1280
+    },
+    "File:MHGen-Verdant Hills Map.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/8/88/MHGen-Verdant_Hills_Map.png/revision/latest/scale-to-width-down/1200?cb=20161222025409",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/8/88/MHGen-Verdant_Hills_Map.png/revision/latest?cb=20161222025409",
+      "width": 1280,
+      "height": 1280
+    },
+    "File:MHGen-Volcano Map.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/4/4e/MHGen-Volcano_Map.png/revision/latest/scale-to-width-down/1200?cb=20161222025410",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/4/4e/MHGen-Volcano_Map.png/revision/latest?cb=20161222025410",
+      "width": 1280,
+      "height": 1280
+    },
+    "File:MHGU-Forlorn Citadel Map.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/2/21/MHGU-Forlorn_Citadel_Map.png/revision/latest/scale-to-width-down/1200?cb=20170318012754",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/2/21/MHGU-Forlorn_Citadel_Map.png/revision/latest?cb=20170318012754",
+      "width": 1280,
+      "height": 1280
+    },
+    "File:MHW-Coral Highlands Concept Art 001.jpg": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/0/08/MHW-Coral_Highlands_Concept_Art_001.jpg/revision/latest?cb=20171113223757",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/0/08/MHW-Coral_Highlands_Concept_Art_001.jpg/revision/latest?cb=20171113223757",
+      "width": 610,
+      "height": 364
+    },
+    "File:MHRise-Flooded Forest Map.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/9/9c/MHRise-Flooded_Forest_Map.png/revision/latest?cb=20210326132504",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/9/9c/MHRise-Flooded_Forest_Map.png/revision/latest?cb=20210326132504",
+      "width": 844,
+      "height": 786
+    },
+    "File:MHRise-Lava Caverns Map.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/9/95/MHRise-Lava_Caverns_Map.png/revision/latest?cb=20210326132704",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/9/95/MHRise-Lava_Caverns_Map.png/revision/latest?cb=20210326132704",
+      "width": 680,
+      "height": 916
+    },
+    "File:MHRise-Sandy Plains Map.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/b/bd/MHRise-Sandy_Plains_Map.png/revision/latest?cb=20210326132706",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/b/bd/MHRise-Sandy_Plains_Map.png/revision/latest?cb=20210326132706",
+      "width": 637,
+      "height": 840
+    },
+    "File:MHF1 Jungle Resource Map.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/a/ac/MHF1_Jungle_Resource_Map.png/revision/latest/scale-to-width-down/1200?cb=20210905144535",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/a/ac/MHF1_Jungle_Resource_Map.png/revision/latest?cb=20210905144535",
+      "width": 1390,
+      "height": 1320
+    },
+    "File:MHWI-Long Sword Equipment Render 001.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/0/0c/MHWI-Long_Sword_Equipment_Render_001.png/revision/latest?cb=20230802014120",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/0/0c/MHWI-Long_Sword_Equipment_Render_001.png/revision/latest?cb=20230802014120",
+      "width": 1080,
+      "height": 848
+    },
+    "File:Ancient Forest.png": {
+      "url": "https://static.wikia.nocookie.net/monsterhunter/images/2/2b/Ancient_Forest.png/revision/latest/scale-to-width-down/1200?cb=20240815200706",
+      "originalUrl": "https://static.wikia.nocookie.net/monsterhunter/images/2/2b/Ancient_Forest.png/revision/latest?cb=20240815200706",
+      "width": 1899,
+      "height": 1280
+    }
+  }
+}
