@@ -2176,6 +2176,101 @@ body,
   border: 1.5px solid #8f621f;
 }
 
+/* ====== RELATED MONSTERS / VARIANTS STRIP ====== */
+.related-monsters-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.related-monster-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px 4px 5px;
+  border-radius: 6px;
+  border: 1px solid rgba(110, 74, 38, 0.38);
+  background: rgba(252, 245, 228, 0.78);
+  color: #26150a;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.related-monster-chip:hover {
+  background: rgba(201, 157, 73, 0.28);
+  border-color: var(--crimson-seal);
+  transform: translateY(-1px);
+}
+
+.related-chip-icon-wrap {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  background: rgba(58, 36, 18, 0.1);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.related-chip-icon {
+  width: 21px;
+  height: 21px;
+  object-fit: contain;
+}
+
+.related-chip-name {
+  white-space: nowrap;
+}
+
+/* ====== EXPORT GUILD CARD BAR ====== */
+.export-guild-card-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.export-name-input {
+  flex: 1;
+  min-width: 170px;
+  padding: 7px 11px;
+  font-size: 0.9rem;
+}
+
+.export-card-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1.5px solid #e4bf6b;
+  background: linear-gradient(180deg, #8b1e24 0%, #5f1116 100%);
+  color: #fff3d6;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.export-card-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(68, 22, 10, 0.35);
+}
+
+.export-card-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
 @media (max-width: 640px) {
   .progress-summary-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -2196,29 +2291,35 @@ body,
   font-style: italic;
 }
 
-/* ====== MOBILE SINGLE-PAGE BOOK EXPERIENCE (<= 960px) ====== */
+/* ====== MOBILE SINGLE-PAGE BOOK EXPERIENCE (<= 960px — COMPACT DENSITY) ====== */
 @media (max-width: 960px) {
   .guild-desk {
-    padding: 6px 6px 8px;
+    padding: 4px 4px 6px;
   }
 
   .guild-topbar {
-    padding: 6px 10px;
-    margin-bottom: 6px;
-    gap: 8px;
+    padding: 4px 8px;
+    margin-bottom: 5px;
+    gap: 6px;
+    border-radius: 6px;
+  }
+
+  .guild-brand {
+    gap: 7px;
   }
 
   .guild-crest-badge {
-    width: 30px;
-    height: 30px;
+    width: 26px;
+    height: 26px;
   }
 
   .guild-brand-title {
-    font-size: 0.86rem;
+    font-size: 0.76rem;
+    letter-spacing: 0.05em;
   }
 
   .guild-brand-sub {
-    font-size: 0.76rem;
+    font-size: 0.68rem;
   }
 
   .topbar-pill {
@@ -2226,8 +2327,9 @@ body,
   }
 
   .topbar-btn {
-    padding: 6px 9px;
-    font-size: 0.66rem;
+    padding: 5px 8px;
+    font-size: 0.62rem;
+    gap: 4px;
   }
 
   .topbar-btn-label-hide-sm {
@@ -2235,8 +2337,13 @@ body,
   }
 
   .tome-wrapper {
-    padding: 6px;
-    border-radius: 10px;
+    padding: 4px;
+    border-radius: 8px;
+  }
+
+  .brass-corner {
+    width: 18px;
+    height: 18px;
   }
 
   .silk-ribbon {
@@ -2247,98 +2354,356 @@ body,
   .tome-pages-stack.spread-mode {
     grid-template-columns: 1fr;
     box-shadow:
-      3px 3px 0 #c9ae7d,
-      6px 5px 0 #a88a59,
-      0 8px 20px rgba(0, 0, 0, 0.55);
+      2px 2px 0 #c9ae7d,
+      4px 4px 0 #a88a59,
+      0 6px 16px rgba(0, 0, 0, 0.55);
   }
 
   .parchment-page {
-    padding: 14px 14px 12px;
+    padding: 10px 10px 8px;
+  }
+
+  .parchment-page::after {
+    inset: 5px;
   }
 
   .parchment-page--left,
   .parchment-page--right {
     border-right: none;
     box-shadow:
-      inset 14px 0 22px -12px rgba(42, 24, 10, 0.38),
-      inset -8px 0 14px -10px rgba(130, 96, 52, 0.3);
+      inset 10px 0 18px -10px rgba(42, 24, 10, 0.36),
+      inset -6px 0 12px -8px rgba(130, 96, 52, 0.28);
+  }
+
+  .page-header {
+    padding-bottom: 5px;
+    margin-bottom: 7px;
+  }
+
+  .page-title {
+    font-size: 0.84rem;
+    gap: 5px;
+  }
+
+  .page-counter {
+    font-size: 0.64rem;
+    padding: 2px 7px;
+  }
+
+  .index-controls {
+    gap: 5px;
+    margin-bottom: 7px;
+  }
+
+  .parchment-input {
+    padding: 6px 28px 6px 28px;
+    font-size: 0.84rem;
+  }
+
+  .parchment-search-icon {
+    left: 8px;
   }
 
   .mobile-filter-toggle {
     display: inline-flex;
+    padding: 6px 9px;
+    font-size: 0.65rem;
   }
 
   .collapsible-filters.is-collapsed {
     display: none;
   }
 
+  .parchment-select {
+    padding: 5px 7px;
+    font-size: 0.8rem;
+  }
+
+  .ink-chip {
+    padding: 2px 7px;
+    font-size: 0.72rem;
+  }
+
+  .monster-index-list {
+    gap: 4px;
+    padding-right: 3px;
+  }
+
+  .monster-row {
+    grid-template-columns: 34px 1fr auto;
+    gap: 8px;
+    padding: 5px 7px;
+  }
+
+  .monster-row-icon-box {
+    width: 34px;
+    height: 34px;
+  }
+
+  .monster-row-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .monster-row-name {
+    font-size: 0.8rem;
+  }
+
+  .monster-row-meta {
+    font-size: 0.72rem;
+    margin-top: 1px;
+  }
+
+  .weakness-mini-dots {
+    font-size: 0.68rem;
+  }
+
+  /* Compact Dossier Hero on Mobile */
   .dossier-hero {
-    grid-template-columns: 118px 1fr;
-    gap: 12px;
+    grid-template-columns: 92px 1fr;
+    gap: 9px;
     align-items: start;
   }
 
   .portrait-frame {
-    height: 126px;
-    padding: 7px;
+    height: 98px;
+    padding: 5px;
+    border-radius: 6px;
   }
 
   .portrait-corner-icon {
-    width: 26px;
-    height: 26px;
-    top: 5px;
-    left: 5px;
+    width: 22px;
+    height: 22px;
+    top: 4px;
+    left: 4px;
+    padding: 2px;
   }
 
   .portrait-zoom-hint {
-    padding: 2px 5px;
-    font-size: 0.56rem;
+    padding: 2px 4px;
+    font-size: 0.52rem;
+    bottom: 4px;
+    right: 4px;
+  }
+
+  .monster-title-block {
+    gap: 3px;
+  }
+
+  .species-tag {
+    font-size: 0.58rem;
+    padding: 1px 6px;
   }
 
   .monster-name-heading {
-    font-size: 1.24rem;
+    font-size: 1.06rem;
+    line-height: 1.1;
   }
 
   .monster-epithet {
-    font-size: 0.96rem;
+    font-size: 0.84rem;
   }
 
+  .dossier-quick-stats {
+    gap: 4px;
+    margin-top: 2px;
+  }
+
+  .stat-seal {
+    padding: 2px 6px;
+    font-size: 0.7rem;
+  }
+
+  .danger-stars {
+    font-size: 0.72rem;
+  }
+
+  .dossier-action-row {
+    gap: 4px;
+    margin-top: 3px;
+  }
+
+  .wax-btn {
+    padding: 3px 7px;
+    font-size: 0.6rem;
+    gap: 3px;
+  }
+
+  /* Compact Tabs & Journal Body */
   .notes-tabs {
-    margin: 9px 0 8px;
+    margin: 7px 0 6px;
+    gap: 4px;
   }
 
   .notes-tab-btn {
-    padding: 6px 10px;
+    padding: 5px 8px;
+    font-size: 0.62rem;
+    gap: 4px;
+  }
+
+  .journal-section {
+    margin-bottom: 9px;
+  }
+
+  .journal-section-title {
+    font-size: 0.71rem;
+    margin-bottom: 4px;
+  }
+
+  .journal-lead {
+    font-size: 0.94rem;
+    line-height: 1.44;
+  }
+
+  .journal-lead::first-letter {
+    font-size: 1.55rem;
+    padding-right: 5px;
+    padding-top: 2px;
+  }
+
+  .journal-paragraph {
+    font-size: 0.85rem;
+    line-height: 1.45;
+  }
+
+  .ornamental-divider {
+    margin: 7px 0;
+    font-size: 0.72rem;
+  }
+
+  .hunter-tip-box {
+    padding: 7px 9px;
+    font-size: 0.82rem;
+    line-height: 1.38;
+  }
+
+  .parchment-tag {
+    padding: 2px 7px;
+    font-size: 0.74rem;
+  }
+
+  .related-monster-chip {
+    padding: 3px 7px 3px 4px;
     font-size: 0.68rem;
+  }
+
+  .related-chip-icon-wrap {
+    width: 20px;
+    height: 20px;
+  }
+
+  .related-chip-icon {
+    width: 17px;
+    height: 17px;
   }
 
   .weakness-grid {
     grid-template-columns: repeat(5, 1fr);
     gap: 4px;
+    margin-bottom: 9px;
   }
 
   .weakness-card {
-    padding: 6px 3px;
+    padding: 5px 2px;
+    gap: 2px;
+  }
+
+  .weakness-symbol {
+    font-size: 0.95rem;
   }
 
   .weakness-name {
-    font-size: 0.58rem;
+    font-size: 0.55rem;
   }
 
   .weakness-stars {
-    font-size: 0.74rem;
+    font-size: 0.68rem;
     letter-spacing: 0;
+  }
+
+  .status-grid {
+    grid-template-columns: repeat(auto-fit, minmax(94px, 1fr));
+    gap: 4px;
+    margin-bottom: 9px;
+  }
+
+  .status-pill-card {
+    padding: 4px 7px;
+    font-size: 0.74rem;
+  }
+
+  .hitzone-table {
+    font-size: 0.74rem;
+  }
+
+  .hitzone-table th,
+  .hitzone-table td {
+    padding: 4px 6px;
+  }
+
+  .prep-loadout-box {
+    padding: 7px 9px;
+    gap: 6px;
+  }
+
+  .prep-weapon-chip {
+    font-size: 0.76rem;
+  }
+
+  .prep-items-grid {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  .prep-item-card {
+    padding: 5px 7px;
+  }
+
+  .prep-item-name {
+    font-size: 0.76rem;
+  }
+
+  .prep-item-reason {
+    font-size: 0.7rem;
+  }
+
+  .game-entry-card {
+    padding: 6px 9px;
+  }
+
+  .game-entry-title {
+    font-size: 0.78rem;
+  }
+
+  .game-entry-sub {
+    font-size: 0.72rem;
+  }
+
+  .game-year-seal {
+    font-size: 0.64rem;
+    padding: 2px 7px;
+  }
+
+  .page-footer {
+    margin-top: 5px;
+    padding-top: 6px;
+    font-size: 0.64rem;
+  }
+
+  .page-nav-btn {
+    padding: 4px 8px;
+    font-size: 0.64rem;
   }
 }
 
 @media (max-width: 440px) {
   .dossier-hero {
-    grid-template-columns: 100px 1fr;
-    gap: 10px;
+    grid-template-columns: 82px 1fr;
+    gap: 8px;
   }
 
   .portrait-frame {
-    height: 112px;
+    height: 88px;
   }
 
   .filter-grid {
@@ -2346,6 +2711,6 @@ body,
   }
 
   .weakness-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(5, 1fr);
   }
 }

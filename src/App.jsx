@@ -800,6 +800,8 @@ export default function App() {
             {showDossierPage && (
               <MonsterDossierPage
                 monster={selectedMonster}
+                allMonsters={monsters}
+                onSelectMonster={handleSelectMonster}
                 activeTab={activeTab}
                 onTabChange={setActiveTab}
                 isSpreadMode={isSpreadMode}
@@ -903,6 +905,7 @@ export default function App() {
         onClose={() => setProgressModalOpen(false)}
         monsters={monsters}
         hunterLog={hunterLog}
+        user={user}
         onFilterByGame={(game) => {
           setFilters((prev) => ({ ...prev, game }));
           setIsCompareMode(false);

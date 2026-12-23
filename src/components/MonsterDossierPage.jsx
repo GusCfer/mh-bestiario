@@ -21,6 +21,7 @@ import {
   Crosshair,
   Swords,
   Check,
+  GitBranch,
 } from 'lucide-react';
 import MonsterImage from './MonsterImage';
 import {
@@ -32,6 +33,7 @@ import {
   translateSpecies,
 } from '../utils/mhConstants';
 import { buildHunterPrep } from '../utils/hunterPrep';
+import { getRelatedMonsters } from '../utils/monsterRelations';
 
 const ELEMENT_ORDER = ['fire', 'water', 'thunder', 'ice', 'dragon'];
 const STATUS_ORDER = ['poison', 'sleep', 'paralysis', 'blast', 'stun'];
@@ -294,7 +296,7 @@ function WeaknessSection({ monster }) {
   );
 }
 
-function EcologySection({ monster }) {
+function EcologySection({ monster, relatedMonsters, onSelectMonster }) {
   return (
     <div>
       <div className="journal-section">
@@ -330,6 +332,36 @@ function EcologySection({ monster }) {
               <span key={hab} className="parchment-tag">
                 🗺️ {hab}
               </span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {relatedMonsters.length > 0 && (
+        <div className="journal-section">
+          <h3 className="journal-section-title">
+            <GitBranch size={14} />
+            Parentes & Variantes ({relatedMonsters.length})
+          </h3>
+          <div className="related-monsters-grid">
+            {relatedMonsters.map((rel) => (
+              <button
+                key={rel.id}
+                type="button"
+                className="related-monster-chip"
+                onClick={() => onSelectMonster(rel.id)}
+                title={`Abrir ficha de ${rel.name}`}
+              >
+                <span className="related-chip-icon-wrap">
+                  <MonsterImage
+                    src={rel.iconUrl}
+                    fallbackSrc={rel.renderUrl}
+                    alt={rel.name}
+                    className="related-chip-icon"
+                  />
+                </span>
+                <span className="related-chip-name">{rel.name}</span>
+              </button>
             ))}
           </div>
         </div>
@@ -449,6 +481,8 @@ function PersonalNotesSection({
 
 export default function MonsterDossierPage({
   monster,
+  allMonsters,
+  onSelectMonster,
   activeTab,
   onTabChange,
   isSpreadMode,
@@ -477,6 +511,10 @@ export default function MonsterDossierPage({
   totalFiltered,
 }) {
   const touchStartRef = useRef(null);
+  const relatedMonsters = useMemo(
+    () => getRelatedMonsters(monster, allMonsters),
+    [monster, allMonsters]
+  );
 
   const handleTouchStart = (e) => {
     if (!isMobile || e.touches.length !== 1) return;
@@ -744,7 +782,11 @@ export default function MonsterDossierPage({
             </div>
 
             <div className="notes-scroll-area">
-              <EcologySection monster={monster} />
+              <EcologySection
+                monster={monster}
+                relatedMonsters={relatedMonsters}
+                onSelectMonster={onSelectMonster}
+              />
               <div className="ornamental-divider">⚔</div>
               <WeaknessSection monster={monster} />
               <div className="ornamental-divider">✒</div>
@@ -869,7 +911,13 @@ export default function MonsterDossierPage({
         </div>
 
         <div className="notes-scroll-area">
-          {activeTab === 'ecology' && <EcologySection monster={monster} />}
+          {activeTab === 'ecology' && (
+            <EcologySection
+              monster={monster}
+              relatedMonsters={relatedMonsters}
+              onSelectMonster={onSelectMonster}
+            />
+          )}
           {activeTab === 'weaknesses' && <WeaknessSection monster={monster} />}
           {activeTab === 'games' && <GamesSection monster={monster} />}
           {activeTab === 'notes' && (
