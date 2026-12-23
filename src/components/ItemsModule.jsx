@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import {
   Package,
   Search,
@@ -25,6 +25,8 @@ import { GAMES_META } from '../utils/mhConstants';
 import ItemIcon from './ItemIcon';
 
 const PAGE_STEP = 120;
+
+const SEARCH_STOP_WORDS = new Set(['de', 'da', 'do', 'das', 'dos', 'of']);
 
 function normalizeText(str) {
   return String(str || '')
@@ -61,6 +63,7 @@ export default function ItemsModule({
   const [selectedItemId, setSelectedItemId] = useState(initialItemId);
   const [visibleLimit, setVisibleLimit] = useState(PAGE_STEP);
   const [mobileView, setMobileView] = useState(initialItemId ? 'detail' : 'index');
+  const listRef = useRef(null);
 
   useEffect(() => {
     let active = true;
@@ -93,7 +96,9 @@ export default function ItemsModule({
   // Strict NAME-ONLY search (accent-insensitive, multi-token, relevance-ranked)
   const filteredItems = useMemo(() => {
     const normQuery = normalizeText(search);
-    const tokens = normQuery ? normQuery.split(' ') : [];
+    const rawTokens = normQuery ? normQuery.split(' ') : [];
+    const significantTokens = rawTokens.filter((t) => !SEARCH_STOP_WORDS.has(t));
+    const tokens = significantTokens.length > 0 ? significantTokens : rawTokens;
 
     const scored = [];
     for (const it of allItems) {
@@ -148,13 +153,19 @@ export default function ItemsModule({
       scored.sort(
         (a, b) =>
           a.score - b.score ||
-          a.item.name.length - b.item.name.length ||
+          a.item.namePt.length - b.item.namePt.length ||
           a.item.name.localeCompare(b.item.name)
       );
     }
 
     return scored.map((s) => s.item);
   }, [allItems, search, sourceFilter]);
+
+  useEffect(() => {
+    if (listRef.current) {
+      listRef.current.scrollTop = 0;
+    }
+  }, [search, sourceFilter, selectedGame]);
 
   const selectedItem = useMemo(() => {
     if (selectedItemId) {
@@ -271,6 +282,7 @@ export default function ItemsModule({
                   value={search}
                   onChange={(e) => {
                     setSearch(e.target.value);
+                    setSelectedItemId(null);
                     setVisibleLimit(PAGE_STEP);
                   }}
                 />
@@ -278,7 +290,10 @@ export default function ItemsModule({
                   <button
                     type="button"
                     className="clear-search-btn"
-                    onClick={() => setSearch('')}
+                    onClick={() => {
+                      setSearch('');
+                      setSelectedItemId(null);
+                    }}
                     aria-label={isEn ? 'Clear search' : 'Limpar busca'}
                   >
                     <X size={14} />
@@ -308,7 +323,7 @@ export default function ItemsModule({
               </div>
             </div>
 
-            <div className="monster-index-list" role="listbox">
+            <div className="monster-index-list" role="listbox" ref={listRef}>
               {loading ? (
                 <div className="empty-parchment">
                   <Loader2 size={22} className="spin-icon" />
@@ -330,7 +345,7 @@ export default function ItemsModule({
                     const isSelected = !isMobile && it.id === selectedItem?.id;
                     return (
                       <button
-                        key={it.id}
+                        key={`${selectedGame}::${it.id}`}
                         type="button"
                         role="option"
                         aria-selected={isSelected}

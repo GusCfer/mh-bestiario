@@ -16,6 +16,34 @@ function slugify(str) {
     .replace(/^-|-$/g, '');
 }
 
+function slugifyItem(str) {
+  return String(str || '')
+    .replace(/\+/g, ' plus')
+    .replace(/γ/g, ' gamma')
+    .replace(/α/g, ' alpha')
+    .replace(/β/g, ' beta')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+function ensureUniqueItemIds(items) {
+  const seen = new Map();
+  for (const it of items) {
+    const base = it.id || slugifyItem(it.name) || 'item';
+    const count = seen.get(base) || 0;
+    seen.set(base, count + 1);
+    if (count > 0) {
+      it.id = `${base}-${count + 1}`;
+    } else {
+      it.id = base;
+    }
+  }
+  return items;
+}
+
 function parseCsv(text) {
   const rows = [];
   let row = [];
@@ -424,7 +452,7 @@ const wildsItemsMap = new Map();
 
 for (const en of wItemsEn) {
   const pt = wItemPtById.get(en.id);
-  const slug = slugify(en.name);
+  const slug = slugifyItem(en.name);
   if (pt?.name) {
     sharedItemPt.set(en.name.toLowerCase(), {
       namePt: pt.name,
@@ -497,6 +525,11 @@ const PART_NAMES_PT = {
   crown: 'Coroa',
   face: 'Rosto',
   nose: 'Focinho',
+  'left-nail': 'Garra Esq.',
+  'right-nail': 'Garra Dir.',
+  nail: 'Garra',
+  'left-wing': 'Asa Esq.',
+  'right-wing': 'Asa Dir.',
   'tail-hair': 'Pelo da Cauda',
 };
 
@@ -527,6 +560,7 @@ function formatDropMethodPt(methodEn) {
     return 'Destruir Ferida';
   }
   if (low === 'target-reward') return 'Recompensa do Alvo';
+  if (low === 'carve-rotten') return 'Esfolar Corpo (Decomposto)';
   if (low === 'carve' || low === 'body carve') return 'Esfolar Corpo';
   if (low === 'carve / capture') return 'Esfolar / Captura';
   if (low === 'capture' || low.startsWith('capture ')) return 'Captura';
@@ -557,7 +591,7 @@ for (const mEn of wMonEn) {
     const itemObj = wildsItemsMap.get(rew.item?.id);
     const itemNameEn = itemObj?.name || rew.item?.name || '';
     const itemNamePt = itemObj?.namePt || itemNameEn;
-    const itemSlug = itemObj?.id || slugify(itemNameEn);
+    const itemSlug = itemObj?.id || slugifyItem(itemNameEn);
     for (const cond of rew.conditions || []) {
       const rank = (cond.rank || 'high').toUpperCase().startsWith('L')
         ? 'LR'
@@ -771,8 +805,10 @@ for (const it of wildsItemsMap.values()) {
 
 const wildsOut = {
   game: 'Monster Hunter Wilds',
-  items: Array.from(wildsItemsMap.values()).sort((a, b) =>
-    a.name.localeCompare(b.name)
+  items: ensureUniqueItemIds(
+    Array.from(wildsItemsMap.values()).sort((a, b) =>
+      a.name.localeCompare(b.name)
+    )
   ),
   monsters: wildsMonstersObj,
 };
@@ -842,7 +878,7 @@ for (const r of parseCsv(mhwItemBaseTxt)) {
   const officialIcon = resolveOfficialIcon(r.name_en, r.icon_name, r.icon_color);
   if (!sharedItemIcon.has(key)) sharedItemIcon.set(key, officialIcon);
   mhwItemsByLower.set(key, {
-    id: slugify(r.name_en),
+    id: slugifyItem(r.name_en),
     name: r.name_en,
     namePt: tr.namePt || r.name_en,
     desc: tr.descEn || '',
@@ -896,7 +932,7 @@ for (const rew of parseCsv(mhwRewardsTxt)) {
   const entry = {
     item: rew.item_en,
     itemPt: itemObj?.namePt || rew.item_en,
-    itemId: itemObj?.id || slugify(rew.item_en),
+    itemId: itemObj?.id || slugifyItem(rew.item_en),
     rank: rew.rank || 'HR',
     method: rew.condition_en || 'Reward',
     methodPt: formatDropMethodPt(rew.condition_en || 'Reward'),
@@ -944,8 +980,10 @@ for (const m of Object.values(mhwMonstersObj)) {
 
 const worldOut = {
   game: 'Monster Hunter World',
-  items: Array.from(mhwItemsByLower.values()).sort((a, b) =>
-    a.name.localeCompare(b.name)
+  items: ensureUniqueItemIds(
+    Array.from(mhwItemsByLower.values()).sort((a, b) =>
+      a.name.localeCompare(b.name)
+    )
   ),
   monsters: mhwMonstersObj,
 };
@@ -984,7 +1022,7 @@ for (const it of riseItemsArr) {
   seenRiseItems.add(name.toLowerCase());
   const ptInfo = sharedItemPt.get(name.toLowerCase());
   riseItemsList.push({
-    id: slugify(name),
+    id: slugifyItem(name),
     name,
     namePt: ptInfo?.namePt || name,
     desc: it?.Description || it?.description || '',
@@ -1235,7 +1273,9 @@ for (const it of riseItemsList) {
 
 const riseOut = {
   game: 'Monster Hunter Rise',
-  items: riseItemsList.sort((a, b) => a.name.localeCompare(b.name)),
+  items: ensureUniqueItemIds(
+    riseItemsList.sort((a, b) => a.name.localeCompare(b.name))
+  ),
   monsters: riseMonstersObj,
 };
 await fs.writeFile(path.join(OUT_DIR, 'rise.json'), JSON.stringify(riseOut));
@@ -1267,7 +1307,7 @@ function extractSqliteGame(gameName, dbPath, outFileName) {
 
   for (const r of rawItems) {
     const ptInfo = sharedItemPt.get(r.name.toLowerCase());
-    const slug = slugify(r.name);
+    const slug = slugifyItem(r.name);
     const officialIcon = resolveOfficialIcon(
       r.name,
       r.icon_name || '',
@@ -1426,8 +1466,10 @@ function extractSqliteGame(gameName, dbPath, outFileName) {
   db.close();
 
   // Keep only useful items (those with recipes, gathering spots, monster drops, or consumable/core descriptions)
-  const uniqueItems = Array.from(itemsBySlug.values()).sort((a, b) =>
-    a.name.localeCompare(b.name)
+  const uniqueItems = ensureUniqueItemIds(
+    Array.from(itemsBySlug.values()).sort((a, b) =>
+      a.name.localeCompare(b.name)
+    )
   );
 
   const out = {

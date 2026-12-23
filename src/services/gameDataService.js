@@ -9,7 +9,7 @@ export const GAME_DATA_SLUGS = {
 
 export const SUPPORTED_DATA_GAMES = Object.keys(GAME_DATA_SLUGS);
 
-const DATA_VERSION = 'v6';
+const DATA_VERSION = 'v7';
 const gameCache = new Map();
 const pendingPromises = new Map();
 let physiologyCache = null;
