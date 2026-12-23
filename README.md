@@ -1,81 +1,190 @@
-# Anotações do Caçador — Bestiário Completo de Monster Hunter
+<div align="center">
 
-Um bestiário interativo em **React + Vite + Firebase** com estética de **livro antigo / grimório de pergaminho** inspirada nas *Anotações do Caçador* (*Hunter's Notes*) de **Monster Hunter: World**.
+# 📖 Anotações do Caçador — Bestiário de Monster Hunter
 
-Contém **253 monstros grandes** da série principal (de *Monster Hunter Freedom Unite* até *Monster Hunter Wilds*), todos em **Português (PT-BR)** mantendo os nomes originais dos monstros, com **ilustrações oficiais em alta resolução**, ícones clássicos da Guilda, matriz de fraquezas elementais e de status, ecologia/história, dicas táticas de caça, habitats e aparições por jogo.
+**Um grimório interativo em estilo livro antigo inspirado nas *Hunter's Notes* de *Monster Hunter: World*, reunindo todos os 253 monstros grandes da série principal em Português (PT-BR).**
 
----
+[![Site Online](https://img.shields.io/badge/Site%20Online-mh--bestiario.web.app-8b1e24?style=for-the-badge&logo=firebase&logoColor=ffca28)](https://mh-bestiario.web.app/)
+[![React](https://img.shields.io/badge/React-19-20232a?style=for-the-badge&logo=react&logoColor=61dafb)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-8-4b2a17?style=for-the-badge&logo=vite&logoColor=e4bf6b)](https://vite.dev/)
+[![Firebase](https://img.shields.io/badge/Firebase-Firestore%20%2B%20Auth%20%2B%20Hosting-2c160c?style=for-the-badge&logo=firebase&logoColor=ffca28)](https://firebase.google.com/)
+[![PWA](https://img.shields.io/badge/PWA-Instal%C3%A1vel%20no%20Celular-6b3d18?style=for-the-badge&logo=pwa&logoColor=f5ead1)](https://mh-bestiario.web.app/)
 
-## Funcionalidades
+[🌐 Acessar o Bestiário Online](https://mh-bestiario.web.app/) • [✨ Funcionalidades](#-funcionalidades) • [🦖 Cobertura da Franquia](#-cobertura-da-franquia) • [🚀 Como Rodar](#-como-rodar-localmente) • [🔥 Deploy no Firebase](#-deploy-no-firebase-plano-gratuito)
 
-- **Estética de Grimório Antigo**: Capa em couro costurado com brasão da Guilda, páginas em pergaminho envelhecido, fita marcadora de cetim, cantoneiras de latão e tipografia clássica (*Cinzel* & *Cormorant Garamond*).
-- **253 Monstros Grandes da Série Principal**: Cobertura completa de *MHFU*, *MH3U*, *MH4U*, *MHGU*, *MH World / Iceborne*, *MH Rise / Sunbreak* e *MH Wilds*.
-- **Imagem Oficial de Cada Monstro + Lightbox**: Render oficial ao abrir qualquer ficha, com ampliação em tela cheia ao clicar.
-- **Abas Estilo MH World**:
-  - **História**: Resumo das Anotações do Caçador, ecologia/lore detalhado, nota tática da Guilda e habitats.
-  - **Fraquezas & Kit**: Estrelas elementais, estados alterados, **Tabela de Pontos Fracos & Partes Quebráveis (Corte / Impacto / Projétil)** e **Kit Rápido de Preparação para a Caçada** automático.
-  - **Jogos**: Linha do tempo de todos os títulos principais em que o monstro aparece.
-  - **Notas**: Registro de **Coroas Mini / Ouro** e **Anotações Pessoais à Tinta** por monstro.
-- **Comparador em 2 Páginas (Duelo)**: Coloque dois monstros lado a lado para comparar ameaça, tamanho, fraquezas e jogos em comum.
-- **Caderno de Progresso & Conquistas**: Rank do Caçador, barras de progresso por título e selos desbloqueáveis da Guilda.
-- **Mobile First + PWA Instalável**: Navegação de página única com **animação 3D de página virando**, **gesto de swipe (`←` / `→`)**, **som sutil de pergaminho** (mutável), botão **Baixar App** na barra superior mobile e link direto compartilhável (`?monstro=zinogre`).
-- **Firebase Completo (Firestore + Auth Google + Hosting)**: Funciona em **Modo Local** imediatamente e sincroniza Favoritos, Caçados, Coroas e Anotações Pessoais na nuvem entre PC e celular ao ativar **Authentication → Google** no Firebase Console.
+</div>
 
 ---
 
-## Como Rodar Localmente (Modo Preview)
+## 📜 Sobre o Projeto
+
+**Anotações do Caçador** é uma aplicação web progressiva (**PWA**) construída em **React + Vite + Firebase** com estética artesanal de **livro antigo de couro e pergaminho**. O objetivo é oferecer uma enciclopédia rápida, imersiva e prática tanto no computador (tela cheia sem scroll externo) quanto no celular (navegação de página única com animação 3D de folha virando e instalação como aplicativo).
+
+- **253 monstros grandes** da série principal, mantendo os nomes oficiais dos monstros (*Rathalos*, *Nergigante*, *Zinogre*, *Arkveld*, *Fatalis*...) com interface, títulos, sumários, ecologia/lore, dicas táticas e habitats em **Português do Brasil (PT-BR)**.
+- **Ilustrações oficiais em alta resolução** ao abrir cada ficha, com emblema clássico da Guilda e visualização ampliada em tela cheia (**lightbox**).
+
+---
+
+## ✨ Funcionalidades
+
+### 📚 Estética de Grimório & Navegação
+- **Livro Antigo em Tela Cheia (Desktop)**: ocupa 100% da janela (`100dvh`) sem scroll externo, com capa em couro alternável, cantoneiras de latão, fita marcadora vermelha e tipografia clássica (*Cinzel*, *Cinzel Decorative* e *Cormorant Garamond*).
+- **Experiência Mobile com Página Virando**: abre focado no **Índice** (com filtros recolhíveis); ao tocar em um monstro, executa uma **animação 3D de página virando** e entra exclusivamente na ficha dele — com suporte a **swipe horizontal (`←` / `→`)** e **som sutil de pergaminho** sintetizado via Web Audio API (com opção de mutar).
+- **Modo 2 Páginas (Prancha Ilustrada)**: expande o monstro selecionado nas duas páginas do livro aberto no computador.
+- **Atalhos de Teclado**: use `←` / `→` para folhear páginas e `Esc` para fechar modais.
+
+### ⚔️ Utilidade para a Caçada
+- **Fisiologia & Fraquezas (Estilo MH World)**: matriz visual de estrelas (`★★★` a `✕`) para os 5 elementos (`Fogo`, `Água`, `Raio`, `Gelo`, `Dragão`), eficácia de estados alterados (`Veneno`, `Sono`, `Paralisia`, `Explosão`, `Atordoar`), elementos/aflições infligidos e resistências.
+- **Tabela de Pontos Fracos & Partes Quebráveis (Hitzones)**: eficácia por tipo de arma (**Corte ⚔**, **Impacto 🔨**, **Projétil 🏹**) e selos de partes **Quebráveis** e **Cortáveis** (com multiplicadores exatos de *MH Wilds* + perfis anatômicos da Guilda).
+- **Kit Rápido de Preparação**: recomendação automática de melhor elemento, status e itens sob medida para cada monstro (*Fruta Nula*, *Remédio Herbal*, *Carne Seca*, *Cápsula de Luz*, *Cápsula Sônica*, *Bebida Quente/Fria*, *Armadilhas* / *Mega Bomba Barril*).
+- **Comparador em 2 Páginas (Duelo)**: coloque dois monstros lado a lado para comparar ameaça, comprimento, fraquezas e jogos em comum.
+- **Link Direto Compartilhável**: cada monstro sincroniza a URL (`?monstro=zinogre`) e possui botão **Enviar** para compartilhar no WhatsApp/Discord.
+
+### 🏆 Caderno Pessoal, PWA & Nuvem
+- **Favoritos, Caçados, Coroas & Notas à Tinta**: marque monstros caçados, favoritos, **Coroa Miniatura / Coroa de Ouro** e escreva suas próprias anotações pessoais em um caderno pautado dentro de cada ficha.
+- **Progresso & Conquistas da Guilda**: painel com **Rank do Caçador**, barras de progresso clicáveis por jogo e **8 selos de conquista desbloqueáveis**.
+- **PWA Instalável no Celular**: botão **Baixar App** na barra superior mobile com suporte a instalação nativa no Android/Chrome, guia dedicado para iOS/Safari, ícones PNG próprios e Service Worker para acesso offline.
+- **Login com Google + Sincronização na Nuvem**: sincroniza automaticamente seu progresso e anotações entre PC e celular usando **Firebase Authentication + Firestore**.
+
+---
+
+## 🦖 Cobertura da Franquia
+
+O catálogo cobre os **253 monstros grandes** presentes nos 7 títulos de referência da série principal:
+
+| Título | Geração | Ano |
+| :--- | :--- | :---: |
+| **Monster Hunter Freedom Unite** *(Gerações 1–2)* | 1ª–2ª Geração | 2008 |
+| **Monster Hunter 3 Ultimate** | 3ª Geração | 2011 |
+| **Monster Hunter 4 Ultimate** | 4ª Geração | 2014 |
+| **Monster Hunter Generations Ultimate** | 4ª Geração | 2017 |
+| **Monster Hunter World / Iceborne** | 5ª Geração | 2018 |
+| **Monster Hunter Rise / Sunbreak** | 5ª Geração | 2021 |
+| **Monster Hunter Wilds** | 6ª Geração | 2025 |
+
+---
+
+## 🛠️ Tecnologias Utilizadas
+
+- **Frontend**: React 19, Vite 8, CSS customizado (tema pergaminho/couro + animações 3D), Lucide Icons
+- **Backend & Hospedagem**: Firebase Firestore, Firebase Authentication (Google), Firebase Hosting
+- **PWA & Áudio**: Web App Manifest, Service Worker customizado (`public/sw.js`), Web Audio API
+- **Qualidade**: Oxlint (0 avisos / 0 erros)
+- **Pipeline de Dados**: Scripts Node.js ESM para coleta, normalização de fraquezas/hitzones e seed em lote no Firestore
+
+---
+
+## 📂 Estrutura do Projeto
+
+```text
+mh-bestiario/
+├── public/
+│   ├── icons/                     # Ícones PNG do PWA (192px, 512px, maskable)
+│   ├── favicon.svg                # Brasão dourado da Guilda
+│   ├── manifest.webmanifest       # Manifesto PWA
+│   └── sw.js                      # Service Worker (cache offline)
+├── scripts/
+│   ├── fetch-raw-data.mjs         # Coleta dados brutos e URLs oficiais
+│   ├── merge-catalog.mjs          # Consolida PT-BR, fraquezas e hitzones -> monsters.json
+│   └── seed-firestore.mjs         # Envia os 253 monstros para o Firestore em lote
+├── src/
+│   ├── components/
+│   │   ├── BookCover.jsx          # Capa em couro com brasão da Guilda
+│   │   ├── CloudSyncModal.jsx     # Modal de Login Google e status de sincronização
+│   │   ├── GuildProgressModal.jsx # Rank do Caçador, barras por jogo e selos
+│   │   ├── InstallAppModal.jsx    # Instalação nativa PWA / guia iOS & Android
+│   │   ├── MonsterCompareSpread.jsx # Comparador lado a lado (Duelo)
+│   │   ├── MonsterDossierPage.jsx # Ficha completa, abas, hitzones, kit, notas e swipe
+│   │   ├── MonsterImage.jsx       # Render oficial com fallback automático para ícone
+│   │   └── MonsterIndexPage.jsx   # Índice filtrável com busca e chips elementais
+│   ├── data/
+│   │   └── monsters.json          # Catálogo consolidado (253 monstros em PT-BR)
+│   ├── firebase/
+│   │   └── config.js              # Inicialização do Firebase App, Firestore e Auth
+│   ├── hooks/
+│   │   └── usePwaInstall.js       # Detecção de instalação PWA (beforeinstallprompt / iOS)
+│   ├── services/
+│   │   └── monsterService.js      # Leitura Firestore/local e sync de progresso na nuvem
+│   ├── styles/
+│   │   └── grimoire.css           # Design system do livro antigo e responsividade
+│   └── utils/
+│       ├── hunterPrep.js          # Motor de Kit de Preparação e Progresso da Guilda
+│       ├── mhConstants.js         # Traduções de espécies, elementos, aflições e jogos
+│       └── pageSound.js           # Síntese de som de pergaminho via Web Audio API
+├── firebase.json                  # Configuração do Hosting + headers PWA + Firestore
+├── firestore.rules                # Regras de segurança (leitura pública + dados privados por UID)
+├── firestore.indexes.json         # Índices compostos do Firestore
+├── .env.example                   # Modelo das variáveis de ambiente do Firebase
+└── .firebaserc.example            # Modelo de vínculo com o projeto Firebase
+```
+
+---
+
+## 🚀 Como Rodar Localmente
+
+> **Funciona sem configuração prévia:** caso não exista um `.env.local`, o aplicativo inicia automaticamente em **Modo Local** usando o catálogo completo embutido em `src/data/monsters.json`.
 
 ```bash
+# 1. Clone o repositório
+git clone https://github.com/GusCfer/mh-bestiario.git
+cd mh-bestiario
+
+# 2. Instale as dependências
 npm install
+
+# 3. Inicie o servidor de desenvolvimento
 npm run dev
 ```
 
-Acesse `http://localhost:5173`. Sem credenciais do Firebase configuradas, o site carrega automaticamente o catálogo local completo (`src/data/monsters.json`).
+*(No Windows PowerShell com política de execução restrita, use `npm.cmd` e `npx.cmd` no lugar de `npm` e `npx`.)*
+
+### Scripts disponíveis
+
+| Comando | Descrição |
+| :--- | :--- |
+| `npm run dev` | Inicia o servidor local com HMR (`http://localhost:5173`) |
+| `npm run build` | Gera o build otimizado de produção em `dist/` |
+| `npm run preview` | Visualiza localmente o build de produção |
+| `npm run lint` | Executa a verificação de código com Oxlint |
+| `npm run seed:firestore` | Popula a coleção `monsters` no Firestore com os 253 monstros |
+| `npm run catalog:fetch` | Rebaixa os dados brutos das APIs comunitárias |
+| `npm run catalog:merge` | Recompila `src/data/monsters.json` com textos PT-BR e hitzones |
 
 ---
 
-## Como Conectar e Hospedar no Firebase
+## 🔥 Deploy no Firebase (Plano Gratuito)
 
-### 1. Crie o projeto no Firebase Console
-1. Acesse [console.firebase.google.com](https://console.firebase.google.com/) e crie um projeto.
-2. Em **Criação → Firestore Database**, clique em **Criar banco de dados** (escolha a região `southamerica-east1` — São Paulo — e inicie no modo de teste para facilitar o seed).
-3. Em **Criação → Authentication → Começar → Método de login**, ative o provedor **Google**, informe seu e-mail de suporte e clique em **Salvar**.
-4. Em **Configurações do Projeto → Seus aplicativos**, registre um **App Web** (`</>`) e copie o objeto `firebaseConfig`.
+Todo o projeto roda **100% no plano gratuito (Spark)** — não é necessário ativar o plano Blaze (deixe os backups automáticos do Firestore desmarcados).
 
-### 2. Configure as variáveis de ambiente
-Copie `.env.example` para `.env.local` e preencha suas chaves:
+1. **Crie o projeto** no [Firebase Console](https://console.firebase.google.com/).
+2. **Ative o Firestore Database** (região `southamerica-east1`, iniciando em modo de teste para o seed inicial).
+3. **Ative o Login com Google** em **Authentication → Método de login → Google**.
+4. **Registre um App Web (`</>`)** nas Configurações do Projeto e crie `.env.local` baseado em `.env.example`:
 
 ```env
 VITE_FIREBASE_API_KEY=...
-VITE_FIREBASE_AUTH_DOMAIN=...
-VITE_FIREBASE_PROJECT_ID=...
-VITE_FIREBASE_STORAGE_BUCKET=...
+VITE_FIREBASE_AUTH_DOMAIN=seu-projeto.firebaseapp.com
+VITE_FIREBASE_PROJECT_ID=seu-projeto
+VITE_FIREBASE_STORAGE_BUCKET=seu-projeto.firebasestorage.app
 VITE_FIREBASE_MESSAGING_SENDER_ID=...
 VITE_FIREBASE_APP_ID=...
 ```
 
-### 3. Popule o banco Firestore com todos os 253 monstros
-No Console do Firestore, libere temporariamente a regra de escrita durante o seed (ou use modo teste), e execute:
+5. **Crie `.firebaserc`** baseado em `.firebaserc.example` com o ID do seu projeto.
+6. **Popule o banco e publique** o site com as regras de segurança:
 
 ```bash
 npm run seed:firestore
-```
-
-Todos os 253 monstros serão gravados na coleção `monsters` no Firestore em lote.
-
-### 4. Faça o deploy do site + regras de segurança no Firebase Hosting
-Instale a CLI do Firebase (caso ainda não tenha) e faça login:
-
-```bash
-npm install -g firebase-tools
-firebase login
-```
-
-Copie `.firebaserc.example` para `.firebaserc` informando o ID do seu projeto Firebase, faça o build e publique:
-
-```bash
 npm run build
-firebase deploy --only hosting,firestore:rules,firestore:indexes
+npx firebase-tools login
+npx firebase-tools deploy --only hosting,firestore:rules,firestore:indexes
 ```
 
-Após o deploy das `firestore.rules`, a coleção `monsters` fica em **leitura pública** e **escrita protegida**!
+As regras em `firestore.rules` mantêm a coleção `monsters` em **leitura pública protegida contra escrita** e garantem que cada usuário autenticado acesse apenas o próprio documento em `users/{uid}/bestiary/hunterLog`.
+
+---
+
+## 🙏 Créditos & Aviso Legal
+
+- **Fontes de dados comunitárias**: [CrimsonNynja/monster-hunter-DB](https://github.com/CrimsonNynja/monster-hunter-DB), [MHDB Wilds API](https://wilds.mhdb.io/), [MHW-DB API](https://mhw-db.com/) e Monster Hunter Wiki.
+- **Aviso**: Projeto feito de fã para fã, sem fins comerciais. *Monster Hunter*, seus monstros, nomes e ilustrações são marcas registradas da **Capcom Co., Ltd.**
